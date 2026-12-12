@@ -33,7 +33,7 @@ Also: supply `public/me.jpg` (square, real photo), testimonials (name, title, co
 | `src/data/site.ts:18` | set to false at launch, or flip draft:false on approved posts |
 | `src/data/work.ts:1` | and shown as [blanks]. |
 | `src/data/work.ts:26` | confirm: 'Nexus: start year, public link; role title wording' }, |
-| `src/data/work.ts:29` | confirm: 'Halo: year, link; role title wording' }, |
+| `src/data/work.ts:29` | link: { href: 'https://halo.prosofts.dev', label: 'halo.prosofts.dev' }, confirm: 'Halo: year' }, |
 | `src/data/work.ts:32` | confirm: 'Reliability platform: year; role title wording' }, |
 | `src/data/work.ts:35` | confirm: 'tash: link' }, |
 | `src/data/work.ts:38` | link: { href: 'https://heypipr.com', label: 'heypipr.com' }, confirm: 'Pipr: start year' }, |

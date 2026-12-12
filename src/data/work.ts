@@ -26,7 +26,7 @@ const LIST: Omit<Project, 'no'>[] = [
     confirm: 'Nexus: start year, public link; role title wording' },
   { slug: 'halo', name: 'Project Halo', status: 'pilot', when: '[yr]', part: 'Founder & architect', scope: 'agents and product',
     line: 'AI agents that test mobile apps 24/7 on real devices, check UI against Figma, trace crashes to root cause and send fix PRs that senior engineers verify.',
-    confirm: 'Halo: year, link; role title wording' },
+    link: { href: 'https://halo.prosofts.dev', label: 'halo.prosofts.dev' }, confirm: 'Halo: year' },
   { slug: 'reliability', name: 'Agent Reliability Platform', status: 'building', when: '[yr]', part: 'Founder & architect', scope: 'design and build',
     line: "Rules enforced in the request path, fact checks, a teach loop, evals, simulation and a replay gate. Built from lessons running Pipr's agents.",
     confirm: 'Reliability platform: year; role title wording' },
