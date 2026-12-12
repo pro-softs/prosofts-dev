@@ -36,6 +36,17 @@ if (motionOK && root.classList.contains('tw-on')) {
     return chars;
   };
   const sets = new Map(lines.map((el) => [el, prep(el)]));
+  // a section's content waits for its heading, then appears block by block
+  const gates = [...document.querySelectorAll<HTMLElement>('.sec')].filter((s) => s.querySelector(':scope > .lab'));
+  gates.forEach((s) => { s.classList.add('gate'); [...s.children].filter((c) => !c.classList.contains('lab')).forEach((c, i) => (c as HTMLElement).style.setProperty('--i', String(i))); });
+  const open = (el: HTMLElement) => { if (el.parentElement?.classList.contains('lab')) el.closest('.sec')?.classList.add('go'); };
+  const finish = (el: HTMLElement) => { sets.get(el)!.forEach((c) => c.classList.add('on')); el.classList.remove('typing'); el.classList.add('done'); open(el); };
+  const seen = new Set<HTMLElement>();
+  // always top to bottom: queuing a line also queues every untyped line above it
+  const enqueue = (el: HTMLElement) => {
+    for (const l of lines) { if (!seen.has(l)) { seen.add(l); queue.push(l); } if (l === el) break; }
+    run();
+  };
   const wait = (ms: number) => new Promise((r) => setTimeout(r, rush ? 0 : ms));
   const run = async () => {
     if (running) return;
@@ -52,6 +63,13 @@ if (motionOK && root.classList.contains('tw-on')) {
       }
       el.classList.remove('typing');
       el.classList.add('done');
+      if (el.parentElement?.classList.contains('lab')) { open(el); await wait(380); }
+      else {
+        // let the command's output finish printing before the next line types
+        const outs = [...(el.parentElement?.children || [])].filter((c) => c !== el && c.classList.contains('out'));
+        const n = outs.reduce((k, o) => Math.max(k, o.children.length), 0);
+        if (outs.length) await wait(650 + Math.min(n, 24) * 55);
+      }
     }
     running = false;
   };
@@ -59,8 +77,8 @@ if (motionOK && root.classList.contains('tw-on')) {
   const start = () => {
     const o = new IntersectionObserver((es) => es.forEach((e) => {
       const el = e.target as HTMLElement;
-      if (e.isIntersecting) { o.unobserve(el); queue.push(el); run(); }
-      else if (e.boundingClientRect.top < 0) { o.unobserve(el); sets.get(el)!.forEach((c) => c.classList.add('on')); el.classList.remove('typing'); el.classList.add('done'); }
+      if (e.isIntersecting) { o.unobserve(el); enqueue(el); }
+      else if (e.boundingClientRect.top < 0 && !seen.has(el)) { o.unobserve(el); seen.add(el); finish(el); }
     }), { threshold: 1, rootMargin: '0px 0px -12% 0px' });
     lines.forEach((el) => o.observe(el));
   };
