@@ -13,10 +13,10 @@ Also: supply `public/me.jpg` (square, real photo), testimonials (name, title, co
 | `src/content/work/eqaro.md:33` | quote from Eqaro, with name and title |
 | `src/content/work/nexus.md:8` | Nexus start date and public link |
 | `src/content/work/pipr.md:9` | Pipr case study — every [bracketed] gap below, plus a founder quote |
-| `src/content/work/pipr.md:24` | number of brands, conversations or other numbers Proshanto is happy to share |
+| `src/content/work/pipr.md:24` | number of brands or conversations, if you want to share them |
 | `src/content/work/pipr.md:27` | co-founder's role |
 | `src/content/work/pipr.md:30` | quote from Pipr co-founder, with name and title |
-| `src/content/work/tash.md:8` | permission to name tash, role title, OK to mention North Capital and Coinflow, link, stack, dates, quote |
+| `src/content/work/tash.md:8` | OK to mention North Capital and Coinflow, link, stack, dates, quote |
 | `src/content/work/tash.md:20` | the specific hard part Proshanto wants to describe |
 | `src/content/work/tash.md:23` | dates, any numbers |
 | `src/content/work/tash.md:26` | what the tash team owned |
@@ -36,11 +36,11 @@ Also: supply `public/me.jpg` (square, real photo), testimonials (name, title, co
 | `src/data/work.ts:26` | confirm: 'Nexus: start year, public link; role title wording' }, |
 | `src/data/work.ts:29` | confirm: 'Halo: year, link; role title wording' }, |
 | `src/data/work.ts:32` | confirm: 'Reliability platform: year; role title wording' }, |
-| `src/data/work.ts:35` | confirm: 'tash: permission to name, role title, link; role title wording' }, |
+| `src/data/work.ts:35` | confirm: 'tash: link' }, |
 | `src/data/work.ts:38` | confirm: 'YC exchange app: is this the same company as tash? If so, merge the two entries; role title wording' }, |
 | `src/data/work.ts:41` | link: { href: 'https://heypipr.com', label: 'heypipr.com' }, confirm: 'Pipr: start year' }, |
 | `src/data/work.ts:44` | confirm: 'ServX24: year; role title wording' }, |
-| `src/data/work.ts:47` | confirm: 'Updraft: year, and status (live site says past work; brief said you still build and run it); role title wording' }, |
+| `src/data/work.ts:47` | confirm: 'Updraft: year, and status (live site says past work; brief said you still build and run it)' }, |
 | `src/data/work.ts:50` | link: { href: 'https://play.google.com/store/apps/details?id=app.fliqmedia.fanfliq', label: 'Google Play' }, confirm: 'FanFliQ: year' }, |
 | `src/data/work.ts:53` | confirm: 'Eqaro: year; role title wording' }, |
 | `src/data/work.ts:55` | line: 'Fintech startup.', confirm: 'GoalTeller: year, one-line description' }, |

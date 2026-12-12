@@ -1,11 +1,11 @@
 ---
 title: tash (YC S26)
-description: US investing app, taken from first designs to the App Store before Demo Day.
-role: Engineer, built the app
+description: US investing and trading platform (YC S26), taken from first designs to the App Store before Demo Day.
+role: Founding engineer
 stack: ["React Native", "Expo", "North Capital", "Coinflow"]
 order: 2
 ---
-<!-- TODO CONFIRM: permission to name tash, role title, OK to mention North Capital and Coinflow, link, stack, dates, quote -->
+<!-- TODO CONFIRM: OK to mention North Capital and Coinflow, link, stack, dates, quote -->
 
 ## Context
 tash is a US investing app in Y Combinator's Summer 2026 batch. The team had designs and a deadline: Demo Day.

@@ -1,7 +1,7 @@
 ---
 title: Updraft
 description: 50 screens in one week for a UK fintech app with over a million members.
-role: Mobile app and releases
+role: Product engineer
 stack: ["Expo SDK 54", "React Native", "iOS", "Android", "web"]
 order: 3
 ---

@@ -21,7 +21,7 @@ I co-founded Pipr and run its engineering as CTO. Pipr is an AI workspace where 
 Keeping agents correct in production. A better prompt was never enough. What works is the system around the model: rules in code, fact checks, and regression tests built from real failures. That work became the [Agent Reliability Platform](/#work).
 
 ## Result
-AI agents in production for D2C brands. [CONFIRM: number of brands, conversations or other numbers Proshanto is happy to share]
+AI agents in production for D2C brands, with 40,000+ sales made through Pipr. [CONFIRM: number of brands or conversations, if you want to share them]
 
 ## My role vs theirs
 I own architecture, the agents and the engineering. [CONFIRM: co-founder's role]
