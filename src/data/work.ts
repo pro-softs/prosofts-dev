@@ -33,15 +33,15 @@ const LIST: Omit<Project, 'no'>[] = [
   { slug: 'tash', name: 'tash', status: 'active', when: '2026–', part: 'Lead engineer (contract)', scope: 'design, app and backend, plus brokerage and payments integrations', caseStudy: true,
     line: 'US investing and trading platform (YC S26) where customers own fractions of vaulted assets. The founders kept my redesign over their own, the investor portal shipped in 4 days, and the app reached the App Store before Demo Day. I still build it.',
     confirm: 'tash: link' },
-  { slug: 'pipr', name: 'Pipr', status: 'live', when: '[yr]–', part: 'Co-founder & CTO', scope: 'architecture, AI agents, engineering', caseStudy: true,
+  { slug: 'pipr', name: 'Pipr', status: 'live', when: '2026–', part: 'Co-founder & CTO', scope: 'architecture, AI agents, engineering', caseStudy: true,
     line: 'AI sales workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales. 24 brands; about ₹36 lakh (~$40K) in tracked sales in one month.',
-    link: { href: 'https://heypipr.com', label: 'heypipr.com' }, confirm: 'Pipr: start year' },
-  { slug: 'updraft', name: 'Updraft', status: 'active', when: '[yr]–', part: 'Product engineer', scope: 'mobile app and releases', caseStudy: true,
+    link: { href: 'https://heypipr.com', label: 'heypipr.com' } },
+  { slug: 'updraft', name: 'Updraft', status: 'active', when: '2025–', part: 'Product engineer', scope: 'mobile app and releases', caseStudy: true,
     line: 'UK fintech app with 1M+ members, FCA-regulated. 50 screens in one week, straight from their Figma design system.',
-    confirm: 'Updraft: start year' },
-  { slug: 'servx24', name: 'ServX24', status: 'shipped', when: '[yr]', part: 'Mobile engineer, end to end', scope: 'built the app on their backend (89 of 97 commits)',
+  },
+  { slug: 'servx24', name: 'ServX24', status: 'shipped', when: '2026', part: 'Built for a client (contract)', scope: 'the whole mobile app, on their backend (89 of 97 commits)',
     line: 'Cab app for a corporate fleet ERP: employees book rides, drivers run trips, live map tracking, SOS and trip sharing. A working app on their real backend 1 day after the project started.',
-    confirm: 'ServX24: year; role title wording' },
+  },
   { slug: 'fanfliq', name: 'FanFliQ', status: 'live', when: '2024–26', part: 'Founder & CTO', scope: 'led a 4-person team across backend, apps and web',
     line: 'Music streaming platform for independent artists, with in-house DRM, paid access, and LLM-powered insights on fan engagement. Idea to first paying user in 21 days.',
     link: { href: 'https://play.google.com/store/apps/details?id=app.fliqmedia.fanfliq', label: 'Google Play' } },
@@ -82,9 +82,9 @@ const LIST: Omit<Project, 'no'>[] = [
 export const PROJECTS: Project[] = LIST.map((p, i) => ({ ...p, no: String(LIST.length - i).padStart(3, '0') }));
 const by = (slugs: string[]) => slugs.map((s) => PROJECTS.find((p) => p.slug === s)!).filter(Boolean);
 // Jobs and companies, newest first; tash leads as the highlight.
-export const EXPERIENCE = by(['tash', 'updraft', 'pipr', 'fanfliq', 'servx24', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
+export const EXPERIENCE = by(['tash', 'updraft', 'pipr', 'fanfliq', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
 // Things I design and build myself.
-export const SIDE = by(['nexus', 'plainsight', 'halo', 'reliability', 'altcloud', 'eazyemailer', 'whatsapp-bot']);
+export const SIDE = by(['nexus', 'plainsight', 'halo', 'reliability', 'altcloud', 'eazyemailer', 'servx24', 'whatsapp-bot']);
 export const HIGHLIGHT = 'tash';
 
 // Nexus loop, as Proshanto wrote it.

@@ -5,7 +5,7 @@ role: Product engineer
 stack: ["Expo SDK 54", "React Native", "iOS", "Android", "web"]
 order: 3
 ---
-<!-- TODO CONFIRM: start year, quote -->
+<!-- TODO CONFIRM: quote -->
 
 ## Context
 Updraft helps people in the UK pay off credit card debt by bringing their balances into one payment, alongside a free credit report, loans, banking insights and bill tools. It is authorised by the Financial Conduct Authority and, by Updraft's own figures, has over a million members.
