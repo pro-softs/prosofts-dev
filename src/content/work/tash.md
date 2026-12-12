@@ -1,7 +1,7 @@
 ---
 title: tash (YC S26)
 description: US investing and trading platform (YC S26), taken from first designs to the App Store before Demo Day.
-role: Founding engineer
+role: Lead engineer (contract)
 stack: ["React Native", "Expo", "North Capital", "Coinflow"]
 order: 2
 ---
@@ -14,7 +14,7 @@ tash is a US investing and trading platform in Y Combinator's Summer 2026 batch,
 Ship a real investing app, not a demo, to the App Store in time. Investing apps carry more risk than most: money moves, and a brokerage sits behind every action.
 
 ## What I built
-I joined as founding engineer and owned the product end to end: design, app and backend. The founders kept my redesign over their own. I built the app from the first designs to the App Store, including the brokerage and payments integrations with North Capital and Coinflow, and shipped the investor portal in 4 days.
+I work with tash on contract and own the product's engineering end to end: design, app and backend. The founders kept my redesign over their own. I built the app from the first designs to the App Store, including the brokerage and payments integrations with North Capital and Coinflow, and shipped the investor portal in 4 days.
 
 ## The hard part
 Money-moving flows have to be correct the first time. [CONFIRM: the specific hard part Proshanto wants to describe]
@@ -23,7 +23,7 @@ Money-moving flows have to be correct the first time. [CONFIRM: the specific har
 Live on the App Store before Demo Day. Investor portal shipped in 4 days. [CONFIRM: dates, any numbers]
 
 ## My role vs theirs
-Founding engineer: design, app and backend. [CONFIRM: what the tash team owned]
+Lead engineer on contract: design, app and backend. I still build it. [CONFIRM: what the tash team owned]
 
 ## Quote
 [CONFIRM: quote from a tash founder, with name and title]
