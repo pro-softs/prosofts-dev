@@ -5,7 +5,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return
 const rows = [];
 for (const f of walk('src')) {
   readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
-    if (/TODO CONFIRM|\[CONFIRM|\[year\]|one-liner to come|confirm: '/.test(line)) {
+    if (!line.includes('${') && /TODO CONFIRM|\[CONFIRM|\[year\]|one-liner to come|confirm: '/.test(line)) {
       const note = line.trim().replace(/^.*?(TODO CONFIRM:?|\[CONFIRM:?)/, '').replace(/(-->|\*\/\}|\]$)/g, '').trim().slice(0, 160);
       rows.push(`| \`${f}:${i + 1}\` | ${note.replace(/\|/g, '\\|') || line.trim().slice(0, 120).replace(/\|/g, '\\|')} |`);
     }
