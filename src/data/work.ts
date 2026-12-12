@@ -1,5 +1,5 @@
 // Only facts supplied by Proshanto. Unknowns are marked TODO CONFIRM and shown as [blanks].
-export type Status = 'active' | 'pilot' | 'building' | 'live' | 'shipped' | 'done' | 'retired' | 'tbc';
+export type Status = 'active' | 'pilot' | 'building' | 'live' | 'shipped' | 'done' | 'acquired' | 'oss' | 'archived' | 'retired' | 'tbc';
 export interface Project {
   slug: string;
   no: string;
@@ -15,7 +15,7 @@ export interface Project {
 }
 
 export const STATUS_TONE: Record<Status, 'r' | 'b' | 'k'> = {
-  active: 'r', pilot: 'r', building: 'r', live: 'b', shipped: 'b', done: 'k', retired: 'k', tbc: 'k',
+  active: 'r', pilot: 'r', building: 'r', live: 'b', shipped: 'b', done: 'k', acquired: 'b', 'oss': 'b', archived: 'k', retired: 'k', tbc: 'k',
 };
 
 // newest first
@@ -34,33 +34,49 @@ const LIST: Omit<Project, 'no'>[] = [
     line: 'US investing and trading platform (YC S26) where customers own fractions of vaulted assets. The founders kept my redesign over their own; the investor portal shipped in 4 days, and the app reached the App Store before Demo Day.',
     confirm: 'tash: link' },
   { slug: 'pipr', name: 'Pipr', status: 'live', when: '[yr]–', part: 'Co-founder & CTO', scope: 'architecture, AI agents, engineering', caseStudy: true,
-    line: 'AI sales workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales. 40,000+ sales through it.',
+    line: 'AI sales workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales. 24 brands; about ₹36 lakh (~$40K) in tracked sales in one month.',
     link: { href: 'https://heypipr.com', label: 'heypipr.com' }, confirm: 'Pipr: start year' },
-  { slug: 'servx24', name: 'ServX24', status: 'shipped', when: '[yr]', part: 'Mobile engineer, end to end', scope: 'built the app on their backend (89 of 97 commits)',
-    line: 'Cab app for a corporate fleet ERP: employees book rides, drivers run trips, live map tracking, SOS and trip sharing. A working app on their real backend 1 day after the project started.',
-    confirm: 'ServX24: year; role title wording' },
   { slug: 'updraft', name: 'Updraft', status: 'active', when: '[yr]–', part: 'Product engineer', scope: 'mobile app and releases', caseStudy: true,
     line: 'UK fintech app with 1M+ members, FCA-regulated. 50 screens in one week, straight from their Figma design system.',
     confirm: 'Updraft: start year' },
-  { slug: 'fanfliq', name: 'FanFliQ', status: 'live', when: '[yr]', part: 'Founding engineer', scope: 'both apps, backend and analytics',
-    line: 'A fan app and an artist app for independent musicians. Exclusive music and video, paid access. Idea to first paying user in 21 days.',
-    link: { href: 'https://play.google.com/store/apps/details?id=app.fliqmedia.fanfliq', label: 'Google Play' }, confirm: 'FanFliQ: year' },
-  { slug: 'eqaro', name: 'Eqaro', status: 'shipped', when: '[yr]', part: 'Owned the backend', scope: '5× growth, zero downtime; also built the AI systems', caseStudy: true,
-    line: 'Rental bond company. LLM KYC verification, a WhatsApp agent for property recommendations and claims, and an AI claims platform.',
-    confirm: 'Eqaro: year; role title wording' },
-  { slug: 'goalteller', name: 'GoalTeller', status: 'done', when: '[yr]', part: 'First engineer', scope: 'cut releases from every 2 weeks to every 2 days',
-    line: 'Fintech startup.', confirm: 'GoalTeller: year, one-line description' },
+  { slug: 'servx24', name: 'ServX24', status: 'shipped', when: '[yr]', part: 'Mobile engineer, end to end', scope: 'built the app on their backend (89 of 97 commits)',
+    line: 'Cab app for a corporate fleet ERP: employees book rides, drivers run trips, live map tracking, SOS and trip sharing. A working app on their real backend 1 day after the project started.',
+    confirm: 'ServX24: year; role title wording' },
+  { slug: 'fanfliq', name: 'FanFliQ', status: 'live', when: '2024–26', part: 'Founder & CTO', scope: 'led a 4-person team across backend, apps and web',
+    line: 'Music streaming platform for independent artists, with in-house DRM, paid access, and LLM-powered insights on fan engagement. Idea to first paying user in 21 days.',
+    link: { href: 'https://play.google.com/store/apps/details?id=app.fliqmedia.fanfliq', label: 'Google Play' } },
+  { slug: 'altcloud', name: 'AltCloud', status: 'live', when: '[yr]', part: 'Founder & tech lead', scope: 'built the whole product',
+    line: 'Analyses AWS usage with AI, finds hidden savings and suggests migrations to cheaper alternatives. 10 founders use it for their startups. React, Node.js, Postgres, AWS.',
+    confirm: 'AltCloud: year, link' },
+  { slug: 'whatsapp-bot', name: 'WhatsApp support assistant', status: 'oss', when: '[yr]', part: 'Tech lead',
+    line: 'WhatsApp support bot on Twilio, OpenAI and Pinecone, configured with JSON: flows, FAQs and API calls. Built for a real-estate client, then open-sourced.',
+    confirm: 'WhatsApp assistant: year, repo link' },
+  { slug: 'eazyemailer', name: 'EazyEmailer', status: 'live', when: '[yr]', part: 'Founder & tech lead',
+    line: 'Self-hosted bulk email with campaign management: up to 500,000 emails a month for about $5 on AWS SES. Next.js, Docker.',
+    link: { href: 'https://eazyemailer.com', label: 'eazyemailer.com' }, confirm: 'EazyEmailer: year' },
   { slug: 'chip-copilot', name: 'Chip-design copilot', status: 'done', when: '2023–24', part: 'Lead engineer', scope: 'built the pilot', confirm: 'Chip copilot: role title wording',
     line: 'Procurement and chip-design copilot pilot for an Indian chip procurement and manufacturing company.' },
+  { slug: 'eqaro', name: 'Eqaro Guarantees', status: 'shipped', when: '2022–25', part: 'Senior engineer & tech lead (via WeDigIT)', scope: 'architected the backend: auth, KYC, underwriting, audit, claims', caseStudy: true,
+    line: 'Rental guarantee platform for tenants and landlords. Moved a fragile monolith to modular services and ran it through 5× growth with zero downtime. Also built LLM KYC checks, a WhatsApp agent and an AI claims platform.' },
+  { slug: 'wedigit', name: 'WeDigIT', status: 'done', when: '2022–25', part: 'Founder & fractional CTO', scope: 'architecture, deployments and dev practice for each client',
+    line: 'Consultancy building MVPs and SaaS for fintech, AI and real-estate startups: Node.js and AWS backends, AI compliance tools, OCR document processing. Six-figure revenue, 10+ production apps.' },
+  { slug: 'goalteller', name: 'GoalTeller', status: 'done', when: '2021–22', part: 'Founding engineer & tech lead', scope: 'architecture, frontend, CI/CD; releases from every 2 weeks to every 2 days',
+    line: 'Fintech startup. Financial algorithms under a proper test suite, payment SDK integrations, and an investor-ready MVP on a tight deadline.' },
+  { slug: 'kargo', name: 'Kargo Technologies', status: 'done', when: '2021', part: 'Contract frontend engineer',
+    line: 'React internal tools for logistics and cargo management, a shared UI library used across teams, and GraphQL data fetching.' },
+  { slug: 'emtropy', name: 'Emtropy Labs', status: 'acquired', when: '2019–20', part: 'Frontend developer',
+    line: 'Customer-support analytics, acquired by SupportLogic. Built the ratings dashboard, speech-to-text and NLP pipelines on AWS, and a data-labelling platform on SageMaker.' },
+  { slug: 'earlyapp', name: 'EarLyApp', status: 'archived', when: '2018–19', part: 'Android lead',
+    line: 'Podcasting app for studio-quality recording and streaming. I tuned the audio pipeline for low latency.' },
+  { slug: 'ojam', name: 'oJam (WeJammin)', status: 'retired', when: '2016–18', part: 'Founding engineer & co-founder', scope: 'all of the tech, backend to mobile, plus audio processing in Python',
+    line: 'Music collaboration app: record a cover, add sound effects, share it with other musicians. 138,000+ installs on Google Play.',
+    confirm: 'oJam and WeJammin treated as the same product (WeJammin the company, oJam the app)' },
+  { slug: 'neurongym', name: 'NeuronGym (Edlogiq)', status: 'archived', when: '2015', part: 'Backend & Android developer',
+    line: 'Android app. I built its server on Parse, then moved it to Node.js and MongoDB.', confirm: 'NeuronGym: one-line description' },
+  { slug: 'freelance', name: 'Freelance', status: 'done', when: '2014–17', part: 'Consultant',
+    line: 'Mobile apps and cloud backends for early-stage startups around the world: 10+ MVPs.' },
   { slug: 'plainsight', name: 'Plainsight', status: 'tbc', when: '[yr]', part: 'Built it',
     line: '[one line]. Built in Python.', confirm: 'Plainsight: one-liner, year, status, link' },
-  { slug: 'eazyemailer', name: 'EazyEmailer', status: 'tbc', when: '[yr]', part: 'Built it',
-    line: '[one line]', link: { href: 'https://eazyemailer.com', label: 'eazyemailer.com' }, confirm: 'EazyEmailer: one-liner, year, status' },
-  { slug: 'wedigit', name: 'WeDigIT', status: 'done', when: '[yr]', part: 'Founder & CTO', scope: 'ran the tech consultancy',
-    line: 'Tech consultancy.', confirm: 'WeDigIT: years, one more line' },
-  { slug: 'wejammin', name: 'WeJammin', status: 'retired', when: '[yr]', part: 'Only engineer', scope: 'all of the tech, including audio generation in Python',
-    line: 'Music video app with audio generation and media mixing in Python. 138,000+ installs on Google Play.',
-    confirm: 'WeJammin: year' },
 ];
 export const PROJECTS: Project[] = LIST.map((p, i) => ({ ...p, no: String(LIST.length - i).padStart(3, '0') }));
 
