@@ -5,7 +5,7 @@ role: Product engineer
 stack: ["Expo SDK 54", "React Native", "iOS", "Android", "web"]
 order: 3
 ---
-<!-- TODO CONFIRM: years, current status (live site says past work), quote -->
+<!-- TODO CONFIRM: start year, quote -->
 
 ## Context
 Updraft helps people in the UK pay off credit card debt by bringing their balances into one payment, alongside a free credit report, loans, banking insights and bill tools. It is authorised by the Financial Conduct Authority and, by Updraft's own figures, has over a million members.
@@ -14,7 +14,7 @@ Updraft helps people in the UK pay off credit card debt by bringing their balanc
 The app covers a lot of ground: credit report, loans, credit cards, banking, bills, overdraft, insights and more, each with its own flows. Every screen had to match Echo, Updraft's design system in Figma.
 
 ## What I built
-50 screens in one week, straight from the Figma design system, on Expo for iOS, Android and web. I also worked on the app's releases.
+50 screens in one week, straight from the Figma design system, on Expo for iOS, Android and web. I still build the app and run its releases.
 
 ## Result
 50 screens in a week, for an app with 1M+ members. [CONFIRM: anything else you want to say]
