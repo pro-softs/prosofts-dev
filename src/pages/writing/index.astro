@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import SecTitle from '../../components/SecTitle.astro';
+import { getCollection } from 'astro:content';
+import { SHOW_DRAFTS } from '../../data/site';
+const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base title="Writing · Proshanto Gupta" description="Notes from building software and AI agents that have to work in production." og="writing">
+  <section class="article" aria-labelledby="s-w">
+    <div class="wrap">
+      <SecTitle n="05" label="writing" id="s-w" />
+      <h1 class="h1" style="font-size:clamp(30px,4.6vw,52px);max-width:20ch;margin-bottom:44px">Notes from building things that have to work.</h1>
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <a href={`/writing/${p.id}`}>
+              <span class="date">{fmt(p.data.date)}</span>
+              <span><span class="t">{p.data.title}{p.data.draft && <span class="draft-tag">draft</span>}</span><span class="d">{p.data.description}</span></span>
+              <span class="meta">{p.data.readingTime} · {p.data.tags[0]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="longer"><a href="/rss.xml">Subscribe via RSS</a></p>
+    </div>
+  </section>
+</Base>

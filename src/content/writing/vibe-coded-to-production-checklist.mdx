@@ -1,0 +1,96 @@
+---
+title: "From vibe-coded to production-ready: the 12 things I check first"
+description: "A practical checklist of the twelve problems I look for first when an AI-built app is about to meet real users and real money."
+date: 2026-12-12
+draft: true
+tags: ["agents", "production", "checklist", "security", "ai-coding"]
+readingTime: "4 min"
+---
+
+A founder built an app in a few weekends with an AI coding tool. It works. Users are signing up. Payments are coming in. Now they want to know if it will survive the next thousand users.
+
+When I look at an app like this, I do not start with code style or architecture. I start with the twelve things that hurt most when they go wrong. Here they are, in the order I check them.
+
+## The checklist
+
+### 1. User data readable by any signed-in user
+
+- **What goes wrong:** The database is open to any authenticated user, so one customer can read another's orders or messages.
+- **How to spot it:** Sign in as user A and request user B's record by ID. Check whether row-level rules exist at all.
+- **How to fix it:** Turn on row-level security and write explicit rules so each user can read and write only their own rows. Test it with two accounts.
+
+### 2. API keys in the client
+
+- **What goes wrong:** Keys for paid APIs or admin access ship inside the app or web bundle, where anyone can extract them.
+- **How to spot it:** Search the built bundle for key prefixes. Inspect network requests from the browser or app.
+- **How to fix it:** Move calls behind your own backend. Rotate every key that was exposed.
+
+### 3. Unverified payment and subscription webhooks
+
+- **What goes wrong:** Anyone who finds the webhook URL can post a fake "payment succeeded" event and unlock paid features.
+- **How to spot it:** Read the webhook handler. If it trusts the request body without checking a signature, it is open.
+- **How to fix it:** Verify the provider's signature on every event and confirm state with the provider's API before granting access.
+
+### 4. Apple Guideline 4.2 web-wrapper rejection
+
+- **What goes wrong:** The iOS app is a thin wrapper around a website, and App Review rejects it under the minimum functionality guideline. {/* TODO CONFIRM: verify source URL and numbers  */}
+- **How to spot it:** If the app is one web view with no native features, assume the risk is high.
+- **How to fix it:** Add real native value, such as push notifications, offline support or device features, before you submit.
+
+### 5. Dev and prod sharing a database
+
+- **What goes wrong:** A test script, migration or coding agent changes or deletes real customer data.
+- **How to spot it:** Compare connection strings across environments. If they match, you have one environment.
+- **How to fix it:** Create a separate production database with its own credentials. Keep production credentials out of local and agent sessions.
+
+### 6. No crash reporting
+
+- **What goes wrong:** The app crashes for some users and you hear about it from reviews, if at all.
+- **How to spot it:** Ask where the last crash was logged. Silence is the answer.
+- **How to fix it:** Add a crash and error reporting tool to the app and backend, with alerts routed to a person.
+
+### 7. No idempotency on payments and messages
+
+- **What goes wrong:** A retry or double tap charges a customer twice or sends the same message twice.
+- **How to spot it:** Look for payment and send calls without an idempotency key or a uniqueness check.
+- **How to fix it:** Generate an idempotency key per action and store it. Reject duplicates on the server.
+
+### 8. Secrets in the repo
+
+- **What goes wrong:** Database passwords and API keys sit in committed config files or in git history.
+- **How to spot it:** Run a secret scanner over the full history, not just the current files.
+- **How to fix it:** Move secrets to environment variables or a secrets manager. Rotate everything that was committed.
+
+### 9. No backups or restore drill
+
+- **What goes wrong:** Data is lost and there is no backup, or the backup exists but nobody has ever restored it.
+- **How to spot it:** Ask when the last restore was tested and how long it took.
+- **How to fix it:** Turn on automated backups with point-in-time recovery. Restore into a scratch environment once and write down the steps.
+
+### 10. Agent tools with write access and no approval step
+
+- **What goes wrong:** An AI agent can delete records, send messages or move money with no human in between.
+- **How to spot it:** List every tool the agent can call. Mark the ones that write. Check what stands between the model and each one.
+- **How to fix it:** Enforce policy in code before side-effecting calls, and require human approval for irreversible ones.
+
+### 11. No eval or regression set
+
+- **What goes wrong:** A prompt edit or model upgrade quietly breaks behaviour that worked last week.
+- **How to spot it:** Ask what runs before a prompt change is deployed. If the answer is "we try it a few times", there is no set.
+- **How to fix it:** Collect 20 to 50 real failures as test cases with state-based graders. Run them before every deploy.
+
+### 12. No owner for incidents
+
+- **What goes wrong:** Something breaks on a Saturday and everyone assumes someone else is handling it.
+- **How to spot it:** Ask who gets paged and what they do first. Vague answers mean no owner.
+- **How to fix it:** Name one owner per week, write a one-page runbook, and route alerts to that person.
+
+## What I do in practice
+
+> [STORY: Proshanto adds a real example from Pipr/Eqaro/Halo here]
+
+## The short version
+
+None of these items is exotic. Most take hours, not weeks, to fix. But each one can cost you customers, money or data in a single bad day. I check them first because they are the cheapest problems to fix before launch and the most expensive after.
+
+Want me to check yours? → [Production-readiness audit](/#services)

@@ -1,0 +1,20 @@
+---
+import { SITE } from '../data/site';
+interface Props { big?: boolean }
+const { big = false } = Astro.props;
+---
+{big ? (
+  <div>
+    <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <div class="row">
+      <button class="btn js-only" type="button" data-copy={SITE.email}>copy address</button>
+      <span class="sr-only" aria-live="polite" data-copy-status></span>
+    </div>
+  </div>
+) : (
+  <span class="copy">
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <button class="js-only" type="button" data-copy={SITE.email} aria-label="Copy email address">copy</button>
+    <span class="sr-only" aria-live="polite" data-copy-status></span>
+  </span>
+)}

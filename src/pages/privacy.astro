@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Privacy · Prosofts" description="What this site collects (almost nothing) and why." og="home">
+  <article class="article">
+    <div class="wrap">
+      <a class="back" href="/">← cd ~</a>
+      <header><h1>Privacy</h1><p class="meta">last updated 2026-12-12</p></header>
+      <div class="md">
+        <!-- TODO CONFIRM: analytics choice (Plausible or none) and that this text matches -->
+        <p>This site does not use cookies and does not track you across other sites.</p>
+        <h2>Analytics</h2>
+        <p>If analytics are on, I use Plausible. It counts page views without cookies and without storing personal data. No data is sold or shared for advertising.</p>
+        <h2>Email and calls</h2>
+        <p>If you email me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or book a call through Cal.com, I use your details only to reply and to work with you. Cal.com processes bookings under its own privacy policy.</p>
+        <h2>Your data</h2>
+        <p>Ask me to see or delete anything you've sent me and I'll do it. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      </div>
+    </div>
+  </article>
+</Base>

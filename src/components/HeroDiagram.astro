@@ -1,0 +1,37 @@
+---
+// The one bigger graphic: what "production-ready" means, as a pipeline.
+const checks = ['rules in code', 'tests + evals', 'monitoring', 'an owner'];
+---
+<figure class="pane diagram" style="margin:0">
+  <div class="pane-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/prosofts/ship.sh</span></div>
+  <svg viewBox="0 0 440 300" role="img" aria-labelledby="dg-t">
+    <title id="dg-t">A prototype passes through rules in code, tests and evals, monitoring and an owner before it reaches production.</title>
+    <!-- grid ticks -->
+    <g class="d-line" opacity=".5">
+      {Array.from({ length: 11 }).map((_, i) => <line x1={20 + i * 40} y1="286" x2={20 + i * 40} y2="290" />)}
+    </g>
+    <!-- prototype -->
+    <rect class="d-box" x="14" y="122" width="96" height="56" rx="6" stroke-dasharray="3 3" />
+    <text x="62" y="146" text-anchor="middle" class="t-hi">prototype</text>
+    <text x="62" y="164" text-anchor="middle" class="t-faint">vibe-coded</text>
+    <!-- harness column -->
+    <rect class="d-line" x="148" y="22" width="148" height="256" rx="8" stroke-dasharray="2 4" />
+    <text x="222" y="16" text-anchor="middle" class="t-faint">the system around it</text>
+    {checks.map((c, i) => (
+      <g>
+        <rect class="d-box" x="160" y={40 + i * 60} width="124" height="40" rx="5" />
+        <text x="172" y={64 + i * 60} class="t-acc">✓</text>
+        <text x="188" y={64 + i * 60}>{c}</text>
+      </g>
+    ))}
+    <!-- production -->
+    <rect class="d-box-acc" x="330" y="122" width="96" height="56" rx="6" />
+    <text x="378" y="146" text-anchor="middle" class="t-acc" font-weight="500">production</text>
+    <text x="378" y="164" text-anchor="middle" class="t-faint">real users</text>
+    <!-- flow: fan in, through each check, fan out -->
+    <path class="d-line" d="M110 150 H138 M138 60 V240 M138 60 H160 M138 120 H160 M138 180 H160 M138 240 H160 M284 60 H306 M284 120 H306 M284 180 H306 M284 240 H306 M306 60 V240 M306 150 H330" />
+    <path class="d-flow" d="M110 150 H138 V60 H160 M284 60 H306 V150 H330" />
+    <circle cx="330" cy="150" r="2.5" fill="var(--accent)" />
+  </svg>
+  <figcaption>$ ./ship.sh → reliability comes from the system around the model, not a better prompt.</figcaption>
+</figure>
