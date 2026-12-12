@@ -7,6 +7,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url
 const ogImage = new URL(`/og/${og}.png`, SITE.url).href;
 const nav = [
   { k: 'index', href: '/', label: 'plan' },
+  { k: 'work', href: '/#work', label: 'work' },
   { k: 'projects', href: '/#projects', label: 'projects' },
   { k: 'notes', href: '/writing', label: 'notes' },
   { k: 'contact', href: '/#contact', label: 'mail' },

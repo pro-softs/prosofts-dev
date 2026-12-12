@@ -45,5 +45,5 @@ Also: supply `public/me.jpg` (square, real photo), testimonials (name, title, co
 | `src/data/work.ts:57` | { slug: 'chip-copilot', name: 'Chip-design copilot', status: 'done', when: '2023–24', part: 'Lead engineer', scope: 'built the pilot', confirm: 'Chip copilot: r |
 | `src/data/work.ts:73` | confirm: 'oJam and WeJammin treated as the same product (WeJammin the company, oJam the app)' }, |
 | `src/data/work.ts:75` | line: 'Android app. I built its server on Parse, then moved it to Node.js and MongoDB.', confirm: 'NeuronGym: one-line description' }, |
-| `src/data/work.ts:79` | line: '[one line]. Built in Python.', confirm: 'Plainsight: one-liner, year, status, link' }, |
+| `src/data/work.ts:80` | confirm: 'Plainsight: year, status, link' }, |
 | `src/pages/privacy.astro:11` | analytics choice (Plausible or none) and that this text matches |

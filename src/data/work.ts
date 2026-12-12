@@ -75,10 +75,17 @@ const LIST: Omit<Project, 'no'>[] = [
     line: 'Android app. I built its server on Parse, then moved it to Node.js and MongoDB.', confirm: 'NeuronGym: one-line description' },
   { slug: 'freelance', name: 'Freelance', status: 'done', when: '2014–17', part: 'Consultant',
     line: 'Mobile apps and cloud backends for early-stage startups around the world: 10+ MVPs.' },
-  { slug: 'plainsight', name: 'Plainsight', status: 'tbc', when: '[yr]', part: 'Built it',
-    line: '[one line]. Built in Python.', confirm: 'Plainsight: one-liner, year, status, link' },
+  { slug: 'plainsight', name: 'Plainsight', status: 'tbc', when: '[yr]', part: 'Designed and built it', scope: 'agent, data mapping, PII layer, integrations',
+    line: 'AI analyst agent for MongoDB that works with your context. It maps your data to the business terms people actually use, so questions query the right fields. A built-in AI layer keeps PII out of answers. Ask from Slack, set up recurring reports, and connect your code so answers match how the system really works. Built in Python.',
+    confirm: 'Plainsight: year, status, link' },
 ];
 export const PROJECTS: Project[] = LIST.map((p, i) => ({ ...p, no: String(LIST.length - i).padStart(3, '0') }));
+const by = (slugs: string[]) => slugs.map((s) => PROJECTS.find((p) => p.slug === s)!).filter(Boolean);
+// Jobs and companies, newest first; tash leads as the highlight.
+export const EXPERIENCE = by(['tash', 'updraft', 'pipr', 'fanfliq', 'servx24', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
+// Things I design and build myself.
+export const SIDE = by(['nexus', 'plainsight', 'halo', 'reliability', 'altcloud', 'eazyemailer', 'whatsapp-bot']);
+export const HIGHLIGHT = 'tash';
 
 // Nexus loop, as Proshanto wrote it.
 export const NEXUS_LOOP = [

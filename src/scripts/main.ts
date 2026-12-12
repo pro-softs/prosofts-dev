@@ -77,7 +77,7 @@ const data = document.getElementById('sh-data');
 if (shell && data) {
   const D = JSON.parse(data.textContent || '{}') as {
     email: string; cal: string; github: string; linkedin: string;
-    projects: { slug: string; name: string; part: string; when: string; status: string; line: string; page?: string }[];
+    projects: { kind: string; slug: string; name: string; part: string; when: string; status: string; line: string; page?: string }[];
     notes: { slug: string; title: string }[];
   };
   const log = shell.querySelector<HTMLElement>('.sh-log')!;
@@ -91,10 +91,11 @@ if (shell && data) {
   const go = (href: string) => setTimeout(() => (href.startsWith('http') ? window.open(href, '_blank', 'noopener') : (location.href = href)), 500);
   const cmds: Record<string, (args: string[]) => void> = {
     help: () => print([
-      ['ls', 'list my projects'], ['cat &lt;project&gt;', 'what it is and what I did'], ['open &lt;project&gt;', 'go to its page'],
+      ['work', 'where I have worked, and my role'], ['ls', 'projects I build'], ['cat &lt;project&gt;', 'what it is and what I did'], ['open &lt;project&gt;', 'go to its page'],
       ['notes', 'things I have written'], ['whoami', 'who I am'], ['mail', 'my email'], ['cal', 'book a free 15-min call'], ['clear', 'clear the screen'],
     ].map(([c, d]) => `<span class="c">${c}</span><span class="d">${d}</span>`).join(''), 'grid'),
-    ls: () => print(D.projects.map((p) => `<span class="c">${esc(p.slug)}/</span><span class="d">${esc(p.part)} · ${esc(p.when)}</span>`).join(''), 'grid'),
+    work: () => print(D.projects.filter((p) => p.kind === 'x').map((p) => `<span class="c">${esc(p.when)}</span><span class="d">${esc(p.name)} · ${esc(p.part)}</span>`).join(''), 'grid'),
+    ls: () => print(D.projects.filter((p) => p.kind === 'p').map((p) => `<span class="c">${esc(p.slug)}/</span><span class="d">${esc(p.part)} · ${esc(p.when)}</span>`).join(''), 'grid'),
     cat: ([q]) => {
       if (!q) return print('cat: which project? try <span class="c">ls</span>', 'err');
       const p = find(q); if (!p) return print(`cat: ${esc(q)}: no such project`, 'err');
@@ -115,7 +116,7 @@ if (shell && data) {
       else print('nice try.', 'err');
     },
   };
-  Object.assign(cmds, { ll: cmds.ls, dir: cmds.ls, tree: cmds.ls, email: cmds.mail, contact: cmds.mail, book: cmds.cal, man: cmds.help, '?': cmds.help, cls: cmds.clear });
+  Object.assign(cmds, { experience: cmds.work, history: cmds.work, cv: cmds.work, resume: cmds.work, log: cmds.work, ll: cmds.ls, dir: cmds.ls, tree: cmds.ls, email: cmds.mail, contact: cmds.mail, book: cmds.cal, man: cmds.help, '?': cmds.help, cls: cmds.clear });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const raw = input.value.trim(); input.value = '';
@@ -148,7 +149,7 @@ if (shell && data) {
 /* nav: mark section in view on the home page */
 const links = new Map<string, HTMLElement>();
 document.querySelectorAll<HTMLElement>('[data-nav]').forEach((a) => links.set(a.dataset.nav!, a));
-const spy: Record<string, string> = { projects: 'projects', notes: 'notes', contact: 'contact' };
+const spy: Record<string, string> = { work: 'work', projects: 'projects', notes: 'notes', contact: 'contact' };
 const secs = Object.keys(spy).map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
 if (secs.length && 'IntersectionObserver' in window) {
   const o = new IntersectionObserver((es) => es.forEach((e) => {

@@ -82,6 +82,27 @@ html:not(.js) .js-only { display: none !important; }
 .stamp::before { content: "["; } .stamp::after { content: "]"; }
 .stamp.r { color: var(--r); } .stamp.b { color: var(--g); } .stamp.k { color: var(--dim); }
 
+/* experience: git log */
+.xp { list-style: none; margin: 0; padding: 0; }
+.xp li { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: 0 2ch; padding: 10px 0 12px; border-top: 1px dashed #2e2b25; }
+.xp li:first-child { border-top: 0; }
+.xp p { margin: 0; }
+.xp .when { color: var(--dim); }
+.xp .head .n { color: var(--fg); font-weight: 500; text-decoration: none; }
+.xp .head a.n { text-decoration: underline; text-decoration-color: var(--faint); }
+.xp .head a.n:hover { color: var(--g); text-decoration-color: var(--g); }
+.xp .head .stamp { margin-left: 1ch; }
+.xp .role { color: var(--fg); }
+.xp .role .scope { color: #c9c3b5; }
+.xp .line { color: var(--dim); }
+.xp .line a { color: var(--dim); }
+.xp li.hl { border: 1px solid var(--y); border-left-width: 3px; padding: 14px 16px 16px 14px; margin: 4px 0 8px; }
+.xp li.hl + li { border-top: 0; }
+@media (min-width: 900px) { .xp li.hl { margin-left: -17px; margin-right: -17px; } }
+.xp li.hl .head .n { color: var(--y); }
+.xp .tag { margin-left: 1ch; padding: 0 .6ch; color: #141310; background: var(--y); font-size: .85em; }
+@media (max-width: 600px) { .xp li { grid-template-columns: 1fr; } .xp .when { font-size: 13px; } }
+
 /* tree of projects */
 .tree { list-style: none; margin: 0; padding: 0; }
 .tree li { display: grid; grid-template-columns: 4ch 22ch 11ch minmax(0, 1fr); align-items: baseline; }

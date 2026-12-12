@@ -5,7 +5,7 @@ import Stamp from '../components/Stamp.astro';
 import Banner from '../components/Banner.astro';
 import NexusLoop from '../components/NexusLoop.astro';
 import { SITE, SHOW_DRAFTS } from '../data/site';
-import { PROJECTS } from '../data/work';
+import { PROJECTS, EXPERIENCE, SIDE, HIGHLIGHT } from '../data/work';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
@@ -56,12 +56,30 @@ const jsonld = {
       </div>
     </section>
 
+    <section class="sec" aria-labelledby="s-work" id="work">
+      <Label n="3" text="Experience:" id="s-work" />
+      <p class="cmd">git log --author=proshanto</p>
+      <ol class="xp out">
+        {EXPERIENCE.map((p) => (
+          <li class:list={{ hl: p.slug === HIGHLIGHT }}>
+            {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
+            <span class="when">{p.when}</span>
+            <div class="body">
+              <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>}{p.slug === HIGHLIGHT && <span class="tag">YC S26</span>} <Stamp status={p.status} press={false} /></p>
+              <p class="role">{p.part}{p.scope && <span class="scope"> · {p.scope}</span>}</p>
+              <p class="line">{p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}{p.caseStudy && <> · <a href={`/work/${p.slug}`}>read more →</a></>}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
     <section class="sec" aria-labelledby="s-projects" id="projects">
-      <Label n="3" text="Projects:" id="s-projects" />
-      <p class="cmd">tree ~/projects -L 1 --sort=mtime</p>
+      <Label n="4" text="Projects:" id="s-projects" />
+      <p class="cmd">tree ~/projects -L 1</p>
       <ul class="tree out">
         <li class="root">~/projects</li>
-        {PROJECTS.map((p, i) => (
+        {SIDE.map((p, i) => (
           <li class:list={{ hl: i === 0 }}>
             {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
             {p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.slug}/</a> : <span class="n">{p.slug}/</span>}
@@ -70,11 +88,11 @@ const jsonld = {
           </li>
         ))}
       </ul>
-      <p class="count out">{PROJECTS.length} directories</p>
+      <p class="count out">{SIDE.length} directories</p>
     </section>
 
     <section class="sec" aria-labelledby="s-notes" id="notes">
-      <Label n="4" text="Notes:" id="s-notes" />
+      <Label n="5" text="Notes:" id="s-notes" />
       <ul class="notes">
         {posts.map((p) => (
           <li><a href={`/writing/${p.id}`}><span class="dt">{fmt(p.data.date)}</span><span class="t">{p.data.title}{p.data.draft && <span class="draft">draft</span>}</span><span class="m">{p.data.readingTime}</span></a></li>
@@ -83,7 +101,7 @@ const jsonld = {
     </section>
 
     <section class="sec contact" aria-labelledby="s-contact" id="contact">
-      <Label n="5" text="Elsewhere:" id="s-contact" />
+      <Label n="6" text="Elsewhere:" id="s-contact" />
       <p>Building something that has to keep working, want to try Nexus, or just want to talk shop? Write to me.</p>
       <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <div class="row">
@@ -107,7 +125,7 @@ const jsonld = {
       </div>
       <script type="application/json" id="sh-data" set:html={JSON.stringify({
         email: SITE.email, cal: SITE.cal, github: SITE.github, linkedin: SITE.linkedin,
-        projects: PROJECTS.map((p) => ({ slug: p.slug, name: p.name, part: p.part, when: p.when, status: p.status, line: p.line, page: p.caseStudy ? `/work/${p.slug}` : p.link?.href })),
+        projects: [...EXPERIENCE, ...SIDE].map((p) => ({ kind: SIDE.includes(p) ? 'p' : 'x', slug: p.slug, name: p.name, part: p.part, when: p.when, status: p.status, line: p.line, page: p.caseStudy ? `/work/${p.slug}` : p.link?.href })),
         notes: posts.map((p) => ({ slug: p.id, title: p.data.title })),
       }).replace(/</g, '\\u003c')} />
     </section>
