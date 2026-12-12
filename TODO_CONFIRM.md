@@ -11,7 +11,7 @@ Also: supply `public/me.jpg` (square, real photo), testimonials (name, title, co
 | `src/content/work/eqaro.md:27` | other results Eqaro is happy to share |
 | `src/content/work/eqaro.md:30` | Eqaro team's role |
 | `src/content/work/eqaro.md:33` | quote from Eqaro, with name and title |
-| `src/content/work/nexus.md:8` | Nexus start date and public link |
+| `src/content/work/nexus.md:9` | Nexus start date |
 | `src/content/work/pipr.md:9` | Pipr case study — every [bracketed] gap below, plus a founder quote |
 | `src/content/work/pipr.md:27` | co-founder's role |
 | `src/content/work/pipr.md:30` | quote from Pipr co-founder, with name and title |
@@ -32,7 +32,7 @@ Also: supply `public/me.jpg` (square, real photo), testimonials (name, title, co
 | `src/data/site.ts:10` | X handle (not on the live site) |
 | `src/data/site.ts:18` | set to false at launch, or flip draft:false on approved posts |
 | `src/data/work.ts:1` | and shown as [blanks]. |
-| `src/data/work.ts:26` | confirm: 'Nexus: start year, public link; role title wording' }, |
+| `src/data/work.ts:26` | link: { href: 'https://nexus.prosofts.dev', label: 'nexus.prosofts.dev' }, confirm: 'Nexus: start year' }, |
 | `src/data/work.ts:29` | link: { href: 'https://halo.prosofts.dev', label: 'halo.prosofts.dev' }, confirm: 'Halo: year' }, |
 | `src/data/work.ts:32` | confirm: 'Reliability platform: year; role title wording' }, |
 | `src/data/work.ts:35` | confirm: 'tash: link' }, |

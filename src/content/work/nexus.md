@@ -1,11 +1,12 @@
 ---
 title: "Nexus"
 description: Self-maintaining software. An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves. People only review and handle the hard cases.
-role: Founder
+role: Founder & architect
 stack: ["Next.js", "React", "TypeScript", "Postgres (RLS)", "Supabase migrations", "Claude agents", "Self-hosted runner", "Playwright", "Vitest + PGlite"]
+link: https://nexus.prosofts.dev
 order: 0
 ---
-<!-- TODO CONFIRM: Nexus start date and public link -->
+<!-- TODO CONFIRM: Nexus start date -->
 
 ## The problem
 Small teams spend a large share of their time on maintenance: chasing errors, reproducing bugs, small fixes, and client requests. AI coding tools can write the fix, but someone still has to notice the problem, write the ticket, supervise the agent, check the result, and close the loop.
