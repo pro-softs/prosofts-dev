@@ -1,9 +1,0 @@
----
-// [ 03 · work ] — full text is in the HTML; the typing effect only reveals it.
-interface Props { n: string; label: string; id: string }
-const { n, label, id } = Astro.props;
-const text = `[ ${n} · ${label} ]`;
----
-<h2 class="sec-title" id={id} aria-label={`${n} · ${label}`} style={`--n:${text.length}`}>
-  <span class="tw" aria-hidden="true" data-text={text}><span class="b">[ </span><span class="n">{n}</span> · {label}<span class="b"> ]</span></span><span class="cursor" aria-hidden="true"></span>
-</h2>

@@ -1,0 +1,6 @@
+---
+// § 2  THE LEDGER — full text in HTML; the typing only reveals it.
+interface Props { n: string; text: string; id?: string }
+const { n, text, id } = Astro.props;
+---
+<h2 class="lab" id={id} style={`--n:${text.length}`}><b>§{n}</b><span class="tw">{text}</span></h2>

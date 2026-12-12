@@ -1,28 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
-import SecTitle from '../../components/SecTitle.astro';
+import Label from '../../components/Label.astro';
 import { getCollection } from 'astro:content';
 import { SHOW_DRAFTS } from '../../data/site';
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const fmt = (d: Date) => d.toISOString().slice(0, 7);
 ---
-<Base title="Writing · Proshanto Gupta" description="Notes from building software and AI agents that have to work in production." og="writing">
-  <section class="article" aria-labelledby="s-w">
-    <div class="wrap">
-      <SecTitle n="05" label="writing" id="s-w" />
-      <h1 class="h1" style="font-size:clamp(30px,4.6vw,52px);max-width:20ch;margin-bottom:44px">Notes from building things that have to work.</h1>
-      <ul class="posts">
-        {posts.map((p) => (
-          <li>
-            <a href={`/writing/${p.id}`}>
-              <span class="date">{fmt(p.data.date)}</span>
-              <span><span class="t">{p.data.title}{p.data.draft && <span class="draft-tag">draft</span>}</span><span class="d">{p.data.description}</span></span>
-              <span class="meta">{p.data.readingTime} · {p.data.tags[0]}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="longer"><a href="/rss.xml">Subscribe via RSS</a></p>
-    </div>
-  </section>
+<Base title="Notes · Proshanto Gupta" description="Notes from building software and AI agents that have to keep working." og="writing" active="notes">
+  <div class="w article">
+    <Label n="4" text="notes" />
+    <h1>Things I write down.</h1>
+    <p class="sub">Mostly about AI agents, testing, and keeping software alive in production.</p>
+    <ul class="notes" style="margin-top:36px">
+      {posts.map((p) => (
+        <li><a href={`/writing/${p.id}`}>
+          <span class="dt">{fmt(p.data.date)}</span>
+          <span><span class="t">{p.data.title}{p.data.draft && <span class="draft">DRAFT</span>}</span><span class="ds">{p.data.description}</span></span>
+          <span class="m">{p.data.readingTime}</span>
+        </a></li>
+      ))}
+    </ul>
+    <p class="aside"><a href="/rss.xml">Subscribe via RSS</a></p>
+  </div>
 </Base>

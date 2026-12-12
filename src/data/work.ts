@@ -1,101 +1,63 @@
-// Only facts from the build spec, section 5. Anything else is marked TODO CONFIRM.
-export type Kind = 'app' | 'agent' | 'automation' | 'platform' | 'tool';
-export interface WorkItem {
+// Only facts supplied by Proshanto. Unknowns are marked TODO CONFIRM and shown as [blanks].
+export type Status = 'active' | 'pilot' | 'building' | 'live' | 'shipped' | 'done' | 'retired' | 'tbc';
+export interface Project {
   slug: string;
+  no: string;
   name: string;
-  status?: string;
-  tags: Kind[];
   line: string;
-  role: string;
-  facts: string[];
-  stack: string[];
+  when: string;
+  part: string;
+  status: Status;
   link?: { href: string; label: string };
   caseStudy?: boolean;
-  confirm?: string; // note for TODO_CONFIRM.md (rendered as an HTML comment)
+  confirm?: string;
 }
 
-export const FILTERS: ('all' | Kind)[] = ['all', 'app', 'agent', 'automation', 'platform', 'tool'];
+export const STATUS_TONE: Record<Status, 'r' | 'b' | 'k'> = {
+  active: 'r', pilot: 'r', building: 'r', live: 'b', shipped: 'b', done: 'k', retired: 'k', tbc: 'k',
+};
 
-export const WORK: WorkItem[] = [
-  {
-    slug: 'pipr', name: 'Pipr', tags: ['agent', 'platform'],
-    line: 'AI workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales.',
-    role: 'Co-founder & CTO',
-    facts: ['AI agents in production', 'Vector search with Pinecone and MongoDB'],
-    stack: ['AI agents', 'Pinecone', 'MongoDB'],
-    link: { href: 'https://heypipr.com', label: 'heypipr.com' }, caseStudy: true,
-  },
-  {
-    slug: 'tash', name: 'tash', status: 'YC S26', tags: ['app'],
-    line: 'US investing app, from first designs to the App Store before Demo Day.',
-    role: 'Engineer, built the app',
-    facts: ['Brokerage and payments integrations (North Capital, Coinflow)'],
-    stack: ['React Native', 'Expo'],
-    caseStudy: true,
-    confirm: 'tash: role title, permission to name, OK to mention North Capital/Coinflow, public link, stack tags',
-  },
-  {
-    slug: 'updraft', name: 'Updraft', tags: ['app'],
-    line: 'UK fintech app used by 1M+ people.',
-    role: 'Built and run the mobile app and releases',
-    facts: ['1M+ users'],
-    stack: ['React Native'],
-    caseStudy: true,
-    confirm: 'Updraft: public link and stack tags',
-  },
-  {
-    slug: 'eqaro', name: 'Eqaro', tags: ['agent', 'automation'],
-    line: 'Rental bond company. LLM-based KYC verification, a WhatsApp agent for property recommendations and claims, and an AI claims platform replacing spreadsheets, inboxes and WhatsApp threads.',
-    role: 'Built the AI systems',
-    facts: ['LLM KYC verification', 'WhatsApp agent', 'AI claims platform'],
-    stack: ['LLMs', 'WhatsApp'],
-    caseStudy: true,
-    confirm: 'Eqaro: permission to name, public link',
-  },
-  {
-    slug: 'halo', name: 'Project Halo', status: 'building', tags: ['tool', 'agent'],
+// newest first
+export const PROJECTS: Project[] = [
+  { slug: 'nexus', no: '011', name: 'Nexus', status: 'active', when: '[yr]', part: 'founder', caseStudy: true,
+    line: 'Self-maintaining software. An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves.',
+    confirm: 'Nexus: start year, public link' },
+  { slug: 'halo', no: '010', name: 'Project Halo', status: 'pilot', when: '[yr]', part: 'founder',
     line: 'AI agents that test mobile apps 24/7 on real devices, check UI against Figma, trace crashes to root cause and send fix PRs that senior engineers verify.',
-    role: 'Founder',
-    facts: ['Status: in pilot'],
-    stack: ['AI agents', 'Figma', 'Real devices'],
-    confirm: 'Project Halo: public link',
-  },
-  {
-    slug: 'reliability', name: 'Agent Reliability Platform', status: 'building', tags: ['platform', 'agent'],
+    confirm: 'Halo: year, link' },
+  { slug: 'reliability', no: '009', name: 'Agent Reliability Platform', status: 'building', when: '[yr]', part: 'founder',
     line: "Rules enforced in the request path, fact checks, a teach loop, evals, simulation and a replay gate. Built from lessons running Pipr's agents.",
-    role: 'Founder',
-    facts: ['Status: building'],
-    stack: ['Evals', 'Simulation', 'Replay'],
-  },
-  {
-    slug: 'wejammin', name: 'WeJammin', tags: ['app'],
+    confirm: 'Reliability platform: year' },
+  { slug: 'tash', no: '008', name: 'tash', status: 'shipped', when: '2026', part: 'built the app', caseStudy: true,
+    line: 'US investing app (YC S26). From first designs to the App Store before Demo Day.',
+    confirm: 'tash: permission to name, role title, link' },
+  { slug: 'pipr', no: '007', name: 'Pipr', status: 'live', when: '[yr]–', part: 'co-founder, CTO', caseStudy: true,
+    line: 'AI workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales.',
+    link: { href: 'https://heypipr.com', label: 'heypipr.com' }, confirm: 'Pipr: start year' },
+  { slug: 'updraft', no: '006', name: 'Updraft', status: 'live', when: '[yr]–', part: 'mobile app & releases', caseStudy: true,
+    line: 'UK fintech app used by 1M+ people.', confirm: 'Updraft: start year, link' },
+  { slug: 'eqaro', no: '005', name: 'Eqaro', status: 'shipped', when: '[yr]', part: 'AI systems', caseStudy: true,
+    line: 'Rental bond company. LLM KYC verification, a WhatsApp agent for property recommendations and claims, and an AI claims platform.',
+    confirm: 'Eqaro: permission to name, year' },
+  { slug: 'chip-copilot', no: '004', name: 'Chip-design copilot', status: 'done', when: '2023–24', part: 'built the pilot',
+    line: 'Procurement and chip-design copilot pilot for an Indian chip procurement and manufacturing company.' },
+  { slug: 'plainsight', no: '003', name: 'Plainsight', status: 'tbc', when: '[yr]', part: 'built',
+    line: '[one line]. Built in Python.', confirm: 'Plainsight: one-liner, year, status, link' },
+  { slug: 'eazyemailer', no: '002', name: 'EazyEmailer', status: 'tbc', when: '[yr]', part: 'built',
+    line: '[one line]', link: { href: 'https://eazyemailer.com', label: 'eazyemailer.com' }, confirm: 'EazyEmailer: one-liner, year, status' },
+  { slug: 'wejammin', no: '001', name: 'WeJammin', status: 'retired', when: '[yr]', part: 'built alone',
     line: 'Music and video app with audio generation and media mixing in Python. 138,000+ installs before it came off the Play Store.',
-    role: 'Built solo',
-    facts: ['138K+ installs (Google Play Console)'],
-    stack: ['Android', 'Python'],
-  },
-  {
-    slug: 'chip-copilot', name: 'Procurement & chip-design copilot', tags: ['agent'],
-    line: 'Pilot copilot for an Indian chip procurement and manufacturing company (2023–24).',
-    role: 'Built the pilot',
-    facts: [],
-    stack: ['LLMs'],
-  },
-  {
-    slug: 'eazyemailer', name: 'EazyEmailer', tags: ['tool'],
-    line: '[one-liner to come]',
-    role: 'Built',
-    facts: [],
-    stack: [],
-    link: { href: 'https://eazyemailer.com', label: 'eazyemailer.com' },
-    confirm: 'EazyEmailer: one-liner and stack',
-  },
-  {
-    slug: 'plainsight', name: 'Plainsight', tags: ['tool'],
-    line: '[one-liner to come]. Built in Python.',
-    role: 'Built',
-    facts: [],
-    stack: ['Python'],
-    confirm: 'Plainsight: one-liner and link',
-  },
+    confirm: 'WeJammin: year' },
 ];
+
+// Nexus loop, as Proshanto wrote it.
+export const NEXUS_LOOP = [
+  ['triage', 'Triage the problem.'],
+  ['reproduce', 'Reproduce the bug.'],
+  ['plan', 'Plan the fix in plain language. Ask the right person if design or details are missing.'],
+  ['fix', 'Fix it in an isolated environment.'],
+  ['test', 'Test it, with before and after screenshots.'],
+  ['review', 'Review the change with a second agent.'],
+  ['ship', 'Ship after the owner approves, through staging or as a hotfix.'],
+  ['confirm', 'Confirm the error has stopped in production. Reopen if it comes back.'],
+] as const;

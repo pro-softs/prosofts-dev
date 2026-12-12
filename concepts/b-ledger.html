@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept B · Workshop ledger</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/ibm-plex-mono-latin-700-normal.woff2)}
+@font-face{font-family:Space;font-weight:700;src:url(fonts/space-mono-latin-700-normal.woff2)}
+@font-face{font-family:Space;src:url(fonts/space-mono-latin-400-normal.woff2)}
+@font-face{font-family:Elite;src:url(fonts/special-elite-latin-400-normal.woff2)}
+:root{--bg:#e9e8e3;--ink:#121212;--ink2:#5c5b57;--line:#121212;--blue:#1d3fd6;--red:#d0342c;--grid:#d8d7d1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Plex,monospace;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.w{max-width:1280px;margin:0 auto;padding:0 40px}
+header.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:2px solid var(--line);font-size:14px}
+header.bar nav a{color:var(--ink);text-decoration:none;margin-left:26px}
+header.bar nav a:first-child{background:var(--ink);color:var(--bg);padding:2px 8px}
+.name{font:700 clamp(64px,13.2vw,184px)/.86 Space,monospace;letter-spacing:-.065em;margin:46px 0 0;text-transform:lowercase}
+.name span{display:block}
+.name .b{color:var(--blue)}
+.id{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--line);margin-top:40px;background:var(--bg)}
+.id div{padding:14px 16px;border-right:1px solid var(--line)}
+.id div:last-child{border-right:0}
+.id dt{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.id dd{margin:0;font-weight:500;font-size:16px}
+.id .now{background:var(--ink);color:var(--bg)}
+.id .now dt{color:#a9a8a2}
+.blank{border-bottom:1.5px dashed var(--red);color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;margin:72px 0 0;align-items:start}
+.lab{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:0 0 16px;display:flex;gap:10px}
+.lab b{color:var(--blue)}
+.about p{font-size:19px;line-height:1.6;margin:0 0 1em;max-width:46ch}
+.about p:first-of-type{font:500 28px/1.3 Plex;letter-spacing:-.02em}
+.now-card{border:2px solid var(--line);background:#f5f4ef;position:relative}
+.now-card .hd{display:flex;justify-content:space-between;background:var(--blue);color:#fff;padding:10px 16px;font-size:13px;letter-spacing:.1em}
+.now-card .bd{padding:26px 24px 30px}
+.now-card h3{font:700 54px/1 Space;letter-spacing:-.05em;margin:0 0 14px}
+.now-card p{margin:0 0 18px;font-size:17px}
+.sched{display:flex;gap:0;margin-top:18px;border:1.5px solid var(--line)}
+.sched span{flex:1;padding:8px 10px;font-size:12px;border-right:1.5px solid var(--line);letter-spacing:.06em}
+.sched span:last-child{border-right:0}
+.sched span.on{background:var(--ink);color:var(--bg)}
+.stamp{display:inline-block;font:400 15px Elite;letter-spacing:.14em;padding:3px 10px;border:2px solid currentColor;transform:rotate(-6deg);mix-blend-mode:multiply;opacity:.85}
+.stamp.r{color:var(--red)}.stamp.b{color:var(--blue)}.stamp.k{color:#555}
+.now-card .stamp{position:absolute;right:22px;top:62px;font-size:20px;transform:rotate(9deg)}
+h2{font:700 44px/1 Space;letter-spacing:-.05em;margin:104px 0 18px;display:flex;justify-content:space-between;align-items:end}
+h2 small{font:400 14px Plex;letter-spacing:0;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:rgba(245,244,239,.7)}
+th{font:400 11.5px Plex;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:16px 12px;border-bottom:1px solid #bdbcb5;vertical-align:top;font-size:15px}
+tr:last-child td{border-bottom:0}
+td.no{color:var(--ink2);width:56px}
+td.p{font:700 20px/1.2 Space;letter-spacing:-.03em;width:230px}
+td.y{width:110px;color:var(--ink2)}
+td.r{width:200px}
+td.s{width:150px;text-align:center}
+tr.hl{background:#fff}
+tr.hl td.p{color:var(--blue)}
+td .d{color:#2c2c2a;max-width:52ch;display:block}
+footer{margin:120px 0 0;border-top:2px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;font-size:14px}
+footer a{color:var(--ink)}
+.legend{position:fixed;right:16px;bottom:16px;font:13px Plex;background:var(--ink);color:var(--bg);padding:8px 12px}
+</style></head><body><div class="w">
+<header class="bar"><span>P.G. — personal index, est. [year]</span><nav><a href="#">index</a><a href="#">now</a><a href="#">notes</a><a href="#">contact</a></nav></header>
+
+<h1 class="name"><span>proshanto</span><span class="b">gupta.</span></h1>
+
+<dl class="id">
+ <div><dt>based</dt><dd>Bengaluru, India</dd></div>
+ <div><dt>writing software</dt><dd>10+ years</dd></div>
+ <div><dt>first thing shipped</dt><dd><span class="blank">[ what &amp; when ]</span></dd></div>
+ <div><dt>off the clock</dt><dd><span class="blank">[ a hobby ]</span></dd></div>
+ <div class="now"><dt>now building</dt><dd>Nexus →</dd></div>
+</dl>
+
+<section class="two">
+ <div class="about">
+  <div class="lab"><b>§1</b> about me</div>
+  <p>I make software that has to keep working after the demo.</p>
+  <p>I once built an app alone. It passed 138,000 installs, and I learned what it means to be the only person who can fix it.</p>
+  <p>Now I co-run an AI company, build my own tools, and spend a lot of time on one question: what does the system do when the model is wrong?</p>
+  <p><span class="blank">[ one line about you as a person, not an engineer ]</span></p>
+ </div>
+ <div class="now-card">
+  <div class="hd"><span>CURRENT OBSESSION</span><span>FILE 001</span></div>
+  <div class="bd">
+   <h3>Nexus</h3>
+   <p><span class="blank">[ What Nexus is in two sentences. Who it's for. Why now. ]</span></p>
+   <p style="color:var(--ink2);font-size:14px">started [month 2026] · stack [ ] · status [ ]</p>
+   <div class="sched"><span class="on">idea</span><span class="on">prototype</span><span>pilot</span><span>live</span></div>
+  </div>
+  <span class="stamp r">ACTIVE</span>
+ </div>
+</section>
+
+<h2>The ledger <small>everything I've built, newest first · 10 entries</small></h2>
+<table>
+ <thead><tr><th>no.</th><th>project</th><th>what it is</th><th>when</th><th>my part</th><th>status</th></tr></thead>
+ <tbody>
+ <tr class="hl"><td class="no">010</td><td class="p">Nexus</td><td><span class="d"><span class="blank">[ one line ]</span></span></td><td class="y">[yr]</td><td class="r">founder</td><td class="s"><span class="stamp r">ACTIVE</span></td></tr>
+ <tr><td class="no">009</td><td class="p">Project Halo</td><td><span class="d">AI agents testing mobile apps on real devices around the clock, checking UI against Figma, tracing crashes, sending fix PRs an engineer verifies.</span></td><td class="y">[yr]</td><td class="r">founder</td><td class="s"><span class="stamp r">PILOT</span></td></tr>
+ <tr><td class="no">008</td><td class="p">Reliability platform</td><td><span class="d">Rules in the request path, fact checks, a teach loop, evals, simulation, a replay gate.</span></td><td class="y">[yr]</td><td class="r">founder</td><td class="s"><span class="stamp r">BUILDING</span></td></tr>
+ <tr><td class="no">007</td><td class="p">tash</td><td><span class="d">US investing app (YC S26). First designs to the App Store before Demo Day.</span></td><td class="y">2026</td><td class="r">built the app</td><td class="s"><span class="stamp b">SHIPPED</span></td></tr>
+ <tr><td class="no">006</td><td class="p">Pipr</td><td><span class="d">AI workspace for D2C brands on Instagram and WhatsApp.</span></td><td class="y">[yr] –</td><td class="r">co-founder, CTO</td><td class="s"><span class="stamp b">LIVE</span></td></tr>
+ <tr><td class="no">005</td><td class="p">Updraft</td><td><span class="d">UK fintech app, 1M+ users.</span></td><td class="y">[yr] –</td><td class="r">app &amp; releases</td><td class="s"><span class="stamp b">LIVE</span></td></tr>
+ <tr><td class="no">004</td><td class="p">Eqaro</td><td><span class="d">LLM KYC, a WhatsApp agent, an AI claims platform.</span></td><td class="y">[yr]</td><td class="r">AI systems</td><td class="s"><span class="stamp b">SHIPPED</span></td></tr>
+ <tr><td class="no">003</td><td class="p">Chip copilot</td><td><span class="d">Procurement &amp; chip-design copilot pilot.</span></td><td class="y">2023–24</td><td class="r">built the pilot</td><td class="s"><span class="stamp k">DONE</span></td></tr>
+ <tr><td class="no">002</td><td class="p">Plainsight · EazyEmailer</td><td><span class="d"><span class="blank">[ one line each ]</span></span></td><td class="y">[yr]</td><td class="r">built</td><td class="s"><span class="stamp k">[ ]</span></td></tr>
+ <tr><td class="no">001</td><td class="p">WeJammin</td><td><span class="d">Music &amp; video app, audio generation in Python. 138,000+ installs.</span></td><td class="y">[yr]</td><td class="r">alone</td><td class="s"><span class="stamp k">RETIRED</span></td></tr>
+ </tbody>
+</table>
+
+<footer><span>Proshanto Gupta · Bengaluru · <a href="#">hello@prosofts.dev</a></span><span>I also do client work as <a href="#">Prosofts</a> →</span></footer>
+</div><div class="legend">Concept B · Workshop ledger</div></body></html>

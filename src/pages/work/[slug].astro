@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Stamp from '../../components/Stamp.astro';
+import NexusLoop from '../../components/NexusLoop.astro';
 import { getCollection, render } from 'astro:content';
-import { SITE } from '../../data/site';
+import { PROJECTS } from '../../data/work';
 export async function getStaticPaths() {
   const items = await getCollection('work');
   return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
@@ -9,27 +11,23 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const { Content } = await render(item);
 const d = item.data;
+const p = PROJECTS.find((x) => x.slug === item.id);
 ---
-<Base title={`${d.title} · case study · Proshanto Gupta`} description={d.description} og={`work-${item.id}`} type="article">
-  <article class="article">
-    <div class="wrap">
-      <a class="back" href="/#work">← cd ../work</a>
-      <header>
-        <p class="label" style="margin-bottom:14px">~/work/{item.id}</p>
-        <h1>{d.title}</h1>
-        <p class="lede" style="margin:0">{d.description}</p>
-      </header>
-      <dl class="cs-facts">
-        <div><dt>role</dt><dd>{d.role}</dd></div>
+<Base title={`${d.title} · Proshanto Gupta`} description={d.description} og={`work-${item.id}`} type="article" active="projects">
+  <article class="w article">
+    <a class="back" href="/#projects">← the ledger</a>
+    <p class="meta" style="margin-bottom:14px"><span>entry {p?.no}</span><span>{p?.when}</span>{p && <Stamp status={p.status} press={false} />}</p>
+    <h1>{d.title}</h1>
+    <p class="sub">{d.description}</p>
+    <div class="sheet">
+      <dl class="facts">
+        <div><dt>my part</dt><dd>{d.role}</dd></div>
         <div><dt>stack</dt><dd>{d.stack.join(' · ')}</dd></div>
         {d.link && <div><dt>link</dt><dd><a href={d.link} rel="noopener">{d.link.replace(/^https?:\/\//, '')} ↗</a></dd></div>}
       </dl>
-      <div class="md"><Content /></div>
-      <aside class="cta-box">
-        <p class="label" style="margin-bottom:10px">[ next step ]</p>
-        <p>Building something similar? Send me what you have and when you need it.</p>
-        <a class="btn btn-primary" href={SITE.cal} rel="noopener">Book a 20-min call <span class="arr" aria-hidden="true">→</span></a>
-      </aside>
+      {item.id === "nexus" && <div style="margin:36px 0 8px"><h2 class="sr-only">The loop</h2><NexusLoop /></div>}
+      <div class="md" style="margin-top:28px"><Content /></div>
+      <div class="cta"><p>Want to talk about {d.title.split(':')[0]}?</p><a class="btn" href="/#contact">say hello →</a></div>
     </div>
   </article>
 </Base>

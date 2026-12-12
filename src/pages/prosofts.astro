@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Client work · Prosofts · Proshanto Gupta" description="How I work with startup teams through Prosofts: audits, build sprints, and embedded engineering." og="home">
+  <div class="w article">
+    <a class="back" href="/">← index</a>
+    <Label n="6" text="client work" />
+    <h1>From vibe-coded to production-ready.</h1>
+    <p class="sub">Alongside my own projects, I work with a few startup teams in the US and UK through Prosofts. Mobile apps, backends and AI agents, made to keep working.</p>
+    <div class="svcs" style="margin-top:36px">
+      <article class="svc">
+        <span class="n">01</span><h3>Production-readiness audit</h3>
+        <p><span>for</span>Founders with an AI-built app or agent about to meet real users.</p>
+        <p><span>you get</span>A review of security, data rules, payments, store review risks and agent failure modes. A prioritised fix list with prompts your team or your AI tools can act on.</p>
+        <!-- TODO CONFIRM: audit price -->
+        <div class="price">from <b>$1,500</b> · fixed, 3–5 days · credited if we build together</div>
+      </article>
+      <article class="svc">
+        <span class="n">02</span><h3>Build or rescue sprint</h3>
+        <p><span>for</span>A scoped product: a mobile app (React Native/Expo), a full-stack product, or an AI agent taken to production.</p>
+        <p><span>you get</span>Weekly demos. Code in your repo from day one.</p>
+        <!-- TODO CONFIRM: sprint price -->
+        <div class="price">from <b>$6,500</b></div>
+      </article>
+      <article class="svc">
+        <span class="n">03</span><h3>Embedded engineer / fractional CTO</h3>
+        <p><span>for</span>Teams that need a senior engineer every month.</p>
+        <p><span>you get</span>Releases, on-call, architecture, agent reliability, help hiring. Cancel anytime.</p>
+        <!-- TODO CONFIRM: monthly price -->
+        <div class="price">from <b>$4,000</b>/month</div>
+      </article>
+    </div>
+    <p class="aside">Invoiced in USD or GBP · NDA on request · IP is yours on payment · MSA + SOW</p>
+
+    <h2 class="title" style="margin-top:72px">How a project runs.</h2>
+    <ol class="steps">
+      <li><h3>call</h3><p>20 minutes, free. You show me what you have.</p></li>
+      <li><h3>audit or scope</h3><p>Fixed price, written plan, no surprises.</p></li>
+      <li><h3>build</h3><p>Weekly demos, code in your GitHub, apps in your store accounts.</p></li>
+      <li><h3>handover or stay on</h3><p>Docs and a walkthrough, or I keep running it monthly.</p></li>
+    </ol>
+    <div class="cta"><p>IST (UTC+5:30): a full working day with the UK, mornings with US East. I reply within one UK/US business day.</p><a class="btn" href={SITE.cal} rel="noopener">book 20 minutes →</a></div>
+  </div>
+</Base>

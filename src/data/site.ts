@@ -1,5 +1,6 @@
 // Single source for contact details and links.
 export const SITE = {
+  tagline: 'I build software that has to keep working after the demo.',
   name: 'Prosofts',
   person: 'Proshanto Gupta',
   url: 'https://prosofts.dev',

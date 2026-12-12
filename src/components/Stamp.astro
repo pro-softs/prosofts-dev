@@ -1,0 +1,7 @@
+---
+import type { Status } from '../data/work';
+import { STATUS_TONE } from '../data/work';
+interface Props { status: Status; press?: boolean }
+const { status, press = true } = Astro.props;
+---
+<span class:list={['stamp', STATUS_TONE[status], { press }]}>{status === 'tbc' ? '[ ? ]' : status}</span>

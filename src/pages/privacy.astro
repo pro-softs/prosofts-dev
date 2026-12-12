@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 ---
 <Base title="Privacy · Prosofts" description="What this site collects (almost nothing) and why." og="home">
-  <article class="article">
-    <div class="wrap">
-      <a class="back" href="/">← cd ~</a>
-      <header><h1>Privacy</h1><p class="meta">last updated 2026-12-12</p></header>
+  <article class="w article">
+    
+      <a class="back" href="/">← index</a>
+      <h1>Privacy</h1><p class="meta">last updated 2026-12-12</p><div class="sheet">
       <div class="md">
         <!-- TODO CONFIRM: analytics choice (Plausible or none) and that this text matches -->
         <p>This site does not use cookies and does not track you across other sites.</p>
@@ -17,6 +17,6 @@ import { SITE } from '../data/site';
         <h2>Your data</h2>
         <p>Ask me to see or delete anything you've sent me and I'll do it. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
       </div>
-    </div>
+  </div>
   </article>
 </Base>

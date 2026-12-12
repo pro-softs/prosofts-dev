@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept C · .plan</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/ibm-plex-mono-latin-700-normal.woff2)}
+:root{--bg:#141310;--fg:#dad4c6;--dim:#8b8578;--faint:#5d584e;--g:#a6d189;--r:#e78a6e;--y:#e5c07b}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--fg);font:16px/1.7 Plex,monospace;
+ background:radial-gradient(ellipse at 50% -10%,#1f1d18,transparent 60%),var(--bg)}
+.w{max-width:84ch;margin:0 auto;padding:56px 24px 96px}
+pre{margin:0;font:inherit;white-space:pre}
+.banner{color:var(--g);font-size:13px;line-height:1.02;font-family:Menlo,"DejaVu Sans Mono",monospace;margin:28px 0 30px}
+.d{color:var(--dim)}.f{color:var(--faint)}.g{color:var(--g)}.r{color:var(--r)}.y{color:var(--y)}
+.top{display:flex;justify-content:space-between;color:var(--faint);font-size:13.5px;border-bottom:1px solid #2a2822;padding-bottom:12px}
+.top a{color:var(--dim);text-decoration:none;margin-left:18px}.top a:hover{color:var(--g)}
+.hd{color:var(--fg);font-weight:500;margin:52px 0 12px}
+.hd::before{content:"## ";color:var(--faint)}
+p{margin:0 0 1em}
+a{color:var(--fg);text-decoration-color:var(--g);text-underline-offset:3px}
+.blank{color:var(--y);background:#e5c07b14;padding:0 4px;border:1px dashed #e5c07b55}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--g);vertical-align:-.2em;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.box{border:1px solid #2f2c25;padding:18px 20px;margin:8px 0 0;background:#1a1914}
+.legend{position:fixed;right:16px;bottom:16px;font:13px Plex;background:var(--fg);color:var(--bg);padding:8px 12px}
+</style></head><body><div class="w">
+<div class="top"><span>~ proshanto.dev</span><span><a href="#">plan</a><a href="#">projects</a><a href="#">notes</a><a href="#">mail</a></span></div>
+<pre class="banner" aria-label="proshanto gupta">██████╗ ██████╗  ██████╗ ███████╗██╗  ██╗ █████╗ ███╗   ██╗████████╗ ██████╗ 
+██╔══██╗██╔══██╗██╔═══██╗██╔════╝██║  ██║██╔══██╗████╗  ██║╚══██╔══╝██╔═══██╗
+██████╔╝██████╔╝██║   ██║███████╗███████║███████║██╔██╗ ██║   ██║   ██║   ██║
+██╔═══╝ ██╔══██╗██║   ██║╚════██║██╔══██║██╔══██║██║╚██╗██║   ██║   ██║   ██║
+██║     ██║  ██║╚██████╔╝███████║██║  ██║██║  ██║██║ ╚████║   ██║   ╚██████╔╝
+╚═╝     ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝</pre>
+<pre><span class="g">$</span> finger proshanto
+<span class="d">Login:</span> proshanto                     <span class="d">Name:</span> Proshanto Gupta
+<span class="d">Directory:</span> /home/bengaluru            <span class="d">Shell:</span> /bin/zsh
+<span class="d">Writing software for:</span> 10+ years      <span class="d">Timezone:</span> IST (UTC+5:30)
+<span class="d">Last login</span> Sat Dec 12 2026 on ttys001 from bengaluru
+<span class="d">Mail:</span> hello@prosofts.dev         <span class="g">● online</span></pre>
+
+<p class="hd">Plan:</p>
+<p>I build software that has to keep working after the demo.</p>
+<p>Years ago I built a music and video app on my own. It passed 138,000 installs, and I was the only person who could fix it when it broke. That shaped everything after.</p>
+<p>Today I co-run an AI company, build my own tools on the side, and think mostly about one question: what does the system do when the model is wrong?</p>
+<p><span class="blank">[ a line about you that isn't about work ]</span></p>
+
+<p class="hd">Projects:</p>
+<pre><span class="g">$</span> tree ~/projects -L 1 --sort=mtime
+<span class="d">~/projects</span>
+├── <span class="y">nexus/</span>             <span class="r">[active]</span>    <span class="blank">what it is, one line</span>
+├── halo/              <span class="r">[pilot]</span>     AI agents that QA mobile apps on real devices 24/7
+├── reliability/       <span class="r">[building]</span>  rules, fact checks, evals, replay gate for agents
+├── pipr/              <span class="g">[live]</span>      AI workspace for D2C brands · co-founder, CTO
+├── tash/              <span class="g">[shipped]</span>   YC S26 investing app · App Store before Demo Day
+├── updraft/           <span class="g">[live]</span>      UK fintech · the app 1M+ people use
+├── eqaro/             <span class="g">[shipped]</span>   KYC, WhatsApp agent, AI claims platform
+├── chip-copilot/      <span class="f">[done]</span>      procurement &amp; chip-design pilot, 2023–24
+├── plainsight/        <span class="f">[ ? ]</span>       python · <span class="blank">one line</span>
+├── eazyemailer/       <span class="f">[ ? ]</span>       <span class="blank">one line</span>
+└── wejammin/          <span class="f">[retired]</span>   music &amp; video app · built alone · 138K installs
+
+11 directories</pre>
+
+<p class="hd">Currently:</p>
+<div class="box"><pre><span class="g">$</span> cat ~/projects/nexus/README
+<span class="blank">[ Nexus: what it is, why you're building it, what's hard about it,
+  what you'd like people to try. Three or four plain lines. ]</span></pre></div>
+
+<p class="hd">Notes:</p>
+<pre><span class="f">2026-12</span>  Prompts are suggestions. Harnesses are law.
+<span class="f">2026-12</span>  How to test an AI agent (and trust the judge)
+<span class="f">2026-12</span>  Testing software when AI writes the code
+<span class="f">2026-12</span>  From vibe-coded to production-ready: 12 things I check</pre>
+
+<p class="hd">Elsewhere:</p>
+<pre>github · x/@proguptaX · linkedin · <a href="#">prosofts</a> <span class="d">(I take some client work)</span>
+
+<span class="g">$</span> <span class="cur"></span></pre>
+</div><div class="legend">Concept C · .plan file</div></body></html>

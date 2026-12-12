@@ -1,0 +1,17 @@
+---
+import { NEXUS_LOOP } from '../data/work';
+---
+<div class="nexus-loop">
+  <p class="loop-in"><span class="k">watches →</span>
+    {['Sentry', 'OpenTelemetry', 'deploys', 'site checks', 'Linear', 'Slack', 'WhatsApp'].map((s) => <span class="src">{s}</span>)}
+  </p>
+  <ol class="loop" data-loop aria-label="The Nexus loop">
+    {NEXUS_LOOP.map(([k, v], i) => (
+      <li style={`--i:${i}`} class={k === 'ship' ? 'gate' : undefined}>
+        <h3>{k}</h3><p>{v}</p>
+        {k === 'ship' && <span class="stamp r">needs you</span>}
+      </li>
+    ))}
+  </ol>
+  <p class="loop-out"><span>↺ <b>reopens the task</b> if the error comes back</span><span>agents never merge on their own</span></p>
+</div>

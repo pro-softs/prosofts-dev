@@ -1,237 +1,141 @@
 ---
 import Base from '../layouts/Base.astro';
-import SecTitle from '../components/SecTitle.astro';
+import Label from '../components/Label.astro';
+import Stamp from '../components/Stamp.astro';
+import NexusLoop from '../components/NexusLoop.astro';
 import CopyEmail from '../components/CopyEmail.astro';
-import HeroDiagram from '../components/HeroDiagram.astro';
-import WorkCard from '../components/WorkCard.astro';
 import { SITE, SHOW_DRAFTS } from '../data/site';
-import { WORK, FILTERS } from '../data/work';
+import { PROJECTS } from '../data/work';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft))
-  .sort((a, b) => +b.data.date - +a.data.date)
-  .slice(0, 4);
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toISOString().slice(0, 7);
 
 const jsonld = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person', '@id': `${SITE.url}/#person`, name: SITE.person,
-      jobTitle: 'Independent senior engineer', worksFor: { '@id': `${SITE.url}/#service` },
-      address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
-      url: SITE.url, email: `mailto:${SITE.email}`, sameAs: [SITE.linkedin, SITE.x, SITE.github],
-      knowsAbout: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Python', 'AI agents'],
-    },
-    {
-      '@type': 'ProfessionalService', '@id': `${SITE.url}/#service`, name: 'Prosofts', url: SITE.url,
-      founder: { '@id': `${SITE.url}/#person` }, areaServed: ['US', 'GB'],
-      description: 'Production-readiness audits, build and rescue sprints, and embedded engineering for startups: mobile apps, backends and AI agents.',
-      address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
-    },
-  ],
+  '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
+  jobTitle: 'Software engineer and founder',
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  sameAs: [SITE.linkedin, SITE.x, SITE.github],
+  knowsAbout: ['AI agents', 'React Native', 'TypeScript', 'Python', 'Next.js', 'Postgres'],
 };
-
-const proof = [
-  { k: 'Updraft', v: '1M+', rest: ' users', count: 1 },
-  { k: 'tash', v: 'YC S26', rest: '' },
-  { k: 'Pipr', v: 'co-founder', rest: ' / CTO' },
-  { k: 'WeJammin', v: '138K', rest: ' installs', count: 138 },
-];
 ---
-<Base title="Proshanto Gupta · From vibe-coded to production-ready" jsonld={jsonld} home>
+<Base title="Proshanto Gupta · personal index" description="Proshanto Gupta, software engineer in Bengaluru. Building Nexus: self-maintaining software. Everything I've built, in one ledger." jsonld={jsonld} active="index">
+  <div class="w">
+    <h1 class="name" aria-label="Proshanto Gupta"><span style="--n:9" aria-hidden="true">proshanto</span><span class="b" style="--n:6;--d:.45s" aria-hidden="true">gupta.</span></h1>
 
-  <!-- [ 00 · whoami ] -->
-  <section class="hero" aria-label="00 · whoami">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <p class="prompt"><span class="ps">$ </span><span class="t1">whoami</span><br /><span class="t2">proshanto gupta · founder, prosofts</span></p>
-          <h1 class="h1">From vibe&#8209;coded to production&#8209;ready<span class="u">.</span></h1>
-          <p class="lede">I'm Proshanto Gupta, founder of Prosofts. For 10+ years I've built mobile apps, backends and AI agents for startups in the US and UK. I turn ideas and prototypes into systems real users can rely on.</p>
-          <div class="ctas">
-            <a class="btn btn-primary" href={SITE.cal} rel="noopener">Book a 20-min call <span class="arr" aria-hidden="true">→</span></a>
-            <CopyEmail />
+    <dl class="id">
+      <div><dt>based</dt><dd>Bengaluru, India</dd></div>
+      <div><dt>writing software</dt><dd>10+ years</dd></div>
+      <!-- TODO CONFIRM: first thing shipped, and a hobby -->
+      <div><dt>first thing shipped</dt><dd><span class="blank">[ what &amp; when ]</span></dd></div>
+      <div><dt>off the clock</dt><dd><span class="blank">[ a hobby ]</span></dd></div>
+      <div class="now"><dt>now building</dt><dd><a href="/work/nexus">Nexus →</a></dd></div>
+    </dl>
+
+    <!-- § 1 about + current obsession -->
+    <section class="sec two" aria-labelledby="s-about">
+      <div class="about">
+        <Label n="1" text="about me" id="s-about" />
+        <!-- TODO CONFIRM: real photo at public/me.jpg -->
+        <div class="photo" role="img" aria-label="Photo placeholder">[ photo ]</div>
+        <p class="lead">{SITE.tagline}</p>
+        <p>I've been writing software for more than ten years, from Bengaluru. I once built an app alone and took it past 138,000 installs. I learned what it means to be the only person who can fix it.</p>
+        <p>I also build and run an app that over a million people use, took a YC company to the App Store before Demo Day, and co-founded Pipr, where I run engineering.</p>
+        <p>Most of what I build now is about one question: what does the system do when the model is wrong? Nexus is my answer for maintenance.</p>
+        <!-- TODO CONFIRM: one line about you as a person -->
+        <p><span class="blank">[ one line about you as a person, not an engineer ]</span></p>
+      </div>
+
+      <article class="file" aria-labelledby="nexus-h">
+        <div class="hd"><span>CURRENT OBSESSION</span><span>FILE 011</span></div>
+        <div class="bd">
+          <h3 id="nexus-h">Nexus</h3>
+          <p class="tl">Self-maintaining software.</p>
+          <p>An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves. People only review and handle the hard cases.</p>
+          <ul class="chips" aria-label="The loop">
+            <li>triage</li><li>reproduce</li><li>plan</li><li>fix</li><li>test</li><li>review</li><li class="gate">you approve</li><li>ship</li><li>confirm</li>
+          </ul>
+          <div class="row">
+            <a class="btn" href="/work/nexus">read how it works →</a>
+            <a class="link" href="#loop">see the loop ↓</a>
           </div>
-          <!-- TODO CONFIRM: availability wording in the status line -->
-          <p class="status"><span class="dot" aria-hidden="true"></span><span>available for 1 new client</span><span class="faint">·</span><span>IST (UTC+5:30)</span><span class="faint">·</span><span>full UK overlap, US mornings</span></p>
         </div>
-        <HeroDiagram />
-      </div>
-      <ul class="proof" aria-label="Proof">
-        {proof.map((p, i) => (
-          <li style={`--i:${i}`}>
-            <span class="k">{p.k}</span>
-            <span class="v"><em data-count={p.count}>{p.v}</em>{p.rest}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+        <Stamp status="active" />
+      </article>
+    </section>
 
-  <!-- [ 01 · why ] -->
-  <section class="sec" aria-labelledby="s-why" id="why">
-    <div class="wrap">
-      <SecTitle n="01" label="why" id="s-why" />
-      <div class="why-grid">
-        <div class="prose">
-          <p class="h2" role="heading" aria-level="3">I'm the engineer who gets the call when it breaks.</p>
-          <!-- TODO CONFIRM: tone of the "why" section -->
-          <p class="reveal">I've spent ten years building software that real people depend on. I built WeJammin, a music and video app, on my own and grew it past 138,000 installs. I learned what it takes to keep an app alive when you're the only one who can fix it.</p>
-          <p class="reveal">Since then I've been the engineer founders bring in when an app has to work: I took tash (YC S26) from first designs to the App Store before Demo Day, and I build and run the app for Updraft, a UK fintech with over a million users.</p>
-          <p class="reveal">Today I co-run Pipr, an AI workspace for D2C brands, and I build AI agents with Claude, Figma and MCPs every day. What I've learned: reliability doesn't come from a better prompt. It comes from the system around it: rules in code, tests that catch regressions, and someone accountable when it breaks.</p>
-          <p class="reveal dim">What I won't do: hand you to an account manager, or hold your code hostage. It lives in your GitHub from day one.</p>
+    <!-- § 2 nexus loop -->
+    <section class="sec" aria-labelledby="s-loop" id="loop">
+      <Label n="2" text="how nexus works" id="s-loop" />
+      <h2 class="title">Something breaks. Nexus closes the loop. <small>a person approves every change</small></h2>
+      <NexusLoop />
+      <div class="needs">
+        <div class="k">needs you</div>
+        <div class="v">
+          <p>The owner sees one screen: approvals with evidence, and the tough cases Nexus refuses to guess on.</p>
+          <p>Payments, auth, database migrations, data deletion, or anything it couldn't reproduce.</p>
         </div>
-        <aside aria-label="Photo">
-          <!-- TODO CONFIRM: real photo at public/me.jpg (square). Never a stock photo. -->
-          <div class="photo"><span class="label">[ photo · me.jpg ]</span></div>
-          <p class="label photo-meta">proshanto gupta · bengaluru</p>
-        </aside>
       </div>
+    </section>
 
-      <h3 class="label" style="margin-top:72px">[ experience ]</h3>
-      <!-- TODO CONFIRM: all timeline dates -->
-      <div class="tl" data-timeline>
-      <span class="rail" aria-hidden="true"></span>
-      <ol class="timeline">
-        <li><span class="when">now</span><span class="what">Founder, Prosofts <span>·</span> Co-founder & CTO, Pipr</span></li>
-        <li><span class="when">2026</span><span class="what">Engineer for tash <span>(YC S26)</span></span></li>
-        <li><span class="when">[year]–now</span><span class="what">Mobile app & releases, Updraft</span></li>
-        <li><span class="when">[year]</span><span class="what">AI systems for Eqaro</span></li>
-        <li><span class="when">2023–24</span><span class="what">Procurement & chip-design copilot pilot</span></li>
-        <li><span class="when">[year]</span><span class="what">WeJammin <span>(solo, 138K installs)</span></span></li>
-      </ol>
-      </div>
-    </div>
-  </section>
+    <!-- § 3 ledger -->
+    <section class="sec" aria-labelledby="s-ledger" id="projects">
+      <Label n="3" text="the ledger" id="s-ledger" />
+      <h2 class="title">Everything I've built. <small>newest first · {PROJECTS.length} entries</small></h2>
+      <table class="ledger">
+        <caption class="sr-only">Projects by Proshanto Gupta, newest first</caption>
+        <thead><tr><th scope="col">no.</th><th scope="col">project</th><th scope="col">what it is</th><th scope="col">when</th><th scope="col">my part</th><th scope="col">status</th></tr></thead>
+        <tbody>
+          {PROJECTS.map((p, i) => (
+            <tr class:list={[{ hl: i === 0 }, 'rise']}>
+              {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
+              <td class="no">{p.no}</td>
+              <th scope="row" class="p">
+                {p.caseStudy ? <a href={`/work/${p.slug}`}>{p.name}</a> : p.name}
+                {p.caseStudy && <a class="more" href={`/work/${p.slug}`} aria-label={`Read about ${p.name}`}>read →</a>}
+              </th>
+              <td class="d">{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> <a href={p.link.href} rel="noopener">{p.link.label} ↗</a></>}</td>
+              <td class="y">{p.when}</td>
+              <td class="r">{p.part}</td>
+              <td class="s"><Stamp status={p.status} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
 
-  <!-- [ 02 · services ] -->
-  <section class="sec" aria-labelledby="s-services" id="services">
-    <div class="wrap">
-      <SecTitle n="02" label="services" id="s-services" />
-      <p class="h2" role="heading" aria-level="3">Three ways to work with me.</p>
-      <div class="cards3">
-        <article class="svc reveal">
-          <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="22" height="28" rx="2" /><path d="M12 13h12M12 18h12M12 23h7" /><circle cx="27" cy="27" r="6" /><path d="M31.5 31.5L36 36" /></svg>
-          <span class="num">01</span>
-          <h3 class="h3">Production-readiness audit</h3>
-          <dl>
-            <div><dt>for</dt><dd>Founders with an AI-built (vibe-coded) app or agent about to meet real users.</dd></div>
-            <div><dt>you get</dt><dd>I review security, data rules, payments, store review risks and agent failure modes. You get a prioritised fix list with prompts your team or your AI tools can act on.</dd></div>
-          </dl>
-          <!-- TODO CONFIRM: audit price -->
-          <div class="price"><b>from <span>$1,500</span></b><small>fixed · 3–5 days · credited if we build together</small></div>
-          <a class="btn" href={SITE.cal} rel="noopener">Book an audit <span class="arr" aria-hidden="true">→</span></a>
-        </article>
-        <article class="svc reveal">
-          <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 12l-7 8 7 8M27 12l7 8-7 8M22 8l-4 24" /></svg>
-          <span class="num">02</span>
-          <h3 class="h3">Build or rescue sprint</h3>
-          <dl>
-            <div><dt>for</dt><dd>A scoped product: a mobile app (React Native/Expo), a full-stack product, or an AI agent taken to production.</dd></div>
-            <div><dt>you get</dt><dd>Weekly demos. Code in your repo from day one.</dd></div>
-          </dl>
-          <!-- TODO CONFIRM: sprint price -->
-          <div class="price"><b>from <span>$6,500</span></b><small>per scoped sprint</small></div>
-          <a class="btn" href={SITE.cal} rel="noopener">Scope a sprint <span class="arr" aria-hidden="true">→</span></a>
-        </article>
-        <article class="svc reveal">
-          <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M31 14a12 12 0 1 0 2 9" /><path d="M33 7v8h-8" /><path d="M20 13v8l5 3" /></svg>
-          <span class="num">03</span>
-          <h3 class="h3">Embedded engineer / fractional CTO</h3>
-          <dl>
-            <div><dt>for</dt><dd>Teams that need a senior engineer on the product every month.</dd></div>
-            <div><dt>you get</dt><dd>Releases, on-call, architecture, agent reliability, and help hiring. Monthly, cancel anytime.</dd></div>
-          </dl>
-          <!-- TODO CONFIRM: monthly price -->
-          <div class="price"><b>from <span>$4,000</span></b><small>per month</small></div>
-          <a class="btn" href={SITE.cal} rel="noopener">Talk about it <span class="arr" aria-hidden="true">→</span></a>
-        </article>
-      </div>
-      <p class="fine">Invoiced in USD or GBP · NDA on request · IP is yours on payment</p>
-    </div>
-  </section>
-
-  <!-- [ 03 · work ] -->
-  <section class="sec" aria-labelledby="s-work" id="work">
-    <div class="wrap">
-      <SecTitle n="03" label="work" id="s-work" />
-      <p class="h2" role="heading" aria-level="3">Things I've built that are live or were used by real people.</p>
-      <ul class="filters js-only" aria-label="Filter work by type">
-        {FILTERS.map((f) => <li><button class="chip" type="button" data-filter={f} aria-pressed={f === 'all' ? 'true' : 'false'}>{f}</button></li>)}
-      </ul>
-      <p class="sr-only" aria-live="polite" data-filter-status></p>
-      <div class="work-grid" data-work>
-        {WORK.map((item) => <WorkCard item={item} />)}
-      </div>
-      <p class="longer">Read the long versions →
-        <a href="/work/pipr">pipr</a><a href="/work/tash">tash</a><a href="/work/updraft">updraft</a><a href="/work/eqaro">eqaro</a>
-      </p>
-
-      <!-- Testimonials: hidden until real quotes with name, title, company are supplied.
-           TODO CONFIRM: quotes requested from Updraft, tash, Eqaro, Pipr co-founder -->
-    </div>
-  </section>
-
-  <!-- [ 04 · how i work ] -->
-  <section class="sec" aria-labelledby="s-how" id="how">
-    <div class="wrap">
-      <SecTitle n="04" label="how i work" id="s-how" />
-      <p class="h2" role="heading" aria-level="3">How a project runs.</p>
-      <div class="steps-wrap">
-      <span class="line" aria-hidden="true"></span>
-      <ol class="steps">
-        <li class="reveal"><h3>call</h3><p>20 minutes, free. You show me what you have.</p></li>
-        <li class="reveal"><h3>audit or scope</h3><p>Fixed price, written plan, no surprises.</p></li>
-        <li class="reveal"><h3>build</h3><p>Weekly demos, code in your GitHub, apps in your store accounts.</p></li>
-        <li class="reveal"><h3>handover or stay on</h3><p>Docs and a walkthrough, or I keep running it monthly.</p></li>
-      </ol>
-      </div>
-      <dl class="facts-grid">
-        <div><dt>stack</dt><dd>React Native / Expo · TypeScript · Node · Python · Postgres / Mongo · AI agents (Claude, OpenAI), MCPs</dd></div>
-        <div><dt>tools</dt><dd>Claude Code, Figma, Sentry, GitHub Actions, EAS. Every AI-written change is reviewed by me.</dd></div>
-        <div><dt>timezone</dt><dd>Bengaluru, IST (UTC+5:30). Full working day with the UK, mornings with US East, async with US West.</dd></div>
-        <div><dt>contracts</dt><dd>MSA + SOW, mutual NDA, IP assigned to you on payment.</dd></div>
-        <div><dt>payment</dt><dd>USD or GBP invoices.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- [ 05 · writing ] -->
-  <section class="sec" aria-labelledby="s-writing" id="writing">
-    <div class="wrap">
-      <SecTitle n="05" label="writing" id="s-writing" />
-      <p class="h2" role="heading" aria-level="3">Notes from building things that have to work.</p>
-      <ul class="posts">
+    <!-- § 4 notes -->
+    <section class="sec" aria-labelledby="s-notes" id="notes">
+      <Label n="4" text="notes" id="s-notes" />
+      <h2 class="title">Things I write down. <small><a href="/writing">all notes</a> · <a href="/rss.xml">rss</a></small></h2>
+      <ul class="notes">
         {posts.map((p) => (
-          <li class="reveal">
-            <a href={`/writing/${p.id}`}>
-              <span class="date">{fmt(p.data.date)}</span>
-              <span><span class="t">{p.data.title}{p.data.draft && <span class="draft-tag">draft</span>}</span><span class="d">{p.data.description}</span></span>
-              <span class="meta">{p.data.readingTime} · {p.data.tags[0]}</span>
-            </a>
-          </li>
+          <li class="rise"><a href={`/writing/${p.id}`}>
+            <span class="dt">{fmt(p.data.date)}</span>
+            <span><span class="t">{p.data.title}{p.data.draft && <span class="draft">DRAFT</span>}</span><span class="ds">{p.data.description}</span></span>
+            <span class="m">{p.data.readingTime}</span>
+          </a></li>
         ))}
       </ul>
-      <p class="longer"><a href="/writing">All writing →</a> <a href="/rss.xml">RSS</a></p>
-    </div>
-  </section>
+    </section>
 
-  <!-- [ 06 · hire ] -->
-  <section class="sec hire" aria-labelledby="s-hire" id="hire">
-    <div class="wrap">
-      <SecTitle n="06" label="hire" id="s-hire" />
-      <p class="h2" role="heading" aria-level="3">Tell me what you're building.</p>
-      <CopyEmail big />
-      <p class="lede" style="margin-bottom:28px">Send me a link to the app or repo, what's breaking, and when you need it. I reply within one UK/US business day.</p>
-      <div class="row">
-        <a class="btn btn-primary" href={SITE.cal} rel="noopener">Book a 20-min call <span class="arr" aria-hidden="true">→</span></a>
+    <!-- § 5 contact -->
+    <section class="sec" aria-labelledby="s-contact" id="contact">
+      <Label n="5" text="say hello" id="s-contact" />
+      <div class="contact">
+        <div>
+          <p style="margin:0 0 10px">Building something that has to keep working? Want to try Nexus? Or just want to talk shop?</p>
+          <CopyEmail />
+          <p class="aside">I also take on a little client work through Prosofts. <a href="/prosofts">How that works →</a></p>
+        </div>
+        <ul>
+          <li><span>github</span><a href={SITE.github} rel="me noopener">github ↗</a></li>
+          <li><span>x</span><a href={SITE.x} rel="me noopener">@proguptaX ↗</a></li>
+          <li><span>linkedin</span><a href={SITE.linkedin} rel="me noopener">linkedin ↗</a></li>
+          <li><span>timezone</span><span style="color:var(--ink)">IST · UTC+5:30</span></li>
+        </ul>
       </div>
-      <ul class="socials">
-        <li><a href={SITE.linkedin} rel="noopener me">LinkedIn ↗</a></li>
-        <li><a href={SITE.x} rel="noopener me">X @proguptaX ↗</a></li>
-        <li><a href={SITE.github} rel="noopener me">GitHub ↗</a></li>
-      </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
