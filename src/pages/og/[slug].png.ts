@@ -15,7 +15,7 @@ export async function getStaticPaths() {
   const posts = await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft);
   const work = await getCollection('work');
   return [
-    { params: { slug: 'home' }, props: { kicker: 'personal index', title: 'proshanto gupta.' } },
+    { params: { slug: 'home' }, props: { kicker: 'finger proshanto', title: 'Proshanto Gupta. Building Nexus: self-maintaining software.' } },
     { params: { slug: 'writing' }, props: { kicker: '§ notes', title: 'Things I write down.' } },
     ...posts.map((p) => ({ params: { slug: `writing-${p.id}` }, props: { kicker: `§ notes · ${p.data.readingTime}`, title: p.data.title } })),
     ...work.map((w) => ({ params: { slug: `work-${w.id}` }, props: { kicker: `§ ledger · ${w.id}`, title: w.data.title } })),
@@ -28,12 +28,12 @@ export const GET: APIRoute = async ({ props }) => {
   const { kicker, title } = props as { kicker: string; title: string };
   const tree = h('div', {
     width: 1200, height: 630, display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-    padding: '72px 80px', background: '#e9e8e3', color: '#121212', fontFamily: 'Plex', border: '10px solid #121212',
+    padding: '72px 80px', background: '#141310', color: '#dcd6c8', fontFamily: 'Plex',
   }, [
-    h('div', { display: 'flex', fontSize: 28, color: '#1d3fd6', letterSpacing: '0.1em', textTransform: 'uppercase' }, kicker),
+    h('div', { display: 'flex', fontSize: 28, color: '#a6d189' }, `$ ${kicker}`),
     h('div', { display: 'flex', fontSize: title.length > 48 ? 58 : 70, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.1, maxWidth: 1000 }, title),
-    h('div', { display: 'flex', justifyContent: 'space-between', fontSize: 26, color: '#4f4e4a', borderTop: '3px solid #121212', paddingTop: 28 }, [
-      h('div', { display: 'flex' }, [h('span', { color: '#121212' }, 'P.G. — '), h('span', { color: '#1d3fd6' }, 'prosofts.dev')]),
+    h('div', { display: 'flex', justifyContent: 'space-between', fontSize: 26, color: '#9a9486', borderTop: '1px solid #2e2b25', paddingTop: 28 }, [
+      h('div', { display: 'flex' }, [h('span', { color: '#9a9486' }, '~ '), h('span', { color: '#dcd6c8' }, 'proshanto')]),
       h('div', { display: 'flex' }, 'Proshanto Gupta · Bengaluru'),
     ]),
   ]);

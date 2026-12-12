@@ -2,140 +2,99 @@
 import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import Stamp from '../components/Stamp.astro';
+import Banner from '../components/Banner.astro';
 import NexusLoop from '../components/NexusLoop.astro';
-import CopyEmail from '../components/CopyEmail.astro';
 import { SITE, SHOW_DRAFTS } from '../data/site';
 import { PROJECTS } from '../data/work';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toISOString().slice(0, 7);
-
 const jsonld = {
-  '@context': 'https://schema.org',
-  '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
-  jobTitle: 'Software engineer and founder',
-  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  '@context': 'https://schema.org', '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
+  jobTitle: 'Software engineer and founder', address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
-  knowsAbout: ['AI agents', 'React Native', 'TypeScript', 'Python', 'Next.js', 'Postgres'],
 };
 ---
-<Base title="Proshanto Gupta · personal index" description="Proshanto Gupta, software engineer in Bengaluru. Building Nexus: self-maintaining software. Everything I've built, in one ledger." jsonld={jsonld} active="index">
+<Base title="proshanto · .plan" description="Proshanto Gupta, software engineer in Bengaluru. Building Nexus: self-maintaining software. Projects, notes, and how to reach me." jsonld={jsonld} active="index">
   <div class="w">
-    <h1 class="name" aria-label="Proshanto Gupta"><span style="--n:9" aria-hidden="true">proshanto</span><span class="b" style="--n:6;--d:.45s" aria-hidden="true">gupta.</span></h1>
+    <h1 class="sr-only">Proshanto Gupta</h1>
+    <Banner />
 
-    <dl class="id">
-      <div><dt>based</dt><dd>Bengaluru, India</dd></div>
-      <div><dt>writing software</dt><dd>10+ years</dd></div>
-      <!-- TODO CONFIRM: first thing shipped, and a hobby -->
-      <div><dt>first thing shipped</dt><dd><span class="blank">[ what &amp; when ]</span></dd></div>
-      <div><dt>off the clock</dt><dd><span class="blank">[ a hobby ]</span></dd></div>
-      <div class="now"><dt>now building</dt><dd><a href="/work/nexus">Nexus →</a></dd></div>
+    <p class="cmd who">finger proshanto</p>
+    <dl class="finger who">
+      <div><dt>Login</dt><dd>proshanto</dd></div>
+      <div><dt>Name</dt><dd>Proshanto Gupta</dd></div>
+      <div><dt>Directory</dt><dd>/home/bengaluru</dd></div>
+      <div><dt>Timezone</dt><dd>IST (UTC+5:30)</dd></div>
+      <div><dt>Writing software for</dt><dd>10+ years</dd></div>
+      <div><dt>Now building</dt><dd><a href="/work/nexus">nexus</a></dd></div>
+      <div class="wide"><dt>Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
     </dl>
 
-    <!-- § 1 about + current obsession -->
-    <section class="sec two" aria-labelledby="s-about">
-      <div class="about">
-        <Label n="1" text="about me" id="s-about" />
-        <!-- TODO CONFIRM: real photo at public/me.jpg -->
-        <div class="photo" role="img" aria-label="Photo placeholder">[ photo ]</div>
-        <p class="lead">{SITE.tagline}</p>
-        <p>I've been writing software for more than ten years, from Bengaluru. I once built an app alone and took it past 138,000 installs. I learned what it means to be the only person who can fix it.</p>
-        <p>I also build and run an app that over a million people use, took a YC company to the App Store before Demo Day, and co-founded Pipr, where I run engineering.</p>
-        <p>Most of what I build now is about one question: what does the system do when the model is wrong? Nexus is my answer for maintenance.</p>
-        <!-- TODO CONFIRM: one line about you as a person -->
-        <p><span class="blank">[ one line about you as a person, not an engineer ]</span></p>
-      </div>
-
-      <article class="file" aria-labelledby="nexus-h">
-        <div class="hd"><span>CURRENT OBSESSION</span><span>FILE 011</span></div>
-        <div class="bd">
-          <h3 id="nexus-h">Nexus</h3>
-          <p class="tl">Self-maintaining software.</p>
-          <p>An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves. People only review and handle the hard cases.</p>
-          <ul class="chips" aria-label="The loop">
-            <li>triage</li><li>reproduce</li><li>plan</li><li>fix</li><li>test</li><li>review</li><li class="gate">you approve</li><li>ship</li><li>confirm</li>
-          </ul>
-          <div class="row">
-            <a class="btn" href="/work/nexus">read how it works →</a>
-            <a class="link" href="#loop">see the loop ↓</a>
-          </div>
-        </div>
-        <Stamp status="active" />
-      </article>
+    <section class="sec" aria-labelledby="s-plan">
+      <Label n="1" text="Plan:" id="s-plan" />
+      <p>{SITE.tagline}</p>
+      <p>I once built a music and video app alone and took it past 138,000 installs. I was the only person who could fix it when it broke. That shaped everything after.</p>
+      <p>I also build and run an app that over a million people use, took a YC company to the App Store before Demo Day, and co-founded Pipr, where I run engineering. Most of what I build now is about one question: what does the system do when the model is wrong?</p>
+      <!-- TODO CONFIRM: a line about you that isn't about work -->
+      <p><span class="blank">[ a line about you that isn't about work ]</span></p>
     </section>
 
-    <!-- § 2 nexus loop -->
-    <section class="sec" aria-labelledby="s-loop" id="loop">
-      <Label n="2" text="how nexus works" id="s-loop" />
-      <h2 class="title">Something breaks. Nexus closes the loop. <small>a person approves every change</small></h2>
-      <NexusLoop />
-      <div class="needs">
-        <div class="k">needs you</div>
-        <div class="v">
-          <p>The owner sees one screen: approvals with evidence, and the tough cases Nexus refuses to guess on.</p>
-          <p>Payments, auth, database migrations, data deletion, or anything it couldn't reproduce.</p>
-        </div>
+    <section class="sec" aria-labelledby="s-now" id="now">
+      <Label n="2" text="Currently:" id="s-now" />
+      <div class="box">
+        <p class="cmd">cat ~/projects/nexus/README</p>
+        <h3>Nexus</h3>
+        <p class="tl">Self-maintaining software.</p>
+        <p>An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves. People only review and handle the hard cases.</p>
+        <NexusLoop />
+        <div class="needs"><p class="k">needs you</p><div class="v"><p>The owner sees one screen: approvals with evidence, and the tough cases Nexus refuses to guess on, such as payments, auth, database migrations, or anything it couldn't reproduce.</p></div></div>
+        <div class="row"><a class="btn" href="/work/nexus">open ~/projects/nexus →</a></div>
       </div>
     </section>
 
-    <!-- § 3 ledger -->
-    <section class="sec" aria-labelledby="s-ledger" id="projects">
-      <Label n="3" text="the ledger" id="s-ledger" />
-      <h2 class="title">Everything I've built. <small>newest first · {PROJECTS.length} entries</small></h2>
-      <table class="ledger">
-        <caption class="sr-only">Projects by Proshanto Gupta, newest first</caption>
-        <thead><tr><th scope="col">no.</th><th scope="col">project</th><th scope="col">what it is</th><th scope="col">when</th><th scope="col">my part</th><th scope="col">status</th></tr></thead>
-        <tbody>
-          {PROJECTS.map((p, i) => (
-            <tr class:list={[{ hl: i === 0 }, 'rise']}>
-              {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
-              <td class="no">{p.no}</td>
-              <th scope="row" class="p">
-                {p.caseStudy ? <a href={`/work/${p.slug}`}>{p.name}</a> : p.name}
-                {p.caseStudy && <a class="more" href={`/work/${p.slug}`} aria-label={`Read about ${p.name}`}>read →</a>}
-              </th>
-              <td class="d">{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> <a href={p.link.href} rel="noopener">{p.link.label} ↗</a></>}</td>
-              <td class="y">{p.when}</td>
-              <td class="r">{p.part}</td>
-              <td class="s"><Stamp status={p.status} /></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <section class="sec" aria-labelledby="s-projects" id="projects">
+      <Label n="3" text="Projects:" id="s-projects" />
+      <p class="cmd">tree ~/projects -L 1 --sort=mtime</p>
+      <ul class="tree">
+        <li class="root">~/projects</li>
+        {PROJECTS.map((p, i) => (
+          <li class:list={{ hl: i === 0 }}>
+            {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
+            {p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.slug}/</a> : <span class="n">{p.slug}/</span>}
+            <Stamp status={p.status} press={false} />
+            <span class="t">{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line} <span class="d">· {p.part}</span>{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="count">{PROJECTS.length} directories</p>
     </section>
 
-    <!-- § 4 notes -->
     <section class="sec" aria-labelledby="s-notes" id="notes">
-      <Label n="4" text="notes" id="s-notes" />
-      <h2 class="title">Things I write down. <small><a href="/writing">all notes</a> · <a href="/rss.xml">rss</a></small></h2>
+      <Label n="4" text="Notes:" id="s-notes" />
       <ul class="notes">
         {posts.map((p) => (
-          <li class="rise"><a href={`/writing/${p.id}`}>
-            <span class="dt">{fmt(p.data.date)}</span>
-            <span><span class="t">{p.data.title}{p.data.draft && <span class="draft">DRAFT</span>}</span><span class="ds">{p.data.description}</span></span>
-            <span class="m">{p.data.readingTime}</span>
-          </a></li>
+          <li><a href={`/writing/${p.id}`}><span class="dt">{fmt(p.data.date)}</span><span class="t">{p.data.title}{p.data.draft && <span class="draft">draft</span>}</span><span class="m">{p.data.readingTime}</span></a></li>
         ))}
       </ul>
     </section>
 
-    <!-- § 5 contact -->
-    <section class="sec" aria-labelledby="s-contact" id="contact">
-      <Label n="5" text="say hello" id="s-contact" />
-      <div class="contact">
-        <div>
-          <p style="margin:0 0 10px">Building something that has to keep working? Want to try Nexus? Or just want to talk shop?</p>
-          <CopyEmail />
-          <p class="aside">I also take on a little client work through Prosofts. <a href="/prosofts">How that works →</a></p>
-        </div>
-        <ul>
-          <li><span>github</span><a href={SITE.github} rel="me noopener">github ↗</a></li>
-          <li><span>x</span><a href={SITE.x} rel="me noopener">@proguptaX ↗</a></li>
-          <li><span>linkedin</span><a href={SITE.linkedin} rel="me noopener">linkedin ↗</a></li>
-          <li><span>timezone</span><span style="color:var(--ink)">IST · UTC+5:30</span></li>
-        </ul>
+    <section class="sec contact" aria-labelledby="s-contact" id="contact">
+      <Label n="5" text="Elsewhere:" id="s-contact" />
+      <p>Building something that has to keep working, want to try Nexus, or just want to talk shop? Write to me.</p>
+      <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <div class="row">
+        <button class="btn js-only" type="button" data-copy={SITE.email}>copy</button>
+        <span class="sr-only" aria-live="polite" data-copy-status></span>
       </div>
+      <ul>
+        <li><a href={SITE.github} rel="me noopener">github</a></li>
+        <li><a href={SITE.x} rel="me noopener">x/@proguptaX</a></li>
+        <li><a href={SITE.linkedin} rel="me noopener">linkedin</a></li>
+        <li><a href="/prosofts">prosofts</a> <span class="d">(I take some client work)</span></li>
+      </ul>
+      <p style="margin-top:36px"><span class="g">$</span> <span class="cursor" aria-hidden="true"></span></p>
     </section>
   </div>
 </Base>

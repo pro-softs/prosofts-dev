@@ -6,10 +6,10 @@ const { title, description = SITE.description, og = 'home', type = 'website', js
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
 const ogImage = new URL(`/og/${og}.png`, SITE.url).href;
 const nav = [
-  { k: 'index', href: '/', label: 'index' },
+  { k: 'index', href: '/', label: 'plan' },
   { k: 'projects', href: '/#projects', label: 'projects' },
   { k: 'notes', href: '/writing', label: 'notes' },
-  { k: 'contact', href: '/#contact', label: 'contact' },
+  { k: 'contact', href: '/#contact', label: 'mail' },
 ] as const;
 ---
 <!doctype html>
@@ -20,10 +20,9 @@ const nav = [
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content="#e9e8e3" />
+  <meta name="theme-color" content="#141310" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="Proshanto Gupta · notes" href="/rss.xml" />
-  <link rel="preload" href="/fonts/space-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={title} />
@@ -46,7 +45,7 @@ const nav = [
   <div class="progress" aria-hidden="true"></div>
   <div class="w">
     <header class="bar" id="top">
-      <a class="me" href="/"><b>P.G.</b><span class="tag"> — personal index, Bengaluru</span></a>
+      <a class="me" href="/">~ <b>proshanto</b></a>
       <nav aria-label="Main"><ul>
         {nav.map((n) => <li><a href={n.href} data-nav={n.k} aria-current={active === n.k ? 'page' : undefined}>{n.label}</a></li>)}
       </ul></nav>
