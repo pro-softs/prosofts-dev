@@ -24,6 +24,8 @@ caret.setAttribute('aria-hidden', 'true');
 if (motionOK && root.classList.contains('tw-on')) {
   (window as any).__tw = true;
   const lines = [...document.querySelectorAll<HTMLElement>('.cmd, .lab .tw')];
+  // command output prints a beat after the command, one line at a time
+  document.querySelectorAll<HTMLElement>('.out').forEach((o) => [...o.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--i', String(i))));
   const queue: HTMLElement[] = [];
   let running = false, rush = false;
   const prep = (el: HTMLElement) => {
@@ -67,6 +69,80 @@ if (motionOK && root.classList.contains('tw-on')) {
   document.querySelectorAll('[data-loop]').length && io(document.querySelectorAll('[data-loop]'), (el) => el.classList.add('on'), { threshold: 0.35 });
 } else {
   document.querySelectorAll('[data-loop]').forEach((el) => el.classList.add('on'));
+}
+
+/* a small shell at the bottom of the home page */
+const shell = document.getElementById('shell');
+const data = document.getElementById('sh-data');
+if (shell && data) {
+  const D = JSON.parse(data.textContent || '{}') as {
+    email: string; cal: string; github: string; linkedin: string;
+    projects: { slug: string; name: string; part: string; when: string; status: string; line: string; page?: string }[];
+    notes: { slug: string; title: string }[];
+  };
+  const log = shell.querySelector<HTMLElement>('.sh-log')!;
+  const form = shell.querySelector('form')!;
+  const input = shell.querySelector<HTMLInputElement>('#sh')!;
+  const hist: string[] = []; let hi = 0;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const a = (href: string, t: string) => `<a href="${esc(href)}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${esc(t)}</a>`;
+  const print = (html: string, cls = '') => { const d = document.createElement('div'); d.className = 'sh-line ' + cls; d.innerHTML = html; log.append(d); };
+  const find = (q: string) => D.projects.find((p) => p.slug === q.replace(/^~?\/?(projects\/)?/, '').replace(/\/$/, ''));
+  const go = (href: string) => setTimeout(() => (href.startsWith('http') ? window.open(href, '_blank', 'noopener') : (location.href = href)), 500);
+  const cmds: Record<string, (args: string[]) => void> = {
+    help: () => print([
+      ['ls', 'list my projects'], ['cat &lt;project&gt;', 'what it is and what I did'], ['open &lt;project&gt;', 'go to its page'],
+      ['notes', 'things I have written'], ['whoami', 'who I am'], ['mail', 'my email'], ['cal', 'book a free 15-min call'], ['clear', 'clear the screen'],
+    ].map(([c, d]) => `<span class="c">${c}</span><span class="d">${d}</span>`).join(''), 'grid'),
+    ls: () => print(D.projects.map((p) => `<span class="c">${esc(p.slug)}/</span><span class="d">${esc(p.part)} · ${esc(p.when)}</span>`).join(''), 'grid'),
+    cat: ([q]) => {
+      if (!q) return print('cat: which project? try <span class="c">ls</span>', 'err');
+      const p = find(q); if (!p) return print(`cat: ${esc(q)}: no such project`, 'err');
+      print(`<b>${esc(p.name)}</b> <span class="d">[${esc(p.status)}] · ${esc(p.when)}</span><br><span class="c">${esc(p.part)}</span><br>${esc(p.line)}${p.page ? `<br>${a(p.page, 'open ' + p.slug + ' →')}` : ''}`);
+    },
+    open: ([q]) => {
+      const p = q && find(q); if (!p) return print(`open: ${esc(q || '')}: no such project`, 'err');
+      if (!p.page) return print(`${esc(p.name)} has no page yet. <span class="c">cat ${esc(p.slug)}</span> shows what I have.`);
+      print(`opening ${esc(p.page)} …`); go(p.page);
+    },
+    notes: () => print(D.notes.map((n) => a('/writing/' + n.slug, n.title)).join('<br>')),
+    whoami: () => print('Proshanto Gupta. Software engineer and architect in Bengaluru. First engineer or CTO for 10+ years. Now building ' + a('/work/nexus', 'nexus') + '.'),
+    mail: () => print(a('mailto:' + D.email, D.email)),
+    cal: () => { print('opening my calendar …'); go(D.cal); },
+    clear: () => { log.textContent = ''; },
+    sudo: (args) => {
+      if (args.join(' ') === 'hire proshanto') { print('permission granted. opening my calendar …'); go(D.cal); }
+      else print('nice try.', 'err');
+    },
+  };
+  Object.assign(cmds, { ll: cmds.ls, dir: cmds.ls, tree: cmds.ls, email: cmds.mail, contact: cmds.mail, book: cmds.cal, man: cmds.help, '?': cmds.help, cls: cmds.clear });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = input.value.trim(); input.value = '';
+    print(`<span class="p">$</span> ${esc(raw)}`, 'echo');
+    if (!raw) return;
+    hist.push(raw); hi = hist.length;
+    const [c, ...args] = raw.split(/\s+/);
+    (cmds[c.toLowerCase()] || (() => print(`${esc(c)}: command not found. Try <span class="c">help</span>.`, 'err')))(args);
+    input.scrollIntoView({ block: 'nearest' });
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' && hi > 0) { e.preventDefault(); input.value = hist[--hi]; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; }
+    else if (e.key === 'Tab') {
+      const parts = input.value.split(/\s+/); const last = parts.pop() || '';
+      const pool = parts.length ? D.projects.map((p) => p.slug) : Object.keys(cmds);
+      const hit = pool.filter((x) => x.startsWith(last));
+      if (last && hit.length) { e.preventDefault(); if (hit.length === 1) input.value = [...parts, hit[0]].join(' ') + ' '; else print(hit.join('  '), 'd'); }
+    } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); log.textContent = ''; }
+  });
+  shell.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('a')) input.focus({ preventScroll: true }); });
+  addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable) {
+      e.preventDefault(); input.scrollIntoView({ block: 'center' }); input.focus({ preventScroll: true });
+    }
+  });
 }
 
 /* nav: mark section in view on the home page */

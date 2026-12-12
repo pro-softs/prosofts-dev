@@ -22,7 +22,7 @@ const jsonld = {
     <Banner />
 
     <p class="cmd who">whoami</p>
-    <dl class="finger who">
+    <dl class="finger who out">
       <div><dt>Login</dt><dd>proshanto</dd></div>
       <div><dt>Name</dt><dd>Proshanto Gupta</dd></div>
       <div><dt>Directory</dt><dd>/home/bengaluru</dd></div>
@@ -45,19 +45,21 @@ const jsonld = {
       <Label n="2" text="Currently:" id="s-now" />
       <div class="box">
         <p class="cmd">cat ~/projects/nexus/README</p>
+        <div class="out">
         <h3>Nexus</h3>
         <p class="tl">Self-maintaining software.</p>
         <p>An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves. People only review and handle the hard cases.</p>
         <NexusLoop />
         <div class="needs"><p class="k">needs you</p><div class="v"><p>The owner sees one screen: approvals with evidence, and the tough cases Nexus refuses to guess on, such as payments, auth, database migrations, or anything it couldn't reproduce.</p></div></div>
         <div class="row"><a class="btn" href="/work/nexus">open ~/projects/nexus →</a></div>
+        </div>
       </div>
     </section>
 
     <section class="sec" aria-labelledby="s-projects" id="projects">
       <Label n="3" text="Projects:" id="s-projects" />
       <p class="cmd">tree ~/projects -L 1 --sort=mtime</p>
-      <ul class="tree">
+      <ul class="tree out">
         <li class="root">~/projects</li>
         {PROJECTS.map((p, i) => (
           <li class:list={{ hl: i === 0 }}>
@@ -68,7 +70,7 @@ const jsonld = {
           </li>
         ))}
       </ul>
-      <p class="count">{PROJECTS.length} directories</p>
+      <p class="count out">{PROJECTS.length} directories</p>
     </section>
 
     <section class="sec" aria-labelledby="s-notes" id="notes">
@@ -95,7 +97,19 @@ const jsonld = {
         <li><a href={SITE.linkedin} rel="me noopener">linkedin</a></li>
         <li><a href="/prosofts">prosofts</a> <span class="d">(I take some client work)</span></li>
       </ul>
-      <p style="margin-top:36px"><span class="g">$</span> <span class="cursor" aria-hidden="true"></span></p>
+      <noscript><p style="margin-top:36px"><span class="g">$</span> <span class="cursor" aria-hidden="true"></span></p></noscript>
+      <div class="shell js-only" id="shell">
+        <div class="sh-log" aria-live="polite"></div>
+        <form class="sh-form" autocomplete="off">
+          <label for="sh" class="sh-ps">$</label>
+          <input id="sh" name="sh" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="go" placeholder="type help, or press / from anywhere" aria-label="Type a command. Try help." />
+        </form>
+      </div>
+      <script type="application/json" id="sh-data" set:html={JSON.stringify({
+        email: SITE.email, cal: SITE.cal, github: SITE.github, linkedin: SITE.linkedin,
+        projects: PROJECTS.map((p) => ({ slug: p.slug, name: p.name, part: p.part, when: p.when, status: p.status, line: p.line, page: p.caseStudy ? `/work/${p.slug}` : p.link?.href })),
+        notes: posts.map((p) => ({ slug: p.id, title: p.data.title })),
+      }).replace(/</g, '\\u003c')} />
     </section>
   </div>
 </Base>

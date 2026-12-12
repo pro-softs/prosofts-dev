@@ -157,6 +157,21 @@ html:not(.js) .js-only { display: none !important; }
 .aside { color: var(--dim); font-size: 14px; margin-top: 16px; }
 .cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--g); vertical-align: -.2em; }
 
+/* shell */
+.shell { margin-top: 36px; }
+.sh-line { margin: 0 0 8px; overflow-wrap: anywhere; }
+.sh-line .p, .sh-ps { color: var(--g); }
+.sh-line.echo { margin-bottom: 4px; }
+.sh-line.err { color: var(--r); }
+.sh-line .c { color: var(--g); }
+.sh-line .d, .sh-line.d { color: var(--dim); }
+.sh-line.grid { display: grid; grid-template-columns: max-content 1fr; gap: 2px 24px; }
+@media (max-width: 560px) { .sh-line.grid { grid-template-columns: 1fr; } .sh-line.grid .d { margin-bottom: 6px; } }
+.sh-form { display: flex; align-items: center; gap: 1ch; }
+.sh-form input { flex: 1; min-width: 0; background: transparent; border: 0; padding: 4px 0; color: var(--fg); font: inherit; caret-color: var(--g); caret-shape: block; outline: none; }
+.sh-form input::placeholder { color: var(--dim); }
+.sh-form:focus-within { box-shadow: 0 1px 0 var(--g); }
+
 /* article pages */
 .article { padding-top: 40px; }
 .back { display: inline-block; margin-bottom: 26px; color: var(--dim); text-decoration: none; font-size: 14px; }
@@ -226,6 +241,8 @@ html:not(.js) .js-only { display: none !important; }
   .boot-skip *, .boot-skip *::before { animation-duration: 0s !important; animation-delay: 0s !important; }
   .tw-on .cmd:not(.done), .tw-on .lab .tw:not(.done) { -webkit-text-fill-color: transparent; }
   .tw-on .ch.on, .tw-on .cmd::before { -webkit-text-fill-color: currentColor; }
+  .tw-on .cmd ~ .out > * { transition: opacity .12s steps(2); transition-delay: calc(550ms + min(var(--i, 0), 24) * 55ms); }
+  .tw-on .cmd:not(.done) ~ .out > * { opacity: 0; transition: none; }
   .caret { display: inline-block; width: .6em; height: 1.1em; margin-left: 1px; background: var(--g); vertical-align: -.2em; animation: blink 1.05s steps(1) infinite; }
   .typing .caret { animation: none; }
   .js .loop li::before { transition: color .2s; transition-delay: calc(var(--i) * 140ms); }
