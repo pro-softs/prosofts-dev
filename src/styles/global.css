@@ -93,12 +93,16 @@ html:not(.js) .js-only { display: none !important; }
 .tree a.n { text-decoration: underline; text-decoration-color: var(--faint); }
 .tree a.n:hover { color: var(--g); text-decoration-color: var(--g); }
 .tree li.hl .n { color: var(--y); }
-.tree .t { color: #c9c3b5; }
+.tree .t { color: var(--dim); }
+.tree .t .role { color: var(--fg); font-weight: 500; }
+.tree .t .scope { color: #c9c3b5; }
+.tree li { padding-bottom: 10px; }
+.lead { color: var(--fg); }
 .tree .t a { color: var(--dim); font-size: .92em; }
 .tree .count { margin-top: 12px; color: var(--dim); }
 @media (max-width: 760px) {
   .tree li { grid-template-columns: 4ch auto 1fr; column-gap: 1ch; }
-  .tree .t { grid-column: 2 / -1; color: var(--dim); margin-bottom: 8px; font-size: 14.5px; }
+  .tree .t { grid-column: 2 / -1; margin-bottom: 8px; font-size: 14.5px; }
 }
 
 /* nexus README box */

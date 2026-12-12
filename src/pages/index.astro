@@ -12,11 +12,11 @@ const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draf
 const fmt = (d: Date) => d.toISOString().slice(0, 7);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
-  jobTitle: 'Software engineer and founder', alumniOf: { '@type': 'CollegeOrUniversity', name: 'National Institute of Technology Jamshedpur' }, address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  jobTitle: 'Software engineer and architect', alumniOf: { '@type': 'CollegeOrUniversity', name: 'National Institute of Technology Jamshedpur' }, address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
 };
 ---
-<Base title="proshanto · .plan" description="Proshanto Gupta, software engineer in Bengaluru. Building Nexus: self-maintaining software. Projects, notes, and how to reach me." jsonld={jsonld} active="index">
+<Base title="Proshanto Gupta · software engineer & architect" description="Proshanto Gupta, software engineer and architect in Bengaluru. First engineer or CTO for 10+ years. Building Nexus: self-maintaining software. Projects, notes, and how to reach me." jsonld={jsonld} active="index">
   <div class="w">
     <h1 class="sr-only">Proshanto Gupta</h1>
     <Banner />
@@ -27,7 +27,7 @@ const jsonld = {
       <div><dt>Name</dt><dd>Proshanto Gupta</dd></div>
       <div><dt>Directory</dt><dd>/home/bengaluru</dd></div>
       <div><dt>Hours</dt><dd>IST, US overlap</dd></div>
-      <div><dt>Writing software for</dt><dd>10+ years</dd></div>
+      <div class="wide"><dt>Role</dt><dd>software engineer &amp; architect · first engineer or CTO for 10+ years</dd></div>
       <div><dt>Studied</dt><dd>NIT Jamshedpur</dd></div>
       <div><dt>Now building</dt><dd><a href="/work/nexus">nexus</a></dd></div>
       <div class="wide"><dt>Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
@@ -35,7 +35,7 @@ const jsonld = {
 
     <section class="sec" aria-labelledby="s-plan">
       <Label n="1" text="Plan:" id="s-plan" />
-      <p>{SITE.tagline}</p>
+      <p class="lead">I'm a software engineer and architect. Startups bring me in to run their tech: architecture, backend, mobile, AI agents, and the releases that keep it all up. {SITE.tagline}</p>
       <p>For 10+ years I've been the engineer startups call first, and the one who gets paged when it breaks. I was the only engineer on WeJammin and took it past 138,000 installs. I was the first engineer at GoalTeller, and ran Eqaro's backend through 5× growth with zero downtime.</p>
       <p>I took a YC company to the App Store before Demo Day, built screens for an app with a million members, and co-founded Pipr, where I run engineering. Most of what I build now is about one question: what does the system do when the model is wrong?</p>
       <!-- TODO CONFIRM: a line about you that isn't about work -->
@@ -65,7 +65,7 @@ const jsonld = {
             {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
             {p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.slug}/</a> : <span class="n">{p.slug}/</span>}
             <Stamp status={p.status} press={false} />
-            <span class="t">{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line} <span class="d">· {p.part}</span>{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</span>
+            <span class="t"><span class="role">{p.part}</span>{p.scope && <span class="scope"> · {p.scope}</span>}<br />{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</span>
           </li>
         ))}
       </ul>
