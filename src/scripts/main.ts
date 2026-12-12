@@ -21,7 +21,8 @@ if (root.classList.contains('boot')) {
 const caret = document.createElement('span');
 caret.className = 'caret';
 caret.setAttribute('aria-hidden', 'true');
-if (motionOK) {
+if (motionOK && root.classList.contains('tw-on')) {
+  (window as any).__tw = true;
   const lines = [...document.querySelectorAll<HTMLElement>('.cmd, .lab .tw')];
   const queue: HTMLElement[] = [];
   let running = false, rush = false;
@@ -40,18 +41,27 @@ if (motionOK) {
     while (queue.length) {
       const el = queue.shift()!;
       const chars = sets.get(el)!;
-      el.append(caret);
+      el.prepend(caret);
       await wait(260);
       for (const c of chars) {
         c.classList.add('on');
         c.after(caret);
-        await wait(queue.length ? 14 : 34 + Math.random() * 40);
+        await wait(queue.length ? 12 : 45);
       }
       el.classList.remove('typing');
+      el.classList.add('done');
     }
     running = false;
   };
-  const start = () => io(lines, (el) => { queue.push(el); run(); }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+  // lines already above the viewport (deep link, restored scroll) just show; lines coming into view type
+  const start = () => {
+    const o = new IntersectionObserver((es) => es.forEach((e) => {
+      const el = e.target as HTMLElement;
+      if (e.isIntersecting) { o.unobserve(el); queue.push(el); run(); }
+      else if (e.boundingClientRect.top < 0) { o.unobserve(el); sets.get(el)!.forEach((c) => c.classList.add('on')); el.classList.remove('typing'); el.classList.add('done'); }
+    }), { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+    lines.forEach((el) => o.observe(el));
+  };
   if (root.classList.contains('boot')) setTimeout(start, 900); else start();
   addEventListener('keydown', (e) => { if (e.key === 'Escape') rush = true; });
   document.querySelectorAll('[data-loop]').length && io(document.querySelectorAll('[data-loop]'), (el) => el.classList.add('on'), { threshold: 0.35 });

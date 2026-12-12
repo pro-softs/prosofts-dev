@@ -37,6 +37,7 @@ const nav = [
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   <script is:inline>
     (function(){var d=document.documentElement;d.classList.add('js');
+    try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('tw-on');setTimeout(function(){if(!window.__tw)d.classList.remove('tw-on')},3000);}}catch(e){}
     try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('booted')){d.classList.add('boot');sessionStorage.setItem('booted','1');}}catch(e){}})();
   </script>
 </head>
