@@ -11,11 +11,11 @@ const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draf
 const fmt = (d: Date) => d.toISOString().slice(0, 7);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
-  jobTitle: 'Software engineer and architect', alumniOf: { '@type': 'CollegeOrUniversity', name: 'National Institute of Technology Jamshedpur' }, address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  jobTitle: 'Software engineer and entrepreneur', alumniOf: { '@type': 'CollegeOrUniversity', name: 'National Institute of Technology Jamshedpur' }, address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
 };
 ---
-<Base title="Proshanto Gupta · software engineer & architect" description="Proshanto Gupta, software engineer and architect in Bengaluru. First engineer or CTO for 10+ years. From vibe-coded to production-ready: I turn ideas and prototypes into systems real users can rely on." jsonld={jsonld} active="index">
+<Base title="Proshanto Gupta · software engineer & entrepreneur" description="Proshanto Gupta, software engineer and entrepreneur in Bengaluru. First engineer or CTO for 10+ years. From vibe-coded to production-ready: I turn ideas and prototypes into systems real users can rely on." jsonld={jsonld} active="index">
   <div class="w">
     <h1 class="sr-only">Proshanto Gupta</h1>
     <Banner />
@@ -26,14 +26,14 @@ const jsonld = {
       <div><dt>Name</dt><dd>Proshanto Gupta</dd></div>
       <div><dt>Directory</dt><dd>/home/bengaluru</dd></div>
       <div><dt>Hours</dt><dd>IST, US overlap</dd></div>
-      <div class="wide"><dt>Role</dt><dd>software engineer &amp; architect · first engineer or CTO for 10+ years</dd></div>
+      <div class="wide"><dt>Role</dt><dd>software engineer &amp; entrepreneur · first engineer or CTO for 10+ years</dd></div>
       <div class="wide"><dt>Studied</dt><dd>B.Tech computer science, NIT Jamshedpur, 2016</dd></div>
       <div class="wide"><dt>Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
     </dl>
 
     <section class="sec" aria-labelledby="s-plan">
       <Label n="1" text="Plan:" id="s-plan" />
-      <p class="lead">I'm a software engineer and architect. Startups bring me in to run their tech: architecture, backend, mobile, AI agents, and the releases that keep it all up. {SITE.tagline}</p>
+      <p class="lead">I'm a software engineer and entrepreneur. Startups bring me in to run their tech: architecture, backend, mobile, AI agents, and the releases that keep it all up. {SITE.tagline}</p>
       <p>For 10+ years I've been the engineer startups call first, and the one who gets paged when it breaks. I started freelancing in 2014, co-founded oJam and, as its only engineer, took it past 138,000 installs, and was founding engineer at GoalTeller. I ran a consultancy, WeDigIT, to six-figure revenue as fractional CTO for its clients, architected Eqaro's backend through 5× growth with zero downtime, and as founder and CTO of FanFliQ led a team of four to a paying user in 21 days.</p>
       <p>Today I lead engineering for tash (YC S26) on contract, where I took the app from first designs to the App Store before Demo Day. I also build the Updraft app for over a million members in the UK, and I co-founded Pipr, where I run engineering. Most of what I build now is about one question: what does the system do when the model is wrong?</p>
       <p>The line I work by: the best way to predict the future is to invent it.</p>

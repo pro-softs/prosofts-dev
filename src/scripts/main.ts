@@ -125,7 +125,7 @@ if (shell && data) {
       print(`opening ${esc(p.page)} …`); go(p.page);
     },
     notes: () => print(D.notes.map((n) => a('/writing/' + n.slug, n.title)).join('<br>')),
-    whoami: () => print('Proshanto Gupta. Software engineer and architect in Bengaluru. First engineer or CTO for 10+ years. Now: taking ideas and vibe-coded apps to production-ready systems. ' + a(D.cal, 'Book a call') + '.'),
+    whoami: () => print('Proshanto Gupta. Software engineer and entrepreneur in Bengaluru. First engineer or CTO for 10+ years. Now: taking ideas and vibe-coded apps to production-ready systems. ' + a(D.cal, 'Book a call') + '.'),
     mail: () => print(a('mailto:' + D.email, D.email)),
     cal: () => { print('opening my calendar …'); go(D.cal); },
     clear: () => { log.textContent = ''; },
