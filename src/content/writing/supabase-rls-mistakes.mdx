@@ -1,0 +1,240 @@
+---
+title: "Supabase RLS mistakes in AI-built apps, and how to fix them"
+description: "The Supabase RLS mistakes I see most in AI-built apps: open policies, missing grants, leaky views and exposed keys. How to spot, fix and test with two users."
+date: 2026-12-12
+draft: false
+tags: ["supabase", "security", "postgres", "ai-coding", "production"]
+readingTime: "8 min"
+keywords: ["supabase rls", "supabase row level security", "supabase rls policies", "supabase rls policy examples", "supabase rls not working", "supabase anon key vs service role key"]
+---
+
+A founder ships an app built with an AI tool on top of Supabase. Sign-up works, the dashboard loads, and every screen shows the right data. Then a curious user opens the browser console, changes one ID in a request, and sees someone else's orders. Nothing in the app was "hacked". The Supabase RLS rules simply allowed it.
+
+Row level security is the thing that decides which rows each user can touch. In a Supabase app the browser talks to the database through the Data API, so these rules are often the only thing between one customer and another customer's data. AI tools write RLS policies that make the preview work. They do not always write policies that keep users apart.
+
+Here are the mistakes I see most, how to spot each one, and how to fix and test it.
+
+## How Supabase row level security actually works
+
+The [Supabase RLS docs](https://supabase.com/docs/guides/database/postgres/row-level-security) describe two checks. Grants decide whether a role can run an operation on a table at all. Policies decide which rows that operation applies to. You need both.
+
+Every request runs as one of two roles: `anon` for signed-out visitors and `authenticated` for signed-in users. A policy works like an extra `WHERE` clause added to every query. Once RLS is enabled on a table, nothing is readable through the API with the publishable key until you add policies.
+
+Keep that model in mind. Almost every mistake below breaks one part of it.
+
+## Mistake 1: RLS is off on some tables
+
+AI tools often enable RLS on the first few tables and forget the ones added later: a `messages` table, an `invoices` table, a join table for teams. With RLS off, the policies on other tables do not help.
+
+**How to spot it:** run this in the SQL editor.
+
+```sql
+select n.nspname as schema, c.relname as table_name
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where c.relkind = 'r'
+  and n.nspname = 'public'
+  and not c.relrowsecurity;
+```
+
+Every row in the result is a table in `public` without RLS.
+
+**How to fix it:** enable RLS, then add policies for each operation the app needs.
+
+```sql
+alter table public.messages enable row level security;
+```
+
+## Mistake 2: policies that say "true"
+
+This is the most common one. The generated policy looks like this:
+
+```sql
+create policy "Enable read access for all users"
+on public.orders for select
+using ( true );
+```
+
+It reads like a harmless default. It means every visitor can read every order. Even `to authenticated using ( true )` only means every signed-in user can read every order.
+
+**How to spot it:** list your policies and look for `true` in the `qual` or `with_check` columns.
+
+```sql
+select tablename, policyname, roles, cmd, qual, with_check
+from pg_policies
+where schemaname = 'public'
+order by tablename, cmd;
+```
+
+**How to fix it:** tie each row to its owner, and write one policy per operation. These follow the patterns in the Supabase docs.
+
+```sql
+drop policy if exists "Enable read access for all users" on public.orders;
+
+create policy "Users read their own orders"
+on public.orders for select
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+create policy "Users create their own orders"
+on public.orders for insert
+to authenticated
+with check ( (select auth.uid()) = user_id );
+
+create policy "Users update their own orders"
+on public.orders for update
+to authenticated
+using ( (select auth.uid()) = user_id )
+with check ( (select auth.uid()) = user_id );
+```
+
+The `with check` on insert and update matters. Without a proper check on insert, a user can create a row that belongs to someone else. On update, `using` decides which rows you can change and `with check` decides what the row may look like afterwards. A `with check ( true )` lets a user hand their row to another account.
+
+Wrapping `auth.uid()` in a `select` is not decoration. The docs explain that it lets Postgres cache the result per statement instead of calling it for every row.
+
+## Mistake 3: policies with no role
+
+A policy without a `to` clause applies to `public`, which the docs note includes `anon`. A policy like `auth.uid() = user_id` will match nothing for a signed-out visitor, so it is not an instant leak. The danger is when someone adds an "or" branch later, such as `auth.uid() is null`, to make a feature work. Now signed-out visitors match. Always name the role.
+
+## Mistake 4: grants nobody revoked
+
+The Supabase docs point out that on existing projects, a new table in `public` starts with every privilege granted to `anon`, `authenticated` and `service_role`. Adding policies does not take those grants back. If a permissive policy slips in later, the grant is already there waiting.
+
+**How to fix it:** revoke, then grant back only what the app uses.
+
+```sql
+revoke all on table public.orders from anon, authenticated;
+grant select, insert, update on table public.orders to authenticated;
+```
+
+A useful side effect: when a request fails with error `42501`, the docs say to check grants before you change the policy. Many "Supabase RLS not working" reports are a missing grant, not a wrong policy.
+
+## Mistake 5: views that skip RLS
+
+AI tools like to create views for dashboards. The docs warn that views bypass RLS by default, because they are usually created by the `postgres` user. A view over a protected table can hand out every row the table's policies were meant to hide.
+
+**How to fix it:** on Postgres 15 and above, create views with `security_invoker` so they run with the caller's permissions.
+
+```sql
+create or replace view public.order_summaries
+with (security_invoker = true)
+as
+select user_id, count(*) as order_count
+from public.orders
+group by user_id;
+```
+
+## Mistake 6: the wrong key in the wrong place
+
+Supabase has two kinds of keys for this conversation. The publishable (anon) key is meant for the browser. A secret key (or the legacy `service_role` key) uses a role that bypasses RLS, and the [docs](https://supabase.com/docs/guides/database/postgres/row-level-security) say never to use it in the browser.
+
+AI tools sometimes reach for the service key when a policy blocks a query, because it makes the error go away. That one change switches off RLS for the whole app.
+
+**How to spot it:** search the built frontend for `service_role` and for any key that is not the publishable one.
+
+**How to fix it:** move the call into an Edge Function or your own server, fix the policy that was in the way, and rotate the key.
+
+## Mistake 7: authorization from user metadata
+
+Some generated policies check a role stored in user metadata, for example `auth.jwt() -> 'user_metadata' ->> 'role' = 'admin'`. The docs are clear that `raw_user_meta_data` can be updated by the user. Anyone can make themselves an admin. Store authorization data in `raw_app_meta_data` or in a table the user cannot write.
+
+## Testing Supabase RLS policies with two users
+
+You do not know your policies work until two different users have tried to break them. I test at two levels.
+
+### From the app's side
+
+Create two test users. Use the publishable key, exactly as the app does.
+
+```ts
+import { createClient } from "@supabase/supabase-js";
+
+const url = process.env.SUPABASE_URL!;
+const key = process.env.SUPABASE_PUBLISHABLE_KEY!;
+
+async function signIn(email: string, password: string) {
+  const client = createClient(url, key, { auth: { persistSession: false } });
+  const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  return client;
+}
+
+const alice = await signIn("alice@test.dev", process.env.ALICE_PW!);
+const bob = await signIn("bob@test.dev", process.env.BOB_PW!);
+
+const { data: bobOrders } = await bob.from("orders").select("id").limit(1);
+const bobOrderId = bobOrders![0].id;
+
+const read = await alice.from("orders").select("*").eq("id", bobOrderId);
+console.assert(read.data?.length === 0, "Alice can read Bob's order");
+
+const write = await alice
+  .from("orders")
+  .update({ total: 0 })
+  .eq("id", bobOrderId)
+  .select();
+console.assert(write.data?.length === 0, "Alice can update Bob's order");
+```
+
+Note what "blocked" looks like. A `using` clause that filters a row out does not raise an error. It returns zero rows. So check for empty results, not for errors.
+
+### Inside the database
+
+Supabase supports policy tests with pgTAP, run with `supabase test db`. A minimal version of the pattern in their docs:
+
+```sql
+begin;
+select plan(2);
+
+insert into auth.users (id, email) values
+  ('11111111-1111-1111-1111-111111111111', 'alice@test.dev'),
+  ('22222222-2222-2222-2222-222222222222', 'bob@test.dev');
+
+insert into public.orders (user_id, total)
+values ('11111111-1111-1111-1111-111111111111', 100);
+
+set local role authenticated;
+set local request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+
+select is_empty(
+  $$ select * from public.orders $$,
+  'Bob cannot see Alice''s orders'
+);
+select is_empty(
+  $$ update public.orders set total = 0 returning id $$,
+  'Bob cannot update Alice''s orders'
+);
+
+select * from finish();
+rollback;
+```
+
+Put one file per table under `supabase/tests/` and run it in CI. Then the next AI-generated migration cannot quietly loosen a policy. I cover this habit more broadly in [testing AI-generated code](/writing/testing-ai-generated-code).
+
+## What I do in practice
+
+When I review a Supabase app built with Lovable, Bolt, Cursor or similar tools, I start in the database, not the UI. I list every table in exposed schemas, check RLS status, read every policy, and check grants. Then I look for views, `security definer` functions and any place a secret key is used.
+
+Next I run the two-user test against every table that holds user data. Anything that returns rows it should not becomes a fix with a test attached. I fix in order of damage: open reads of personal data first, then writes, then admin paths.
+
+Finally I keep RLS changes in migrations, with the policy and its test in the same change. It is the same thing I check first in my [production checklist for vibe-coded apps](/writing/vibe-coded-app-production-checklist), because it is the cheapest fix before launch and the most expensive one after.
+
+## FAQ
+
+### Is the Supabase anon key safe to expose?
+
+The publishable (anon) key is designed to be in the browser. It is only safe if RLS and grants are set up correctly on every exposed table, because anyone can use it to call your API.
+
+### What is the difference between the anon key and the service role key?
+
+The anon key runs requests as the `anon` or `authenticated` role, so RLS applies. The service role key, or a newer secret key, uses a role that bypasses RLS. Keep it on the server only.
+
+### Why is my Supabase RLS policy not working?
+
+Check grants first: a missing grant raises error `42501` before any policy runs. Then check that the policy names the right role and operation, and that update policies have both `using` and `with check`.
+
+### Does RLS slow down Supabase queries?
+
+It can on large tables. The Supabase docs recommend indexing every column your policies filter on and wrapping functions like `auth.uid()` in a `select`.
+
+If you want a second pair of eyes on your Supabase rules before launch, I offer a launch audit, rescue work and full builds. [See how I work](/prosofts).

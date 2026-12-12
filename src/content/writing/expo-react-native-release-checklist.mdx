@@ -1,0 +1,150 @@
+---
+title: "Expo app release checklist for React Native teams"
+description: "My Expo app release checklist: EAS Build and Submit, OTA updates with runtime versions, crash reporting, store review, staged rollouts and version numbers."
+date: 2026-12-12
+draft: false
+tags: ["expo", "react-native", "mobile", "release", "checklist"]
+readingTime: "8 min"
+keywords: ["expo app release", "eas update", "expo runtime version", "eas submit", "expo ota updates", "expo app version management"]
+---
+
+It is Friday afternoon. A small fix is ready, so someone runs `eas update` to push it over the air. On Monday the crash dashboard is red. The update called a native module that only exists in the next store build, and every user on the old binary got it. Nothing about the code was wrong. The release process was. This is the Expo app release checklist I use so that Friday does not happen.
+
+It covers EAS Build, EAS Submit, OTA updates, runtime versions, crash reporting, store review and staged rollouts. Note that Expo's docs now call these services Expo Build, Expo Submit and Expo Update. The CLI is still `eas`, so I use both names.
+
+## Before you build: decide native or JavaScript
+
+Every release starts with one question: did native code change?
+
+Native changes include a new library with native modules, a changed permission, a new icon or splash screen, a config plugin change, or an Expo SDK upgrade. These need a new binary and a store release.
+
+Changes to screens, business logic, copy and API calls written in JavaScript can usually ship as an over-the-air update.
+
+I put this as the first line of every release note: "native" or "JS only". If you cannot answer it with confidence, treat it as native.
+
+## Expo runtime version: the setting that prevents broken updates
+
+The [runtime version](https://docs.expo.dev/eas-update/runtime-versions/) is what stops the Friday crash above. Expo's docs describe it as the property that guarantees compatibility between a build's native code and an update. An update only goes to builds with the same runtime version.
+
+If you add a native library and do not change the runtime version, old builds will think the new update is compatible and try to load it. Expo says `expo-updates` may detect the error and roll back to the previous working update, but you do not want to rely on that.
+
+You have a few choices:
+
+- **`appVersion` policy.** The runtime version follows your app version. Simple, but if you change native code and forget to bump the version, you get a runtime version mismatch.
+- **`fingerprint` policy.** The runtime version changes whenever anything that may affect the native runtime changes. Expo recommends this if you want incompatible updates to be extremely unlikely, at the cost of more frequent builds.
+- **Manual.** You set the value yourself and bump it whenever native code changes.
+
+For most teams I use `fingerprint`. It removes a human step from the most dangerous part of the process.
+
+## EAS Build and version numbers
+
+Each platform has two versions. Per [Expo's app version guide](https://docs.expo.dev/build-reference/app-versions/), `version` is the user-facing version in the stores. `android.versionCode` and `ios.buildNumber` are developer-facing build numbers.
+
+Expo notes that a common cause of store rejection is uploading a build with a duplicate build number. The fix is to let EAS manage it:
+
+```json
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "production": {
+      "autoIncrement": true,
+      "channel": "production"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview"
+    }
+  }
+}
+```
+
+With the `remote` version source, Expo's servers store and increment the build numbers. If your app is already in the stores, run `eas build:version:set` first so the remote value starts from your last published number. You still set the user-facing `version` yourself for each store release.
+
+Keep preview and production on separate channels and separate backends. A tester's test order should never land in your live database.
+
+## EAS Submit and store review
+
+[EAS Submit](https://docs.expo.dev/submit/introduction/) uploads your `.aab` to Google Play Console and your `.ipa` to App Store Connect. A few details from Expo's docs that catch people out:
+
+- On iOS, the build appears in TestFlight after processing. It is not released to the App Store automatically. You still select the build in App Store Connect and submit it for review.
+- On Android, a brand-new app's first `eas submit` goes to the internal testing track by default.
+- EAS Submit does not handle store screenshots or Play Store listing text. Prepare those separately.
+- In CI, `eas submit --platform android --latest --non-interactive` works, but you must set up the Google service account key or App Store Connect API key first.
+
+Before I submit, I install the production build on a clean device and run a short smoke test: sign up, log in, the main paid flow, push notifications, and anything that uses the camera or location. I also re-read the review guidelines for anything the release touches. If your app is close to a web wrapper, read my notes on [Apple's Guideline 4.2 rejection](/writing/app-store-guideline-4-2-rejection) first.
+
+## Crash reporting that knows about OTA updates
+
+You need crash reporting before your first real user. Expo's [Sentry guide](https://docs.expo.dev/guides/using-sentry/) covers the setup. Two parts matter for releases:
+
+- With EAS Build, set `SENTRY_AUTH_TOKEN` in the build environment and source maps upload automatically.
+- With EAS Update, you have to upload source maps yourself after each update, for example with `eas update --branch production && npx sentry-expo-upload-sourcemaps dist`. Otherwise stack traces from OTA updates are unreadable.
+
+The same guide shows how to tag errors with the update ID. Do it. When something breaks, the first question is "which update?", and you want that answer in the error itself.
+
+## Staged rollouts, for binaries and for OTA updates
+
+Never ship to 100% of users at once if you can avoid it. You have three tools.
+
+**iOS phased release.** In App Store Connect you can [release a version update in phases](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/) over 7 days: 1%, 2%, 5%, 10%, 20%, 50%, then 100%. It applies to users with automatic updates, and anyone can still download the update manually. You can pause for up to 30 days in total.
+
+**Google Play staged rollouts.** Play lets you [release to a percentage of users](https://support.google.com/googleplay/android-developer/answer/6346149) and increase it over time. The percentage does not increase on its own. You can halt a rollout if something is wrong. Users who already have the version stay on it, so the real fix is a new release.
+
+**EAS Update rollouts.** Expo supports [per-update rollouts](https://docs.expo.dev/eas-update/rollouts/):
+
+```sh
+eas update --branch production --rollout-percentage=10
+eas update:edit                        # raise the percentage
+eas update:revert-update-rollout       # back out
+```
+
+Only one rollout can run per branch, platform and runtime version. If an update is already fully out and it is bad, `eas update:rollback` lets you [roll back](https://docs.expo.dev/eas-update/rollbacks/) to a previous update or to the one embedded in the build.
+
+## The checklist
+
+**Before**
+- Native or JS only? Written in the release note.
+- Runtime version policy set, ideally `fingerprint`.
+- Build numbers managed remotely with `autoIncrement`.
+- Preview build tested on a real device against a staging backend.
+
+**During**
+- `eas build` with the production profile, then `eas submit`.
+- Store metadata, screenshots and privacy answers ready.
+- Phased or staged rollout turned on in both stores.
+- OTA updates published with `--rollout-percentage` and source maps uploaded.
+
+**After**
+- Crash-free rate and new errors checked for at least the first day.
+- Rollout raised only when the numbers look normal.
+- Rollback command and owner written down before anyone goes home.
+
+## What I do in practice
+
+I set this up early, usually in the first couple of weeks on a mobile project. The aim is to make releasing boring. When releasing is boring, teams release more often, and smaller releases are easier to debug and roll back.
+
+At GoalTeller, where I was the founding engineer, we went from releasing every two weeks to every two days. That kind of change only sticks when releasing feels safe, which is what a checklist like this is for. I build the Updraft app, a UK fintech with more than a million members, and the same rule holds there: every release needs a way back.
+
+If your app takes payments, the release checklist is only half of it. The backend needs to handle retries and duplicate events too, which I cover in [payment webhooks done right](/writing/payment-webhooks-idempotency). If the app was built quickly with AI tools, start with my [vibe-coded app production checklist](/writing/vibe-coded-app-production-checklist).
+
+## FAQ
+
+### How does Expo OTA updates work?
+
+A build has two layers: native code compiled into the binary, and a JavaScript bundle that can be swapped. EAS Update publishes a new bundle to a branch, and builds on the matching channel and runtime version download it. Native code can only change through a new store build.
+
+### Can I ship every fix as an OTA update?
+
+No. Only JavaScript and asset changes can go out over the air. Anything that touches native code, permissions or the Expo SDK version needs a new build and a store release.
+
+### What is the difference between runtime version and version in Expo?
+
+`version` is the user-facing version shown in the stores. The runtime version decides which OTA updates a build can accept. With the `appVersion` policy they move together. With `fingerprint` the runtime version changes only when native code changes.
+
+### What causes an Expo runtime version mismatch?
+
+Usually native code changed but the runtime version did not, often because the team uses the `appVersion` policy and forgot to bump the version. The `fingerprint` policy prevents most of these cases.
+
+If you want a second pair of eyes on your mobile release process, I can help. See how I work at [Prosofts](/prosofts).

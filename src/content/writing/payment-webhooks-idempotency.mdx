@@ -1,0 +1,206 @@
+---
+title: "Webhook idempotency for payments: no more double charges"
+description: "Webhook idempotency for Stripe and RevenueCat: verify signatures, dedupe event IDs, survive retries and out-of-order events, and stop double charges for good."
+date: 2026-12-12
+draft: false
+tags: ["payments", "webhooks", "stripe", "revenuecat", "backend"]
+readingTime: "8 min"
+keywords: ["webhook idempotency", "stripe webhook idempotency", "stripe webhook signature verification", "stripe webhook idempotency key", "revenuecat webhook retry", "payment webhook system design"]
+---
+
+A customer upgrades to the annual plan. Your server is slow for a few seconds, so the payment provider retries the webhook. Your handler runs twice. The customer gets two welcome emails, two credit grants and, if the handler also creates a charge, two charges. Nobody notices until the support ticket arrives. Every one of these bugs comes down to webhook idempotency: your handler has to give the same result whether an event arrives once, twice or ten times.
+
+I see this pattern a lot when I take AI-built apps to production. The webhook handler works in the demo because the demo only sends each event once. Real providers do not promise that.
+
+## What the providers actually promise
+
+Before writing any code, read what your provider guarantees. Most of the bugs come from assuming more than that.
+
+From [Stripe's webhook docs](https://docs.stripe.com/webhooks):
+
+- Endpoints "might occasionally receive the same event more than once." Stripe recommends logging processed event IDs and skipping ones you have seen.
+- In some cases Stripe generates two separate Event objects for the same thing. To catch those, use the ID of the object in `data.object` together with `event.type`.
+- Stripe "doesn't guarantee the delivery of events in the order that they're generated."
+- In live mode, Stripe retries failed deliveries for up to three days with exponential back-off.
+- Your endpoint must return a `2xx` quickly, before any complex logic.
+
+From [RevenueCat's webhook docs](https://www.revenuecat.com/docs/integrations/webhooks):
+
+- Delivery is best effort "at least once", and you may receive the same event more than once. RevenueCat suggests tracking the event `id`.
+- Any status other than `200` counts as a failure. RevenueCat retries up to 5 times, with a total window of about 80 minutes, then stops.
+- If your server does not respond within 60 seconds, RevenueCat disconnects and retries.
+- Cancellation events usually arrive within two hours of the user cancelling.
+
+So: duplicates happen, order is not guaranteed, and slow handlers cause retries. Design for all three.
+
+## Step 1: Stripe webhook signature verification
+
+Anyone who finds your webhook URL can post a fake "payment succeeded" event. Verify every request before you trust a single field.
+
+Stripe signs each event in the `Stripe-Signature` header. You verify it with the raw request body and your endpoint's `whsec_` signing secret. The raw body part matters. Stripe's docs say any change to the raw body makes verification fail, so do not let a JSON body parser touch this route. That is the most common cause of the "stripe webhook signature verification failed" error people search for.
+
+The signature also covers a timestamp. Stripe's libraries reject events older than 5 minutes by default, which protects you from replay attacks. The docs warn that a tolerance of `0` turns the check off entirely.
+
+RevenueCat gives you two options. You can set an authorization header value in the dashboard, and RevenueCat sends it with every request. For stronger checks you can turn on HMAC signing. Each delivery then carries an `X-RevenueCat-Webhook-Signature` header in the format `t=timestamp,v1=signature`. The HMAC-SHA256 covers the timestamp and the raw body, so the same raw-body rule applies.
+
+## Step 2: an idempotent webhook handler in Node
+
+Here is the shape I use with Express, Postgres and the Stripe Node SDK. The handler does three things only: verify, record, acknowledge. Real work happens in a worker.
+
+```sql
+create table webhook_events (
+  provider     text        not null,
+  event_id     text        not null,
+  type         text        not null,
+  payload      jsonb       not null,
+  status       text        not null default 'pending',
+  received_at  timestamptz not null default now(),
+  processed_at timestamptz,
+  primary key (provider, event_id)
+);
+```
+
+```ts
+import express from "express";
+import Stripe from "stripe";
+import { pool } from "./db";
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
+const app = express();
+
+// Raw body on this route only. Do not mount express.json() before it.
+app.post(
+  "/webhooks/stripe",
+  express.raw({ type: "application/json" }),
+  async (req, res) => {
+    let event: Stripe.Event;
+    try {
+      event = stripe.webhooks.constructEvent(
+        req.body,
+        req.headers["stripe-signature"] as string,
+        endpointSecret
+      );
+    } catch {
+      return res.status(400).send("Invalid signature");
+    }
+
+    // The primary key makes duplicates a no-op.
+    await pool.query(
+      `insert into webhook_events (provider, event_id, type, payload)
+       values ('stripe', $1, $2, $3)
+       on conflict (provider, event_id) do nothing`,
+      [event.id, event.type, event]
+    );
+
+    res.sendStatus(200);
+  }
+);
+```
+
+The `on conflict do nothing` line is the idempotency guard. A duplicate delivery hits the primary key and changes nothing. You still return `200`, because from the provider's point of view the event was delivered.
+
+If the insert itself fails, let the request return a `500`. The provider will retry, which is what you want.
+
+## Step 3: process events safely
+
+The worker picks up pending rows, locks each one and does the business logic in the same transaction that marks it done.
+
+```ts
+async function processNext() {
+  const client = await pool.connect();
+  try {
+    await client.query("begin");
+    const { rows } = await client.query(
+      `select provider, event_id, payload from webhook_events
+       where status = 'pending'
+       order by received_at
+       limit 1
+       for update skip locked`
+    );
+    if (rows.length === 0) {
+      await client.query("rollback");
+      return;
+    }
+    const event = rows[0].payload as Stripe.Event;
+
+    if (event.type.startsWith("customer.subscription.")) {
+      const sub = event.data.object as Stripe.Subscription;
+      // Don't trust the event's snapshot or its order. Ask Stripe for now.
+      const fresh = await stripe.subscriptions.retrieve(sub.id);
+      await client.query(
+        `update subscriptions set status = $1, updated_at = now()
+         where stripe_subscription_id = $2`,
+        [fresh.status, fresh.id]
+      );
+    }
+
+    await client.query(
+      `update webhook_events set status = 'done', processed_at = now()
+       where provider = $1 and event_id = $2`,
+      [rows[0].provider, rows[0].event_id]
+    );
+    await client.query("commit");
+  } catch (err) {
+    await client.query("rollback");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+```
+
+`for update skip locked` lets you run more than one worker without two of them grabbing the same event. Stripe also recommends processing events through an asynchronous queue so that a spike, like the start of the month when subscriptions renew, does not overwhelm your servers.
+
+## Out-of-order events: fetch, don't replay
+
+You may get `invoice.paid` before `customer.subscription.created`. If your handler applies each event's snapshot in the order it arrives, an old event can overwrite newer state.
+
+The fix is to treat the event as a signal, not as the source of truth. When an event arrives, fetch the current object from the provider and write that. Stripe's docs suggest exactly this for missing objects. They also warn against using the event's `created` timestamp to order events, because distinct events can share the same second.
+
+RevenueCat goes further. It recommends calling the `GET /subscribers` endpoint after any webhook and syncing from that response, instead of writing custom logic for each event type. For in-app purchases on iOS and Android this is the simplest reliable pattern I know. The webhook tells you something changed. The API tells you what is true.
+
+## Stripe idempotency keys stop double charges at the source
+
+Webhook dedupe protects you from duplicate events. It does not protect you from your own code calling the payment API twice. A double tap, a client retry or a timeout followed by a retry can all create two charges.
+
+[Stripe's idempotent requests](https://docs.stripe.com/api/idempotent_requests) solve this. You send an `Idempotency-Key` header on `POST` requests. Stripe saves the result of the first request and returns the same result for retries with the same key. Keys can be up to 255 characters, and Stripe removes them after they are at least 24 hours old. Stripe suggests V4 UUIDs and warns against using personal data like email addresses as keys.
+
+```ts
+const intent = await stripe.paymentIntents.create(
+  { amount: order.amountInCents, currency: "usd", customer: order.stripeCustomerId },
+  { idempotencyKey: `order-${order.id}-charge` }
+);
+```
+
+Generate the key once per user action and store it with the order. If you generate a fresh UUID on every retry, you have no idempotency at all.
+
+## What I do in practice
+
+When I review a payment integration, I start with the webhook route. I check that it verifies signatures on the raw body, that it returns quickly, and that there is a unique constraint on the event ID. Most AI-generated handlers fail at least one of these. I covered how I test that kind of code in [testing AI-generated code](/writing/testing-ai-generated-code).
+
+Then I check every place that creates a charge, a refund or a payout, and make sure each has an idempotency key tied to the user's action. I also check that entitlements come from a fresh read of the provider, not from the order events happened to arrive in.
+
+Finally I make sure webhook tables have row-level security or are only reachable from the server. It is easy to protect your app tables and forget this one. My [Supabase RLS mistakes](/writing/supabase-rls-mistakes) post covers the usual gaps.
+
+I have done this on consumer subscription apps and on fintech. I integrated North Capital and Coinflow brokerage and payment flows for a YC trading platform, and I work on Updraft, a UK fintech app with more than a million members. The rules are the same at every size. Verify, dedupe, fetch the truth, and make every money-moving call safe to retry.
+
+## FAQ
+
+### Are Stripe webhook events delivered in order?
+
+No. Stripe's docs say it does not guarantee delivery in the order events are generated. Build your handler so it does not depend on order, and fetch the current object from the API when you need the latest state.
+
+### How long does Stripe retry failed webhooks?
+
+In live mode, Stripe retries for up to three days with exponential back-off. In a sandbox it retries three times over a few hours. You can also resend events by hand from the Dashboard or the Stripe CLI.
+
+### Why does Stripe webhook signature verification fail?
+
+The most common cause is that something changed the raw request body before verification, usually a JSON body parser. Other causes are using the wrong signing secret (test and live endpoints have different ones) or a server clock that is out of sync.
+
+### How does RevenueCat retry webhooks?
+
+If your server does not return `200`, RevenueCat retries up to 5 times with exponential back-off, over roughly 80 minutes in total. After that it stops, and you can retry failed events from the dashboard. Retries reuse the same event `id`, so dedupe on it.
+
+If your app takes money and you are not sure your webhooks would survive a retry storm, I can review them with you. See how I work at [Prosofts](/prosofts).

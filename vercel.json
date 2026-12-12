@@ -1,4 +1,21 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/writing/prompts-are-suggestions-harnesses-are-law",
+      "destination": "/writing/ai-agent-guardrails",
+      "permanent": true
+    },
+    {
+      "source": "/writing/testing-software-when-ai-writes-the-code",
+      "destination": "/writing/testing-ai-generated-code",
+      "permanent": true
+    },
+    {
+      "source": "/writing/vibe-coded-to-production-checklist",
+      "destination": "/writing/vibe-coded-app-production-checklist",
+      "permanent": true
+    }
+  ]
 }
