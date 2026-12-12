@@ -15,12 +15,47 @@ if (root.classList.contains('boot')) {
   setTimeout(() => root.classList.remove('boot'), 2200);
 }
 
-/* § labels type once, loop steps light in order */
+/* terminal typing: commands and headings type in letter by letter as they scroll into view,
+   with one block cursor that follows the line being typed. Text stays in the DOM the whole time
+   (untyped letters are only transparent), so readers, search and screen readers get it all. */
+const caret = document.createElement('span');
+caret.className = 'caret';
+caret.setAttribute('aria-hidden', 'true');
 if (motionOK) {
-  io(document.querySelectorAll('.lab'), (el) => el.classList.add('typed'), { threshold: 0.6 });
-  io(document.querySelectorAll('[data-loop]'), (el) => el.classList.add('on'), { threshold: 0.35 });
+  const lines = [...document.querySelectorAll<HTMLElement>('.cmd, .lab .tw')];
+  const queue: HTMLElement[] = [];
+  let running = false, rush = false;
+  const prep = (el: HTMLElement) => {
+    const text = el.textContent || '';
+    el.textContent = '';
+    const chars = [...text].map((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; el.append(s); return s; });
+    el.classList.add('typing');
+    return chars;
+  };
+  const sets = new Map(lines.map((el) => [el, prep(el)]));
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, rush ? 0 : ms));
+  const run = async () => {
+    if (running) return;
+    running = true;
+    while (queue.length) {
+      const el = queue.shift()!;
+      const chars = sets.get(el)!;
+      el.append(caret);
+      await wait(260);
+      for (const c of chars) {
+        c.classList.add('on');
+        c.after(caret);
+        await wait(queue.length ? 14 : 34 + Math.random() * 40);
+      }
+      el.classList.remove('typing');
+    }
+    running = false;
+  };
+  const start = () => io(lines, (el) => { queue.push(el); run(); }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+  if (root.classList.contains('boot')) setTimeout(start, 900); else start();
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') rush = true; });
+  document.querySelectorAll('[data-loop]').length && io(document.querySelectorAll('[data-loop]'), (el) => el.classList.add('on'), { threshold: 0.35 });
 } else {
-  document.querySelectorAll('.lab').forEach((el) => el.classList.add('typed'));
   document.querySelectorAll('[data-loop]').forEach((el) => el.classList.add('on'));
 }
 

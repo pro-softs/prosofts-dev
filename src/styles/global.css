@@ -224,8 +224,10 @@ html:not(.js) .js-only { display: none !important; }
   .boot .banner { clip-path: inset(0 100% 0 0); animation: wipe .7s steps(14, end) .1s forwards; }
   .boot .who { opacity: 0; animation: on .01s steps(1) forwards; animation-delay: var(--t, .9s); }
   .boot-skip *, .boot-skip *::before { animation-duration: 0s !important; animation-delay: 0s !important; }
-  .js .lab:not(.typed) .tw { width: 0; }
-  .js .lab.typed .tw { width: 0; animation: type calc(var(--n) * 30ms) steps(var(--n), end) forwards; }
+  .typing .ch:not(.on) { color: transparent; }
+  .cmd.typing::before { color: var(--g); }
+  .caret { display: inline-block; width: .6em; height: 1.1em; margin-left: 1px; background: var(--g); vertical-align: -.2em; animation: blink 1.05s steps(1) infinite; }
+  .typing .caret { animation: none; }
   .js .loop li::before { transition: color .2s; transition-delay: calc(var(--i) * 140ms); }
   .js .loop.on li::before { color: var(--g); }
   .cursor { animation: blink 1.05s steps(1) 6; }
