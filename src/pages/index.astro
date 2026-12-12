@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import Stamp from '../components/Stamp.astro';
 import Banner from '../components/Banner.astro';
-import NexusLoop from '../components/NexusLoop.astro';
 import { SITE, SHOW_DRAFTS } from '../data/site';
 import { PROJECTS, EXPERIENCE, SIDE, HIGHLIGHT } from '../data/work';
 import { getCollection } from 'astro:content';
@@ -16,7 +15,7 @@ const jsonld = {
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
 };
 ---
-<Base title="Proshanto Gupta · software engineer & architect" description="Proshanto Gupta, software engineer and architect in Bengaluru. First engineer or CTO for 10+ years. Building Nexus: self-maintaining software. Projects, notes, and how to reach me." jsonld={jsonld} active="index">
+<Base title="Proshanto Gupta · software engineer & architect" description="Proshanto Gupta, software engineer and architect in Bengaluru. First engineer or CTO for 10+ years. From vibe-coded to production-ready: I turn ideas and prototypes into systems real users can rely on." jsonld={jsonld} active="index">
   <div class="w">
     <h1 class="sr-only">Proshanto Gupta</h1>
     <Banner />
@@ -29,7 +28,7 @@ const jsonld = {
       <div><dt>Hours</dt><dd>IST, US overlap</dd></div>
       <div class="wide"><dt>Role</dt><dd>software engineer &amp; architect · first engineer or CTO for 10+ years</dd></div>
       <div class="wide"><dt>Studied</dt><dd>B.Tech computer science, NIT Jamshedpur, 2016</dd></div>
-      <div><dt>Now building</dt><dd><a href="/work/nexus">nexus</a></dd></div>
+      <div class="wide"><dt>Now</dt><dd>ideas &amp; vibe-coded apps → production-ready systems</dd></div>
       <div class="wide"><dt>Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
     </dl>
 
@@ -44,14 +43,19 @@ const jsonld = {
     <section class="sec" aria-labelledby="s-now" id="now">
       <Label n="2" text="Currently:" id="s-now" />
       <div class="box">
-        <p class="cmd">cat ~/projects/nexus/README</p>
+        <p class="cmd">cat ~/now</p>
         <div class="out">
-        <h3>Nexus</h3>
-        <p class="tl">Self-maintaining software.</p>
-        <p>An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves. People only review and handle the hard cases.</p>
-        <NexusLoop />
-        <div class="needs"><p class="k">needs you</p><div class="v"><p>The owner sees one screen: approvals with evidence, and the tough cases Nexus refuses to guess on, such as payments, auth, database migrations, or anything it couldn't reproduce.</p></div></div>
-        <div class="row"><a class="btn" href="/work/nexus">open ~/projects/nexus →</a><a class="btn ghost" href="https://nexus.prosofts.dev" rel="noopener">nexus.prosofts.dev ↗</a></div>
+        <h3>From vibe-coded to production-ready.</h3>
+        <p class="tl">I turn ideas and prototypes into systems real users can rely on.</p>
+        <p>A lot of what reaches me now was built fast, often with AI tools. It demos well. Then it meets real users, real money and app store review, and things start to break. My job is to make it hold up, and to stay accountable when it doesn't.</p>
+        <ul class="now">
+          <li><span class="k">idea → plan</span><span>What to build first, the architecture, and what can wait.</span></li>
+          <li><span class="k">prototype → production</span><span>Security, data rules, payments, store review, and tests that catch regressions.</span></li>
+          <li><span class="k">AI agent → reliable</span><span>Rules enforced in code, evals, replay before release, and a fallback when the model is wrong.</span></li>
+          <li><span class="k">launch → running</span><span>Releases, monitoring and on-call, with code in your GitHub from day one.</span></li>
+        </ul>
+        <p class="also">Alongside that I build the Updraft app, run engineering at Pipr, and build <a href="/work/nexus">nexus</a> to do the maintenance part on its own.</p>
+        <div class="row"><a class="btn" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="/prosofts">how I work with founders</a></div>
         </div>
       </div>
     </section>

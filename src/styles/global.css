@@ -146,6 +146,12 @@ html:not(.js) .js-only { display: none !important; }
 .loop-out { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-size: 13.5px; color: var(--dim); margin: 10px 0 0; }
 .loop-out b { color: var(--fg); font-weight: 400; }
 @media (max-width: 640px) { .loop li { grid-template-columns: 3.5ch 1fr; } .loop p { grid-column: 2; font-size: 14px; } .loop li.gate .stamp { grid-column: 2; } }
+.now { list-style: none; margin: 14px 0 16px; padding: 0; }
+.now li { display: grid; grid-template-columns: 24ch minmax(0, 1fr); gap: 0 2ch; padding: 6px 0; border-top: 1px dashed #2e2b25; }
+.now li:first-child { border-top: 0; }
+.now .k { color: var(--g); }
+.box .also { color: var(--dim); }
+@media (max-width: 600px) { .now li { grid-template-columns: 1fr; } }
 .needs { margin-top: 18px; border: 1px solid #ec927744; padding: 14px 18px; }
 .needs .k { color: var(--r); margin-bottom: 4px; }
 .needs .k::before { content: "! "; }

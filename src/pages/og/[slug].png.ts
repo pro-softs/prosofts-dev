@@ -15,7 +15,7 @@ export async function getStaticPaths() {
   const posts = await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft);
   const work = await getCollection('work');
   return [
-    { params: { slug: 'home' }, props: { kicker: 'whoami', title: 'Proshanto Gupta. Building Nexus: self-maintaining software.' } },
+    { params: { slug: 'home' }, props: { kicker: 'whoami', title: 'Proshanto Gupta. From vibe-coded to production-ready.' } },
     { params: { slug: 'writing' }, props: { kicker: '§ notes', title: 'Things I write down.' } },
     ...posts.map((p) => ({ params: { slug: `writing-${p.id}` }, props: { kicker: `§ notes · ${p.data.readingTime}`, title: p.data.title } })),
     ...work.map((w) => ({ params: { slug: `work-${w.id}` }, props: { kicker: `§ ledger · ${w.id}`, title: w.data.title } })),
