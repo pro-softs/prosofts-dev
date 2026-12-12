@@ -1,29 +1,23 @@
 ---
 title: Updraft
-description: UK fintech app used by over a million people.
-role: Built and run the mobile app and releases
-stack: ["React Native"]
+description: 50 screens in one week for a UK fintech app with over a million members.
+role: Mobile app and releases
+stack: ["Expo SDK 54", "React Native", "iOS", "Android", "web"]
 order: 3
 ---
-<!-- TODO CONFIRM: start year, stack, link, what can be said publicly, quote -->
+<!-- TODO CONFIRM: years, current status (live site says past work), quote -->
 
 ## Context
-Updraft is a UK fintech with more than one million users.
+Updraft helps people in the UK pay off credit card debt by bringing their balances into one payment, alongside a free credit report, loans, banking insights and bill tools. It is authorised by the Financial Conduct Authority and, by Updraft's own figures, has over a million members.
 
 ## Problem
-At that scale every release matters. A bad build reaches a lot of people quickly, and in finance users don't forgive broken flows.
+The app covers a lot of ground: credit report, loans, credit cards, banking, bills, overdraft, insights and more, each with its own flows. Every screen had to match Echo, Updraft's design system in Figma.
 
 ## What I built
-I build and run Updraft's mobile app and its releases.
-
-## The hard part
-Shipping steadily without breaking things for a million users. [CONFIRM: the specific practices or challenges Proshanto wants to describe]
+50 screens in one week, straight from the Figma design system, on Expo for iOS, Android and web. I also worked on the app's releases.
 
 ## Result
-1M+ users on the app. [CONFIRM: since which year; any other numbers]
-
-## My role vs theirs
-I own the mobile app and releases. [CONFIRM: Updraft team's role]
+50 screens in a week, for an app with 1M+ members. [CONFIRM: anything else you want to say]
 
 ## Quote
 [CONFIRM: quote from Updraft, with name and title]

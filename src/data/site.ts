@@ -4,11 +4,11 @@ export const SITE = {
   name: 'Prosofts',
   person: 'Proshanto Gupta',
   url: 'https://prosofts.dev',
-  email: 'hello@prosofts.dev', // TODO CONFIRM: mailbox hello@prosofts.dev exists and is monitored
-  cal: 'https://cal.com/prosofts/intro', // TODO CONFIRM: Cal.com booking link (placeholder)
-  linkedin: 'https://www.linkedin.com/in/proshantogupta', // TODO CONFIRM: LinkedIn URL
-  x: 'https://x.com/proguptaX', // TODO CONFIRM: X handle @proguptaX
-  github: 'https://github.com/prosofts', // TODO CONFIRM: GitHub URL
+  email: 'pro.gupta28@gmail.com', // from prosofts.dev (live site). TODO CONFIRM: switch to a hello@prosofts.dev mailbox later?
+  cal: 'https://cal.com/prosofts.dev/discovery', // free 15-min call, from prosofts.dev
+  linkedin: 'https://www.linkedin.com/in/progupta',
+  x: 'https://x.com/proguptaX', // TODO CONFIRM: X handle (not on the live site)
+  github: 'https://github.com/pro-softs',
   description:
     'Proshanto Gupta, independent senior engineer in Bengaluru. Mobile apps, backends and AI agents for US and UK startups. From vibe-coded to production-ready.',
 };
