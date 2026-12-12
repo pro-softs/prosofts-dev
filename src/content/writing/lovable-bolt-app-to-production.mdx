@@ -1,0 +1,121 @@
+---
+title: "Lovable app to production: what breaks and what to fix"
+description: "Taking a Lovable app to production? What breaks when a Lovable, Bolt, Cursor or Replit build meets real users, what to check first, and when to rewrite."
+date: 2026-12-12
+draft: false
+tags: ["ai-coding", "production", "supabase", "security", "checklist"]
+readingTime: "8 min"
+keywords: ["lovable app to production", "lovable production apps", "lovable to github", "bolt.new app production", "lovable to app store", "vibe coded app"]
+---
+
+A founder builds an app in Lovable over three weekends. The preview looks great. Friends sign up, a few strangers pay, and then someone asks the hard question: will this survive real users? Moving a Lovable app to production is a different job from building it. The same is true for apps built in Bolt.new, Cursor or Replit. The tool got you to a working demo. Production asks what happens when things go wrong, at scale, with real money and real data.
+
+I have spent more than ten years as the first engineer or CTO at startups. These days a good part of my work is taking AI-built apps to production. The problems are rarely in the parts the founder can see. They sit in config, data access and the gaps between preview and live.
+
+## Why the preview lies
+
+AI app builders are tuned to make the preview work. That is their job. But the preview is a forgiving place. It injects config for you, it hides build strictness, and it usually runs with one user: you.
+
+Production is stricter in three ways:
+
+- **Build time vs run time.** Many of these apps are Vite projects (look for a `vite.config` file). Vite [statically replaces](https://vite.dev/guide/env-and-mode) `import.meta.env` values at build time. Change a variable on your host without a fresh build, and the live app still has the old value.
+- **Many users at once.** Data rules that "worked" with one account can leak data the moment a second account exists.
+- **Real money.** Payment flows that were never tested against failures, retries or fake events start costing you.
+
+## What breaks first in Lovable production apps
+
+These are the problems I look for first, in roughly this order.
+
+### 1. Data that any signed-in user can read
+
+Most Lovable and Bolt apps use Supabase. Supabase is secure when row level security is set up properly. It is wide open when it is not. The usual AI-generated pattern is a policy that says "any authenticated user can select". That means any customer can read every other customer's rows.
+
+**How to spot it:** sign in as two different test users in two browsers. Copy a record ID from user B and try to load it as user A. If it loads, you have a problem. I wrote a separate guide on [Supabase RLS mistakes and how to test them with two users](/writing/supabase-rls-mistakes).
+
+### 2. Secrets in the browser bundle
+
+Vite exposes any variable prefixed with `VITE_` to client code. The [Vite docs](https://vite.dev/guide/env-and-mode) say plainly that `VITE_*` variables should not contain API keys, because they are bundled into your source at build time. AI tools often put an OpenAI key, a Stripe secret key or a Supabase service key behind that prefix because it is the quickest way to make the preview work.
+
+**How to spot it:** build the app and search the output folder for key prefixes like `sk_`, `sk-` or `service_role`. Also open the browser's Network tab and look at what the app sends.
+
+**How to fix it:** move every call that needs a secret into a server function. Supabase Edge Functions, a small Node service or your host's serverless functions all work. Then rotate every key that was ever exposed. Removing it from the code is not enough.
+
+### 3. Payment webhooks nobody verifies
+
+The generated code often marks a user as paid when the frontend says checkout succeeded, or trusts a webhook body without checking the signature. Both can be faked. Retries can also grant access twice or send two receipts. I cover the fix in detail in [payment webhooks and idempotency](/writing/payment-webhooks-idempotency).
+
+### 4. Auth that only works on the preview domain
+
+Login works in the preview, then fails on the real domain. This is usually the auth provider's allowed redirect URLs still pointing at the preview URL. It takes five minutes to fix, but it is often the first thing paying users hit.
+
+### 5. One database for everything
+
+The preview, your local copy and the live app often point at the same Supabase project. A test script, a migration or an AI agent with database access can then change real customer data. Production needs its own project, its own keys, and migrations kept in the repo.
+
+### 6. No crash reporting, no backups you have tested
+
+If you cannot answer "what broke for users yesterday?", you do not have monitoring. If you have never restored a backup, you do not know you have one. Both are cheap to fix before launch and painful after.
+
+## Get the code out of the builder: Lovable to GitHub
+
+Before any serious work, get the code into a repository you control. Lovable's own docs describe a [two-way GitHub sync](https://docs.lovable.dev/integrations/github): you can back up the code, review changes in pull requests, work locally and deploy outside Lovable. The same docs say Lovable edits and syncs one branch at a time, by default the repository's default branch.
+
+That last detail matters. If you and the builder both push to `main`, you will step on each other. I usually agree with the founder on one rule: the builder works on its branch, and changes reach `main` through a pull request that a person reads.
+
+Once the code is in Git you can add the things a builder does not give you by default: a CI check that runs the build and tests, a staging environment, and a history you can roll back.
+
+## Rewrite vs refactor
+
+This is the question every founder asks. My answer is almost always: refactor first, rewrite only the parts that earn it.
+
+A full rewrite throws away something that works and that users already like. It also resets your bug count to "unknown". AI-built apps are usually fine at the UI layer. The risk sits in a few specific places: data access rules, secrets, payments and anything that writes data.
+
+I lean toward refactoring when:
+
+- The data model is roughly right and only the rules around it are weak.
+- The UI is in a mainstream stack (React, Vite, Tailwind, Supabase).
+- The problems fit on one page.
+
+I lean toward rewriting a part when:
+
+- The same logic is copied across many components and they disagree with each other.
+- Business rules live only in the frontend, so the server trusts whatever the client sends.
+- You need a native mobile app and the current app is a website. Wrapping it in a web view often fails App Store review. See [what to do about a Guideline 4.2 rejection](/writing/app-store-guideline-4-2-rejection).
+
+Even then, I rewrite one slice at a time behind the same database, not the whole app at once.
+
+## Lovable to App Store: a separate project
+
+"Lovable to app store" and "vibe code to app store" are common searches, and I understand why. You have a web app, and you want an icon on people's phones. Be aware that this is a new project, not a deploy step. A web app in a thin wrapper is exactly what Apple's minimum functionality guideline targets. If mobile matters, I usually suggest a small native app in React Native with Expo that shares the same Supabase backend. My [Expo release checklist](/writing/expo-react-native-release-checklist) covers what that involves.
+
+## What I do in practice
+
+When a founder brings me an app built in Lovable, Bolt, Cursor or Replit, I follow the same steps.
+
+First, I get read access to the repo and the hosting and database dashboards. I do not change anything in the first pass. I read the code that touches data, money and secrets, and I run the two-user test against every table that holds user data.
+
+Second, I write down what I found as a short list: what can leak data, what can lose money, what can take the app down. Each item has a fix and a rough size. Most founders are relieved to see that the list is short and specific.
+
+Third, I fix in order of damage. Data leaks and exposed keys first, then payments, then the environment split, then monitoring and backups. I add a test for each fix, so the next AI-generated change cannot quietly undo it. Without tests, the next prompt can break what you just fixed.
+
+Last, I set up the habits that keep it safe: pull requests for every change, a staging environment, and alerts that reach a person. This is the same discipline I have used shipping apps to the App Store and Google Play for over a decade, including the Updraft app for a UK fintech with more than a million members.
+
+## FAQ
+
+### Why does my Lovable app work in preview but not in production?
+
+The preview fills in config for you and is more forgiving about build errors and routing. Production is a separate environment. The usual causes are missing environment variables on the host, auth redirect URLs that still point at the preview domain, and build errors the preview ignored.
+
+### Do I need to redeploy after changing an environment variable?
+
+Yes, for client-side variables in a Vite app. Vite replaces `import.meta.env` values at build time, so the live bundle keeps the old value until you build again. Server-side secrets in functions may behave differently, so check your host's docs.
+
+### Can I move a Lovable app to GitHub and keep working on it?
+
+Yes. Lovable supports a two-way sync with GitHub, so you can work in your own editor and still use Lovable. Agree on which branch each side edits, and merge through pull requests.
+
+### Should I rewrite my vibe coded app before launch?
+
+Usually not. Fix data access, secrets, payments and environments first. Rewrite a part only when it is duplicated, trusts the client for business rules, or cannot meet a hard requirement such as a native mobile app.
+
+If you have an AI-built app that needs to be ready for real users, I can help with a launch audit, a rescue or the build itself. [See how I work](/prosofts).

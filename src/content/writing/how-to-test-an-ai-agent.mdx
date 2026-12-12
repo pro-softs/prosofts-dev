@@ -1,25 +1,26 @@
 ---
-title: "How to test an AI agent (and trust the judge)"
-description: "Agent testing is systems testing: grade outcomes and state, read transcripts, calibrate LLM judges against humans, simulate users, and gate every change with replay."
+title: "How to test AI agents (and trust the judge)"
+description: "How to test AI agents in production: grade outcomes and state, calibrate LLM judges against humans, simulate users, and gate every change with replay."
 date: 2026-12-12
-draft: true
+draft: false
 tags: ["agents", "evals", "testing", "llm-as-judge"]
-readingTime: "6 min"
+readingTime: "8 min"
+keywords: ["how to test AI agents", "how to evaluate AI agents", "AI agent evaluation", "AI agent evaluation metrics", "how to test AI agent accuracy", "AI agent evaluation framework"]
 ---
 
-A customer asks a support agent to change their delivery address. The agent replies politely, confirms the new address, and closes the conversation. Your logs show a clean run. Every API call returned 200. Latency was fine.
+Picture this. A customer asks a support agent to change their delivery address. The agent replies politely, confirms the new address, and closes the conversation. Your logs show a clean run. Every API call returned 200. Latency was fine.
 
 The address in the database never changed.
 
-This is the normal shape of an agent bug. It does not throw. It does not time out. It returns a confident, well-formatted answer that is wrong. Traditional monitoring sees nothing, because from the server's point of view nothing went wrong.
+This is the normal shape of an agent bug, and it is why knowing how to test AI agents matters more than any prompt trick. The bug does not throw. It does not time out. It returns a confident, well-formatted answer that is wrong. Traditional monitoring sees nothing, because from the server's point of view nothing went wrong.
 
 So I treat agent testing as systems testing. I grade outcomes and state, not just text. I read transcripts. I calibrate any LLM judge against humans before I trust it. I simulate difficult users. And I gate every change with replay before it reaches production.
 
 ## Start with 20 to 50 real failures
 
-The most common mistake I see is waiting to build a large, polished eval set before testing anything. Anthropic's post [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) recommends starting with 20 to 50 tasks drawn from real failures. I agree with that number. It is small enough to build in a day or two and large enough to catch regressions.
+The most common mistake I see is waiting to build a large, polished eval set before testing anything. Anthropic's post [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) says 20 to 50 simple tasks drawn from real failures is a great start. I agree with that number. It is small enough to build in a day or two and large enough to catch regressions.
 
-Where do the tasks come from? Support tickets. Conversations a human had to take over. Bugs your team already fixed. Things you tested by hand before the last release. Each task needs three parts:
+Pull tasks from support tickets, conversations a human had to take over, and bugs your team already fixed. Each task needs three parts:
 
 - the input (user message, plus any starting state),
 - the expected outcome, described as state where possible,
@@ -27,7 +28,7 @@ Where do the tasks come from? Support tickets. Conversations a human had to take
 
 "The order's address field equals the new address" is a good expected outcome. "The agent responds helpfully" is not, at least not yet.
 
-## Capability evals and regression evals
+## AI agent evaluation: capability evals and regression evals
 
 The same Anthropic post separates two kinds of evals, and keeping them apart saves a lot of confusion.
 
@@ -37,7 +38,7 @@ The same Anthropic post separates two kinds of evals, and keeping them apart sav
 
 When a capability eval passes reliably, move the task into the regression set. Over time the regression set becomes the contract your agent has with your users.
 
-## pass@k vs pass^k
+## AI agent evaluation metrics: pass@k vs pass^k
 
 Agents are not deterministic, so one run tells you little. Two metrics matter, and they answer different questions.
 
@@ -57,13 +58,13 @@ I use three kinds of graders, in this order of preference.
 
 - **Binary verdicts.** Pass or fail, not a 1 to 10 score. Scales invite drift and are hard to act on.
 - **One dimension per judge.** A separate judge for groundedness, for tone, for policy. One judge grading everything at once gives muddy results.
-- **Allow "Unknown".** If the judge cannot decide from the transcript, it should say so instead of guessing.
+- **Allow "Unknown".** If the judge cannot decide from the transcript, it should say so instead of guessing. The Anthropic post recommends this too.
 
-Hamel Husain's guide [Using LLM-as-a-Judge For Evaluation](https://hamel.dev/blog/posts/llm-judge/index.html) is the most practical writing I know on this. His core point, as I read it, is that a judge is only as good as its agreement with a domain expert, and that you get there by having the expert label real examples and write down their reasoning.
+Hamel Husain's guide [Using LLM-as-a-Judge For Evaluation](https://hamel.dev/blog/posts/llm-judge/index.html) is the most practical writing I know on this. His core point, as I read it, is that a judge is only as good as its agreement with a principal domain expert, and that you get there by having that expert label real examples and explain their reasoning.
 
-**Humans to calibrate.** Before I trust a judge, I build a small held-out set that a human has labelled. I run the judge on it and measure two numbers: the true positive rate (how often it passes what the human passed) and the true negative rate (how often it fails what the human failed). If either is low, I fix the judge prompt or split the dimension further. Then I check again on fresh examples.
+**Humans to calibrate.** Before I trust a judge, I build a small held-out set that a human has labelled. I run the judge on it and measure two numbers, as Hamel suggests: the true positive rate (how often it passes what the human passed) and the true negative rate (how often it fails what the human failed). If either is low, I fix the judge prompt or split the dimension further. Then I check again on fresh examples.
 
-Graders themselves need testing. The Anthropic post describes how a score on CORE-Bench moved from 42% to 95% after the team fixed problems in the grading, not in the agent. If you have never checked your grader, you do not know what your score means.
+Graders themselves need testing. The Anthropic post describes how a model's score on CORE-Bench went from 42% to 95% after a researcher fixed problems in the grading and task setup, not in the agent. If you have never checked your grader, you do not know what your score means.
 
 ## Simulated users
 
@@ -82,21 +83,21 @@ Every change can break the agent: a prompt edit, a new tool, a model upgrade, a 
 
 The gate replays the regression set and a sample of recent production conversations against the new version. It compares outcomes with the current version. If pass^k drops on any regression task, the deploy stops. If outputs change on replayed conversations, a human looks at the diff.
 
-This sounds heavy. In practice it is a CI job. The hard part is building the task set, and you did that already.
+In practice this is a CI job. The hard part is the task set, and you built that already.
 
 ## Production review: the outer loop
 
 Offline tests cannot cover everything. You also need to look at what happens in production.
 
-Google's post on [AQuA](https://developers.googleblog.com/the-outer-loop-insights-first-an-ambient-quality-agent-that-diagnoses-your-production-agent/), dated October 8, 2026, describes one way to do this with an agent. AQuA runs outside the request path. It samples up to 1,000 production sessions, reviews them against a nine-point checklist plus a goal file that describes what the agent should achieve, and groups findings into clusters. It verifies each cluster against up to three transcripts. Findings are tracked as new, recurring or resolved, with resolution judged after 14 days. Its root-cause analysis points to a file and line, but it never opens a pull request itself. In Google's demo, 42 findings became 9 clusters, of which 6 were verified. [InfoQ covered the results](https://www.infoq.com/news/2026/11/google-ambient-agent-prod/) as well.
+Google's post on [AQuA](https://developers.googleblog.com/the-outer-loop-insights-first-an-ambient-quality-agent-that-diagnoses-your-production-agent/), dated October 8, 2026, describes one way to do this with an agent. AQuA runs outside the request path. It samples up to 1,000 recent production sessions, reviews each against a nine-point checklist plus an optional goal file that describes what the agent should achieve, and groups findings into clusters. A separate model verifies each cluster against up to three full transcripts. Verified issues are tracked as new or recurring, and marked resolved after 14 days unseen. Its root-cause analysis cites a file and line range, but it never applies an edit or opens a pull request on its own. In Google's demo, 42 findings became 9 candidate clusters, of which 6 were verified.
 
-Two design choices there are worth copying even without the tool. Keep diagnosis out of the request path, so it never slows or changes a live conversation. And keep a human between diagnosis and change.
+Two design choices are worth copying even without the tool: keep diagnosis out of the request path, and keep a human between diagnosis and change.
 
 ## Where this fits
 
 I think of agent reliability as four loops that feed each other:
 
-1. **Enforce**, in the request path: rules, policy checks, fact-checks, budgets.
+1. **Enforce**, in the request path: rules, policy checks, fact-checks, budgets. I wrote about this in [AI agent guardrails](/writing/ai-agent-guardrails).
 2. **Evaluate**, offline: task sets, graders, simulation, replay gate.
 3. **Observe and diagnose**, in the outer loop: production sampling, clustering, root cause.
 4. **Teach**: every confirmed failure becomes a new rule and a new regression case.
@@ -105,12 +106,34 @@ The Agent Reliability Platform I am building covers this cycle. An outer-loop to
 
 ## What I do in practice
 
-> [STORY: Proshanto adds a real example from Pipr/Eqaro/Halo here]
+When I start testing an agent, I do not begin with a framework. I begin with a spreadsheet of real conversations. For the AI sales agents we run at Pipr on Instagram and WhatsApp, and for any client agent I audit, the first job is the same: pull conversations where a human stepped in or a customer complained, and write down what should have happened in terms of state.
+
+Next I write code graders for the outcomes I can check directly, and I only add an LLM judge where code cannot reach. I label a small set by hand before I trust that judge. I run each task several times, because one green run proves little. Then I wire the set into CI so it runs on every prompt edit and model change.
+
+I keep the task set small and honest at first, and every time something slips through to production, it becomes a new task before the fix ships.
 
 ## What I still read by hand
 
-Even with all of this, I read transcripts. The Anthropic post says it plainly: read some transcripts. I read a handful of passing runs, because a pass can hide a wrong reason. I read every failure the judge marked "Unknown". I read the first conversations after any model change. And I read anything a customer complained about, whatever the graders said.
+Even with all of this, I read transcripts. The Anthropic post says it plainly: read the transcripts. I read a handful of passing runs, because a pass can hide a wrong reason. I read every failure the judge marked "Unknown". I read the first conversations after any model change. And I read anything a customer complained about, whatever the graders said.
 
-Graders tell you how often. Transcripts tell you why. You need both.
+Graders tell you how often. Transcripts tell you why. You need both. The same habit applies when AI writes your code instead of talking to your customers; I cover that in [testing AI-generated code](/writing/testing-ai-generated-code).
 
-If you have an agent in production and no clear answer to "how would we know if it broke yesterday?", a [Production-readiness audit](/#services) is a good place to start.
+## FAQ
+
+### How do you evaluate AI agents?
+
+Give the agent a task, let it run, then grade the outcome, not just the reply. Check state with code where you can, use an LLM judge calibrated against human labels where you cannot, and run each task several times. Keep a regression set that runs before every change.
+
+### How do you test AI agent accuracy?
+
+Measure accuracy against outcomes you can verify, such as a database row, a created refund or a tool call with the right arguments. Run each task several times and report pass^k, the chance that all runs succeed, next to the single-run pass rate. For judged qualities like tone or groundedness, measure the judge's true positive and true negative rates against human labels first.
+
+### What metrics should you use for AI agent evaluation?
+
+Start with task success based on state, pass^k across repeated runs, and judge agreement with humans. Then add cost, latency and turn count per task so you can see trade-offs. For production, track how often humans take over and which failure clusters keep coming back.
+
+### How do you unit test AI agents?
+
+Test the deterministic parts the normal way: tool functions, schemas, policy checks and parsers. Then test the agent's behaviour with small scenario tests that start from a known state and check the end state. Mock external services so the tests are repeatable.
+
+If you have an agent in production and no clear answer to "how would we know if it broke yesterday?", I can help. See how I work on launch audits, rescues and builds on [my client work page](/prosofts).

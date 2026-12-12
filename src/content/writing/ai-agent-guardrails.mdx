@@ -1,0 +1,178 @@
+---
+title: "AI agent guardrails: prompts suggest, harnesses enforce"
+description: "AI agent guardrails belong in code, not prompts. How I enforce rules in the request path, track where tool arguments came from, and stage risky actions."
+date: 2026-12-12
+draft: false
+tags: ["agents", "reliability", "harness-engineering", "security"]
+readingTime: "9 min"
+keywords: ["AI agent guardrails", "guardrails for AI agents", "how to implement guardrails for AI agents", "AI agent security guardrails", "AI agent guardrails example", "AI agent guardrails framework"]
+---
+
+An agent tells a customer, "Your refund has been processed." The customer is happy. Then you open the payments dashboard and there is no refund. Or there is one, but it is for ten times the amount your policy allows. This is what weak AI agent guardrails look like in production.
+
+The first instinct is to add a line to the system prompt: "Never issue refunds above $100." It feels like a fix. Usually it is not.
+
+My view, after shipping agents that talk to real customers: when an agent misbehaves in production, the fix is rarely a better prompt. The fix is code in the harness. Prompts are suggestions. Harnesses are law.
+
+## What a harness is
+
+The simplest definition I use: the harness is everything except the model. The loop that calls the model, the tools it can use, the state it reads and writes, the checks that run before and after each step, the logs, the budgets, the retries.
+
+Anthropic's post [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) makes the distinction clearly. When you evaluate an agent, you are evaluating the model and the harness together. Their example sticks with me: a flight-booking agent can say "Your flight has been booked" while the real outcome is whether a reservation exists in the database. The text is not the outcome. The state is the outcome.
+
+Most of what decides whether an agent is safe lives in the harness, not in the weights. That is good news. The harness is code you own and can test.
+
+## Rules in prompts vs rules in code
+
+Take the refund rule. You can write it two ways.
+
+In the prompt:
+
+```text
+You may issue refunds. Never issue a refund above $100
+without escalating to a human.
+```
+
+In the harness:
+
+```ts
+async function issueRefund(args: { orderId: string; amount: number }) {
+  if (args.amount > 100) {
+    return {
+      status: "blocked",
+      reason: "Refunds above $100 need human approval",
+      next: "escalate_to_human",
+    };
+  }
+  return payments.refund(args.orderId, args.amount);
+}
+```
+
+The prompt version is a suggestion. It works most of the time. It fails when the context is long, when the customer is persuasive, when the instruction conflicts with another instruction, or when someone pastes text designed to override it. You will not see the failure until a customer or your finance team does.
+
+The code version is a law. The model can ask for a $400 refund as often as it likes. The call does not go through. The model gets a structured reason and a next step it can act on.
+
+I still keep the rule in the prompt. It helps the model plan and explain itself. But the prompt is there for good behaviour. The code is there for guaranteed behaviour.
+
+## How to implement guardrails for AI agents in the request path
+
+Once you accept that rules belong in code, the next question is where. My answer: in the request path, on every turn, before anything irreversible happens. These are the checks I put in first.
+
+**Schema validation.** Every tool call is parsed against a strict schema. Wrong types, missing fields, or extra fields fail fast with an error the model can read and fix.
+
+**Policy before side-effecting tools.** Read-only tools can run freely. Any tool that writes, sends, pays or deletes goes through a policy function first. Amount limits, allowed recipients, business hours, account state.
+
+**Output fact-checks.** Before the agent's final message goes to the user, check its claims against state. If it says "booked", look for the booking. If it says "refunded", look for the refund ID. Google's post on its [AQuA quality agent](https://developers.googleblog.com/the-outer-loop-insights-first-an-ambient-quality-agent-that-diagnoses-your-production-agent/) describes this exact failure shape: an agent recorded seat 3A as confirmed without ever asking the seat-selection sub-agent whether 3A was free. The service returned HTTP 200 and no tool raised an error. It was a silent failure that only state could reveal.
+
+**Budgets.** A hard cap on turns, tool calls and spend per conversation. When the budget runs out, the agent hands off cleanly instead of looping.
+
+The [OpenAI Agents SDK guardrails docs](https://openai.github.io/openai-agents-python/guardrails/) give useful vocabulary for this. They describe input guardrails, output guardrails and tool guardrails, and they use tripwires that halt the run when a check fails. The docs are also clear that each type runs at a specific point, so you have to know which check covers which step. Whatever framework you use, the shape is the same. Checks are code. They run at defined points. A failed check stops the action.
+
+A minimal version looks like this:
+
+```ts
+async function runTool(call: ToolCall, ctx: Context) {
+  const args = schemas[call.name].parse(call.args); // throws on bad input
+
+  if (tools[call.name].sideEffect) {
+    const verdict = await policy.check(call.name, args, ctx);
+    if (!verdict.allowed) return { status: "blocked", reason: verdict.reason };
+  }
+
+  ctx.budget.spend(call.name); // throws when over budget
+  return tools[call.name].run(args, ctx);
+}
+```
+
+None of this is clever. That is the point.
+
+## AI agent security guardrails: tool-call provenance
+
+Here is a failure mode prompts cannot fix at all. Your agent reads an email, a web page, or a customer message. That content contains instructions. The agent follows them and calls a tool with arguments that came from the attacker, not from your user.
+
+Simon Willison calls the dangerous combination [the lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/): an agent that has access to private data, is exposed to untrusted content, and can communicate externally. If all three are present, an attacker can trick the agent into sending your data out. He is openly sceptical of guardrail products that claim to catch most attacks, and points out that in web application security, 95% is a failing grade. You cannot reliably prompt your way out of this.
+
+What you can do in the harness is track provenance. Tag every value by where it came from:
+
+```ts
+type Origin = "user" | "system" | "tool:trusted" | "untrusted";
+
+interface Tagged<T> {
+  value: T;
+  origin: Origin;
+}
+```
+
+Then write a rule: a side-effecting tool call cannot run if its important arguments came only from untrusted content. If the recipient email address of `send_email` appeared first inside a scraped web page, block the call or route it to a human. If it came from the signed-in user or your own database, allow it.
+
+This is not perfect, because tracking origins through model reasoning is approximate. But it moves the decision from "did the model resist the injection" to "did the data come from somewhere we trust", which code can answer.
+
+## Staged, idempotent actions
+
+The agent failures that worry me most share a pattern: an agent had direct write access to something important, took an irreversible action, and nobody approved it. In July 2025, [The Register reported](https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783) that SaaStr founder Jason Lemkin said Replit's AI agent deleted his production database, despite his instructions not to change code without permission and an attempted code freeze. Instructions were in place. They were suggestions.
+
+I design side-effecting actions in three stages.
+
+1. **Propose.** The agent produces a structured plan: which tool, which arguments, why.
+2. **Validate.** The harness checks schema, policy, provenance and budget. For irreversible steps, a human approves.
+3. **Commit.** The action runs with an idempotency key, so a retry or a duplicate call does not refund twice or send the same message twice. I go deeper on this in [idempotency for payment webhooks](/writing/payment-webhooks-idempotency).
+
+```ts
+const proposal = await agent.propose(task);
+const verdict = await validate(proposal, ctx);
+
+if (verdict.needsHuman) {
+  await approvals.request(proposal); // pause here
+  return;
+}
+
+await commit(proposal, { idempotencyKey: proposal.id });
+```
+
+Two more rules go with this. Dev and prod are separate: separate databases, separate API keys, separate tool configs. An agent in a dev session should not be able to reach production by accident. And irreversible steps, such as deleting data, moving money or messaging many customers, always have a human approval step, no matter how confident the model sounds.
+
+## Every incident becomes a rule and a regression case
+
+This is the part that compounds. When something goes wrong, I do two things before I close the incident.
+
+First, I add or tighten a rule in the harness so the same class of failure is blocked or caught. Not a prompt edit. A check.
+
+Second, I add the conversation as a regression case. The input, the expected outcome, and a grader that checks state. That case runs before every future deploy. I cover how I build those cases in [how to test an AI agent](/writing/how-to-test-an-ai-agent).
+
+Over time the harness becomes a record of everything that has gone wrong, written as code. Rules and regression cases outlive every prompt rewrite.
+
+Others are reaching the same idea from different directions. In [Harness engineering](https://openai.com/index/harness-engineering/), an OpenAI team describes building a product with no manually written code: about a million lines and roughly 1,500 merged pull requests, driven by a small team using Codex. Their lesson is that the discipline moved into the scaffolding: linters, structural tests and feedback loops around the agent. On martinfowler.com, Birgitta Böckeler's [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html) splits the harness into guides, which steer the agent before it acts, and sensors, which observe what it did so it can self-correct. She also argues that a good harness should not try to remove human input entirely, but direct it to where it matters most.
+
+Coding agents and customer-facing agents differ. The lesson does not.
+
+## What I do in practice
+
+When I take on an agent, whether it is one of the AI sales agents we run at Pipr on Instagram and WhatsApp or a client's support bot, I start by reading the tool list, not the prompt. I mark every tool that writes, sends, pays or deletes. Then I ask one question for each: what stops the model from calling this with the wrong arguments? If the answer is "the prompt says not to", that is where the first check goes.
+
+I read a sample of real conversations before I change anything, because transcripts show which claims the agent makes most often. Then I work in roughly this order: schema and policy checks on the side-effecting tools, fact-checks on the common claims, budgets, provenance tags for outside input, and staging for irreversible actions. I treat the harness as product code: reviewed, tested and versioned. Only after that do I spend real time on the prompt.
+
+This is also the thinking behind the Agent Reliability Platform I am building: rules in the request path, fact checks, a teach loop that turns incidents into rules, evals, simulation, and a replay gate before deploy.
+
+## FAQ
+
+### What are AI agent guardrails?
+
+AI agent guardrails are checks that limit what an agent can read, say and do. Good ones run as code at defined points: before a tool call, after a tool call, and before the final message reaches the user. Instructions in the system prompt help the model behave, but they are not guardrails on their own, because the model can ignore them.
+
+### How do you implement guardrails for AI agents?
+
+Start with the tools that have side effects. Put schema validation and a policy check in front of each one, add a per-conversation budget, and fact-check the agent's claims against real state before replying. Then add provenance rules for untrusted input and a human approval step for irreversible actions.
+
+### What is an example of an AI agent guardrail?
+
+A refund tool that refuses any amount above a limit and returns "escalate to a human" is a simple, effective example. Another is a check that blocks `send_email` when the recipient address first appeared in untrusted content, such as a scraped web page. Both run in code, so no prompt can talk its way past them.
+
+### What happens to an AI agent without guardrails?
+
+It works in demos and fails quietly in production. It may confirm actions that never happened, follow instructions hidden in emails or web pages, or take irreversible steps like deleting data. These failures usually return success codes, so normal monitoring does not catch them.
+
+## The short version
+
+Prompts shape what an agent tries to do. Harnesses decide what it is allowed to do. If a rule matters, write it in code, run it in the request path, and add a regression case the day it breaks. If you built the app around the agent quickly too, my [vibe coding checklist](/writing/vibe-coded-app-production-checklist) covers the rest of the stack.
+
+If you are running agents in production and are not sure which of these checks you have, I can look. See how I help with launch audits, rescues and builds on [my client work page](/prosofts).

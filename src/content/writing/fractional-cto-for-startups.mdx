@@ -1,0 +1,119 @@
+---
+title: "Fractional CTO for startups: what you actually get"
+description: "What a fractional CTO for startups does, when you need one instead of a full-time CTO or an agency, and what the first 30, 60 and 90 days should look like."
+date: 2026-12-12
+draft: false
+tags: ["fractional-cto", "startups", "leadership", "hiring"]
+readingTime: "8 min"
+keywords: ["fractional cto for startups", "what is a fractional cto", "fractional cto vs cto", "fractional cto services", "fractional cto rates"]
+---
+
+A non-technical founder has a product that works, a few hundred paying users and two contract developers. An agency built the first version. Investors are asking about the tech. Nobody on the team can say whether the codebase will survive the next year, or who to hire next. This is the moment most people start searching for a fractional CTO for startups, and it is usually the right moment.
+
+I have done this job for several companies at once through my consultancy, WeDigIT, between 2022 and 2025. Before and after that I was the first engineer or CTO at startups. This post is what I wish founders knew before they hire someone like me.
+
+## What is a fractional CTO?
+
+A fractional CTO is a senior technical leader who works part time for your company, usually alongside a few others. [The Pragmatic Engineer describes it](https://newsletter.pragmaticengineer.com/p/fractional-cto) as a CTO who works part time for multiple companies in parallel, and notes it is most common at startups that want an experienced tech leader but cannot pay a full-time salary.
+
+The key word is leader. You are not buying hours of coding. You are buying judgment: what to build, what to buy, what to throw away, who to hire, and what risk you are carrying without knowing it.
+
+In practice the work falls into a few buckets:
+
+- **Technical direction.** Architecture, stack choices, build-versus-buy calls, and a roadmap the team can actually ship.
+- **Risk.** Security basics, data protection, backups, payments, and the things that can kill a company in one bad day.
+- **People.** Writing job specs, running interviews, onboarding the first hires, and managing an agency or contractors.
+- **Translation.** Explaining technical trade-offs to founders, investors and the board in plain language.
+- **Delivery.** Setting up a release process, code review and CI so the team ships often without breaking things.
+
+## Fractional CTO vs CTO vs agency
+
+This is the question I get most, and the autocomplete agrees: "fractional cto vs cto" is one of the top searches next to the role itself. Here is how I think about it.
+
+**Hire a full-time CTO** when technology is the core of what you sell, when you have a real engineering team to lead every day, and when you can offer the role meaningful equity. A full-time CTO is also a co-owner of the company's future. That is hard to fake with a part-time arrangement.
+
+**Hire an agency** when you know exactly what you want built and you need hands to build it. A good agency ships features. It does not usually own your long-term architecture, hire your team or tell your board the truth about risk. Its incentive is to keep building.
+
+**Hire a fractional CTO** when you are in between. You need senior decisions now, but not 40 hours a week of them. Common triggers:
+
+- You are a non-technical founder and cannot judge the work you are paying for.
+- An agency or a no-code or AI tool built the product, and nobody senior owns it.
+- You are about to hire your first engineers and do not know what good looks like.
+- Fundraising or an acquirer's technical due diligence is coming.
+- Your strongest developer is suddenly managing people and the process is creaking.
+
+A fractional CTO can also sit on top of an agency. That is often the best setup at seed stage: the agency builds, and someone on your side checks the work and makes the calls.
+
+## What the first 30, 60 and 90 days should look like
+
+If a fractional CTO cannot describe their first 90 days before they start, keep looking. This is roughly how mine go.
+
+### Days 1 to 30: understand and stop the bleeding
+
+- Read the code, the infrastructure, the access lists and the bills.
+- Talk to every developer, the founders and a few customers.
+- Write a short, plain-language risk report: what is solid, what is fragile, what is dangerous.
+- Fix the urgent items. These are usually leaked secrets, open databases, missing backups, unverified payment webhooks and admin access nobody can explain. If your product was AI-built, I run through my [vibe-coded app production checklist](/writing/vibe-coded-app-production-checklist) first.
+
+By day 30 you should know what you are sitting on. You should not yet have a rewrite plan. Rewrites proposed in week two are a warning sign.
+
+### Days 31 to 60: build the system
+
+- Set up a release process with code review, CI and a staging environment.
+- Agree on a technical roadmap tied to the product roadmap, with honest estimates.
+- Put monitoring and crash reporting in place, with alerts going to a named person.
+- Start hiring if needed: job spec, interview loop, take-home or pairing exercise.
+
+### Days 61 to 90: make it run without me
+
+- Hand day-to-day ownership to a tech lead or senior engineer.
+- Document the decisions that matter: why this database, why this vendor, how to deploy, how to roll back.
+- Agree on what the ongoing engagement looks like. Often it shrinks to a few hours a week of reviews, hiring help and board prep.
+
+A good engagement makes itself smaller over time. If your fractional CTO is becoming more essential every month, something is wrong.
+
+## How to tell a good fractional CTO from a bad one
+
+Fractional CTO services vary a lot. Some are senior operators. Some are developers with a new title. These are the signals I would look for if I were hiring one.
+
+**They have shipped and run production systems.** Ask what they owned when it broke at 2 a.m. Ask what they would do differently.
+
+**They ask about the business first.** A good one wants to know your revenue model, your runway and your next milestone before they look at your stack.
+
+**They will say "don't build that."** Much of the value is in work you avoid. If every answer involves building something new, be careful.
+
+**They can write code, but they do not have to.** At early stage, a CTO who can read a pull request, debug a production issue and ship a fix is worth a lot. But if they are coding full time, you hired a contractor.
+
+**They are clear about time.** How many days or hours a week, how fast they respond, who covers when they are away. Fuzzy answers lead to fuzzy outcomes.
+
+**They plan their exit.** Ask how they would hand over to a full-time CTO or VP of Engineering. The good ones have an answer and will help you run that search.
+
+## What I do in practice
+
+When I start with a new company, I begin with access and a read-only audit. I want to see the repo, the cloud accounts, the database, the payment dashboard and the app store consoles before I form any opinion. Then I talk to people. I write down what I find in plain English and rank it by how much damage each issue can do.
+
+I fix the dangerous things myself if that is faster than explaining them. That usually means webhooks, secrets, access control and backups. For payments I follow the approach in [payment webhooks done right](/writing/payment-webhooks-idempotency). For mobile apps I put a release process in place like the one in my [Expo release checklist](/writing/expo-react-native-release-checklist).
+
+Then I focus on cadence. At GoalTeller, where I was the founding engineer, we went from releasing every two weeks to every two days. I try to bring the same habit to every team: small changes, shipped often, with a way back.
+
+I have done this for more than ten production apps, across fintech, consumer and AI products. At FanFliQ we went from idea to first paying user in 21 days. I also integrated North Capital and Coinflow brokerage and payment rails for a YC trading platform. The pattern is the same each time. Understand the business, remove the biggest risks, set up a way to ship, then hand it over.
+
+## FAQ
+
+### Does a startup need a fractional CTO?
+
+Not always. If you have a technical co-founder who is strong on architecture and hiring, you may not. If you are a non-technical founder, your product was built by an agency or an AI tool, or you are about to hire your first engineers, a fractional CTO is usually worth it.
+
+### Will a fractional CTO write code?
+
+Some do and some do not. At the earliest stage I think they should be able to, because a lot of the urgent work is hands-on. Agree up front how much coding is in scope, because it changes the hours and the price.
+
+### How much does a fractional CTO cost?
+
+It depends on hours, domain and how hands-on the role is. As one reference point, [MentorCruise's 2026 rate page](https://mentorcruise.com/fractional-cto/) quotes $150 to $500 an hour, and $8,000 to $25,000 a month for retainers of one to three days a week. Treat those as one marketplace's numbers, not a rule.
+
+### What is the difference between a fractional CTO and a CTO?
+
+A full-time CTO is a permanent executive, often with significant equity, who leads the team every day. A fractional CTO does the same kind of work part time, across a few companies, and usually for a defined period. Many fractional engagements end when the company is ready to hire a full-time CTO, often with the fractional CTO helping to run that search.
+
+If you are a founder trying to work out whether you need this, I am happy to talk it through. You can see how I work at [Prosofts](/prosofts).

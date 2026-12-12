@@ -6,11 +6,11 @@ import { SHOW_DRAFTS } from '../../data/site';
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toISOString().slice(0, 7);
 ---
-<Base title="Notes · Proshanto Gupta" description="Notes from building software and AI agents that have to keep working." og="writing" active="notes">
+<Base title="Notes on shipping AI-built apps and agents · Proshanto Gupta" description="Practical notes on taking vibe-coded apps and AI agents to production: testing, guardrails, Supabase security, payments, App Store review and releases." og="writing" active="notes">
   <div class="w article">
     <Label n="4" text="notes" />
     <h1>Things I write down.</h1>
-    <p class="sub">Mostly about AI agents, testing, and keeping software alive in production.</p>
+    <p class="sub">How I take vibe-coded apps and AI agents to production: testing, guardrails, security, payments, app store review and releases.</p>
     <ul class="notes" style="margin-top:36px">
       {posts.map((p) => (
         <li><a href={`/writing/${p.id}`}>

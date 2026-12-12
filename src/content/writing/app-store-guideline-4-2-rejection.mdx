@@ -1,0 +1,115 @@
+---
+title: "Guideline 4.2 minimum functionality: fixing the rejection"
+description: "Rejected under Apple Guideline 4.2 minimum functionality? Why web-wrapper and AI-built apps get rejected, what to add to pass review, and how to resubmit."
+date: 2026-12-12
+draft: false
+tags: ["ios", "app-store", "mobile", "react-native", "ai-coding"]
+readingTime: "8 min"
+keywords: ["guideline 4.2 minimum functionality", "apple guideline 4.2", "guideline 4.2 design minimum functionality", "ios webview app rejected", "apple guideline 4.2.6", "vibe code to app store"]
+---
+
+A founder builds a web app with an AI tool, wraps it in a web view, and submits it to the App Store. A day later the email arrives: rejected under Guideline 4.2, Design: Minimum Functionality. The app works. Users like it. So what is Apple asking for?
+
+Guideline 4.2 minimum functionality is the rule Apple uses for apps that do not do enough to justify being an app. Web wrappers are the most common target, and AI-built apps are often web wrappers. Here is what the guideline says, why these apps trip it, and what I add to get through review.
+
+## What Apple guideline 4.2 actually says
+
+Read the source first. The [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) say, under 4.2:
+
+> Your app should include features, content, and UI that elevate it beyond a repackaged website. If your app is not particularly useful, unique, or "app-like," it doesn't belong on the App Store.
+
+Two sub-rules matter most for web-based apps:
+
+- **4.2.2:** other than catalogs, apps should not primarily be marketing materials, advertisements, web clippings, content aggregators, or a collection of links.
+- **4.2.3:** the app should work on its own without needing another app installed.
+
+And one matters if you used a builder service:
+
+- **4.2.6:** apps created from a commercialized template or app generation service will be rejected unless they are submitted directly by the provider of the app's content.
+
+In plain English: Apple wants the app to be better on the phone than the website is in Safari. If the reviewer opens your app and sees your website without the address bar, you will likely get a 4.2.
+
+## Why web-wrapper and AI-built apps get rejected
+
+Most AI app builders produce web apps. When founders want an App Store listing, the quickest path is a wrapper: a native shell with a single web view pointing at the live site. That is a "repackaged website" almost by definition.
+
+The common signs a reviewer notices:
+
+- **Browser behaviour.** Pull-to-refresh that reloads the whole page, links that open desktop pages, cookie banners, text selection on buttons.
+- **No offline state.** Turn on airplane mode and the app shows a blank screen or a browser error.
+- **Web navigation.** A hamburger menu and a back arrow drawn in HTML instead of native tabs and native back gestures.
+- **Nothing the phone adds.** No notifications, no camera, no share sheet, no haptics, nothing that uses the device.
+- **Login wall with no demo account.** Guideline 2.1 asks you to include demo account info if your app has a login. If the reviewer cannot get past the sign-in screen, they cannot see your features, and an app that seems to have no features looks like a 4.2.
+
+## How to fix a Guideline 4.2 rejection
+
+There is no checklist that guarantees approval. Apple looks at the whole app. But these are the changes that move an app from "website in a box" to "app".
+
+### 1. Make the core flow native
+
+Pick the one or two screens users open most and build them natively. For most apps that is a list or feed, and a detail screen. Native tabs and navigation alone change how the app feels in the first ten seconds, which is when the reviewer is forming an opinion.
+
+If you are starting from a React web app, React Native with Expo is the shortest path. Your logic, types and API calls carry over. Your backend, whether it is Supabase or something else, stays the same.
+
+### 2. Add features the phone makes possible
+
+Choose features that fit your product, not a list of everything. Good candidates:
+
+- **Push notifications** for things users actually want to know. Note that guideline 4.5.4 says push notifications must not be required for the app to function, and marketing pushes need explicit opt-in.
+- **Camera or photo picker** if users upload anything.
+- **Share sheet** so content can go to Messages, WhatsApp or Mail.
+- **Face ID or Touch ID sign-in** for apps with sensitive data.
+- **Widgets or home screen quick actions** for apps people check often.
+- **Haptics** on key actions. Small, but it makes the app feel native.
+
+### 3. Handle offline properly
+
+Cache the last data the user saw and show it when the network drops. At minimum, show a clear native screen that says the app is offline and offers a retry. A blank white screen is one of the fastest ways to look like a wrapper.
+
+### 4. Remove the web leftovers
+
+Hide cookie banners, footer links to your marketing site and "download our app" prompts inside the app. Turn off text selection and zoom where they do not belong. Make sure every link stays inside the app or opens in an in-app browser on purpose.
+
+Also note guideline 2.5.6: apps that browse the web must use the appropriate WebKit framework. If you keep a web view for some screens, use the standard one.
+
+### 5. Give the reviewer what they need
+
+Include a working demo account in App Store Connect. Write short review notes that list the native features and where to find them: "Tap the camera icon on the Upload tab to scan a receipt." Reviewers are busy. Point them at what makes your app an app.
+
+## Guideline 4.2.6 and app builders
+
+If an app generation service submitted the app under its own developer account on your behalf, 4.2.6 can apply regardless of features. The guideline says these apps are rejected unless the provider of the app's content submits them. The practical fix is to publish under your own Apple Developer account, with your own bundle ID and listing.
+
+## Resubmitting and appealing
+
+When you resubmit, reply in App Store Connect with a short, specific list of what changed. Do not argue that other apps are similar.
+
+If you think the reviewer got it wrong, Apple's guidelines describe an [appeal process](https://developer.apple.com/app-store/review/guidelines/#after-you-submit). Use it when you have a real case, not as a way to skip the work. The same page notes that if an app is repeatedly rejected for the same guideline violation, review takes longer. Submitting the same wrapper again and again costs you time.
+
+## What I do in practice
+
+When a founder comes to me with a 4.2 rejection, I start by using the app the way a reviewer would. Fresh install, no account, then the demo account. I note every moment where it feels like a website.
+
+Then I decide with the founder whether to improve the wrapper or build a small native app. If the product is mostly content and forms, a better wrapper with native navigation, push and offline handling can be enough. If users will spend real time in the app, I build the main screens in React Native with Expo and keep the existing backend. I have shipped apps to the App Store and Google Play for more than ten years, including the Updraft app for a UK fintech with more than a million members, and I use the same release process each time. My [Expo and React Native release checklist](/writing/expo-react-native-release-checklist) covers the parts that are not about 4.2.
+
+I also test on real devices before submitting, not only the simulator. That is part of why I am building Project Halo, which uses AI agents to test mobile apps on real devices. And because these are often AI-built apps, I check the backend too: a native app on top of open database rules is still a problem. My [Supabase RLS guide](/writing/supabase-rls-mistakes) covers the most common one.
+
+## FAQ
+
+### Will Apple reject a WebView app?
+
+Not automatically. The guidelines do not ban web views. But an app that is only a repackaged website, or mainly web clippings or links, is what Guideline 4.2 is written to reject. The more native value you add, the better your chances.
+
+### Are push notifications enough to pass Guideline 4.2?
+
+Usually not on their own. Reviewers look at the whole app. Push helps most when it comes with native navigation, offline handling and features that use the device. Guideline 4.5.4 also says the app must work without them.
+
+### What is Apple guideline 4.2.6?
+
+It covers apps made from a commercial template or app generation service. Those apps are rejected unless the provider of the app's content submits them, so publish under your own developer account.
+
+### How do I respond to a Guideline 4.2 rejection?
+
+Fix the app first, then resubmit with review notes that list what is now native and where to find it. Include a demo account. Appeal only if you believe the app already meets the guideline.
+
+If you are stuck in App Store review with an AI-built or web-based app, I can help with a launch audit, a rescue or a native rebuild. [See how I work](/prosofts).

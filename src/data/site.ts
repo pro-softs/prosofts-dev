@@ -15,4 +15,4 @@ export const SITE = {
 
 // Posts are drafts until Proshanto signs them off. While true, drafts are listed
 // (with a "draft" label) so the site can be reviewed end to end.
-export const SHOW_DRAFTS = true; // TODO CONFIRM: set to false at launch, or flip draft:false on approved posts
+export const SHOW_DRAFTS = false; // drafts stay off the live site

@@ -9,9 +9,16 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
+const all = await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft);
+const related = all.filter((p) => p.id !== post.id)
+  .map((p) => ({ p, n: p.data.tags.filter((t) => d.tags.includes(t)).length + p.data.keywords.filter((k) => d.keywords.includes(k)).length }))
+  .sort((a, b) => b.n - a.n || +b.p.data.date - +a.p.data.date).slice(0, 3).map((x) => x.p);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
-  datePublished: d.date.toISOString(), author: { '@type': 'Person', name: SITE.person, url: SITE.url },
+  datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(), inLanguage: 'en',
+  keywords: d.keywords.length ? d.keywords.join(', ') : undefined, about: d.tags,
+  author: { '@type': 'Person', name: SITE.person, url: SITE.url, jobTitle: 'Software engineer and entrepreneur' },
+  publisher: { '@type': 'Person', name: SITE.person, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/writing/${post.id}`, image: `${SITE.url}/og/writing-${post.id}.png`,
 };
 ---
@@ -23,5 +30,13 @@ const jsonld = {
     <div class="sheet"><div class="md"><Content /></div>
       <div class="cta"><p>Have an AI-built app or agent about to meet real users? I can review it.</p><a class="btn" href="/prosofts">how I work with teams →</a></div>
     </div>
+    {related.length > 0 && (
+      <nav class="related" aria-labelledby="rel-h">
+        <h2 id="rel-h">Read next</h2>
+        <ul class="notes">
+          {related.map((r) => <li><a href={`/writing/${r.id}`}><span class="dt">{r.data.readingTime}</span><span><span class="t">{r.data.title}</span><span class="ds">{r.data.description}</span></span></a></li>)}
+        </ul>
+      </nav>
+    )}
   </article>
 </Base>

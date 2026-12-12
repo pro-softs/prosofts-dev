@@ -200,6 +200,10 @@ html:not(.js) .js-only { display: none !important; }
 .sh-form:focus-within { box-shadow: 0 1px 0 var(--g); }
 
 /* article pages */
+.related { margin-top: 48px; }
+.related h2 { font-size: inherit; font-weight: 500; color: var(--fg); margin: 0 0 12px; }
+.related h2::before { content: "## "; color: var(--faint); }
+
 .article { padding-top: 40px; }
 .back { display: inline-block; margin-bottom: 26px; color: var(--dim); text-decoration: none; font-size: 14px; }
 .back::before { content: "$ cd "; color: var(--g); }

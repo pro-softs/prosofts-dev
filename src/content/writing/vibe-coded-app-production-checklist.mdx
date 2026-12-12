@@ -1,23 +1,24 @@
 ---
-title: "From vibe-coded to production-ready: the 12 things I check first"
-description: "A practical checklist of the twelve problems I look for first when an AI-built app is about to meet real users and real money."
+title: "Vibe coding checklist: 12 things I check before production"
+description: "A practical vibe coding checklist: the twelve problems I look for first when an AI-built app is about to meet real users, real data and real money."
 date: 2026-12-12
-draft: true
+draft: false
 tags: ["agents", "production", "checklist", "security", "ai-coding"]
-readingTime: "4 min"
+readingTime: "6 min"
+keywords: ["vibe coding checklist", "vibe coding production ready", "vibe coding security checklist", "vibe coded app security", "vibe coded apps security issues", "vibe coded apps on app store"]
 ---
 
-A founder built an app in a few weekends with an AI coding tool. It works. Users are signing up. Payments are coming in. Now they want to know if it will survive the next thousand users.
+Picture a founder who built an app in a few weekends with an AI coding tool. It works. Users are signing up. Payments are coming in. Now they want to know if it will survive the next thousand users. This vibe coding checklist is what I go through first.
 
 When I look at an app like this, I do not start with code style or architecture. I start with the twelve things that hurt most when they go wrong. Here they are, in the order I check them.
 
-## The checklist
+## The vibe coding security checklist
 
 ### 1. User data readable by any signed-in user
 
 - **What goes wrong:** The database is open to any authenticated user, so one customer can read another's orders or messages.
 - **How to spot it:** Sign in as user A and request user B's record by ID. Check whether row-level rules exist at all.
-- **How to fix it:** Turn on row-level security and write explicit rules so each user can read and write only their own rows. Test it with two accounts.
+- **How to fix it:** Turn on row-level security and write explicit rules so each user can read and write only their own rows. Test it with two accounts. I cover the usual traps in [Supabase RLS mistakes](/writing/supabase-rls-mistakes).
 
 ### 2. API keys in the client
 
@@ -27,15 +28,15 @@ When I look at an app like this, I do not start with code style or architecture.
 
 ### 3. Unverified payment and subscription webhooks
 
-- **What goes wrong:** Anyone who finds the webhook URL can post a fake "payment succeeded" event and unlock paid features.
+- **What goes wrong:** Anyone who finds the webhook URL can post a fake "payment succeeded" event and get paid features for free.
 - **How to spot it:** Read the webhook handler. If it trusts the request body without checking a signature, it is open.
 - **How to fix it:** Verify the provider's signature on every event and confirm state with the provider's API before granting access.
 
 ### 4. Apple Guideline 4.2 web-wrapper rejection
 
-- **What goes wrong:** The iOS app is a thin wrapper around a website, and App Review rejects it under the minimum functionality guideline. {/* TODO CONFIRM: verify source URL and numbers  */}
+- **What goes wrong:** The iOS app is a thin wrapper around a website. Apple's [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) say under 4.2 Minimum Functionality that an app should offer features, content and UI that lift it beyond a repackaged website, so App Review can reject it.
 - **How to spot it:** If the app is one web view with no native features, assume the risk is high.
-- **How to fix it:** Add real native value, such as push notifications, offline support or device features, before you submit.
+- **How to fix it:** Add real native value, such as push notifications, offline support or device features, before you submit. More in [App Store guideline 4.2 rejection](/writing/app-store-guideline-4-2-rejection).
 
 ### 5. Dev and prod sharing a database
 
@@ -53,7 +54,7 @@ When I look at an app like this, I do not start with code style or architecture.
 
 - **What goes wrong:** A retry or double tap charges a customer twice or sends the same message twice.
 - **How to spot it:** Look for payment and send calls without an idempotency key or a uniqueness check.
-- **How to fix it:** Generate an idempotency key per action and store it. Reject duplicates on the server.
+- **How to fix it:** Generate an idempotency key per action and store it. Reject duplicates on the server. See [payment webhooks and idempotency](/writing/payment-webhooks-idempotency) for the pattern.
 
 ### 8. Secrets in the repo
 
@@ -71,7 +72,7 @@ When I look at an app like this, I do not start with code style or architecture.
 
 - **What goes wrong:** An AI agent can delete records, send messages or move money with no human in between.
 - **How to spot it:** List every tool the agent can call. Mark the ones that write. Check what stands between the model and each one.
-- **How to fix it:** Enforce policy in code before side-effecting calls, and require human approval for irreversible ones.
+- **How to fix it:** Enforce policy in code before side-effecting calls, and require human approval for irreversible ones. I explain how in [AI agent guardrails](/writing/ai-agent-guardrails).
 
 ### 11. No eval or regression set
 
@@ -87,10 +88,30 @@ When I look at an app like this, I do not start with code style or architecture.
 
 ## What I do in practice
 
-> [STORY: Proshanto adds a real example from Pipr/Eqaro/Halo here]
+I run through this list in one sitting with the founder, screen shared, before I touch any code. Most items take minutes to check: two test accounts, a search of the built bundle, a look at the webhook handler, a scan of git history, a question about backups. I write down what I find in plain language, ranked by how much damage each gap could do in a bad week.
+
+Then I fix in that order. Data access and exposed keys come first, because they are the hardest to undo once someone finds them. Payments come next. Crash reporting, backups and an incident owner follow, because they decide how fast you recover from whatever I missed. If the app has an AI agent in it, I treat its tools like any other write path: checked in code, not trusted to the prompt.
+
+## FAQ
+
+### Is vibe coding production ready?
+
+The code can be, but it rarely is on day one. AI tools are good at making features work and weak at the parts users never see, such as access rules, secrets, webhooks, backups and monitoring. Run a checklist like this one, fix what it finds, and a vibe-coded app can run in production like any other.
+
+### Are vibe-coded apps secure?
+
+Not by default. The most common security issues I see are open database rules, API keys shipped in the client, unverified webhooks and secrets in git history. All four are quick to check and usually quick to fix.
+
+### Can vibe-coded apps go on the App Store?
+
+Yes, if they meet Apple's guidelines like any other app. The common blocker is guideline 4.2: a thin wrapper around a website can be rejected for minimum functionality. Add native features that give the app a reason to exist on the phone.
+
+### Is vibe coding bad?
+
+No. It is a fast way to find out whether an idea works. The risk is shipping the prototype to real customers without checking the parts it skipped.
 
 ## The short version
 
 None of these items is exotic. Most take hours, not weeks, to fix. But each one can cost you customers, money or data in a single bad day. I check them first because they are the cheapest problems to fix before launch and the most expensive after.
 
-Want me to check yours? → [Production-readiness audit](/#services)
+Want me to run this checklist on your app? I do launch audits, rescues and builds; see [my client work page](/prosofts).
