@@ -15,7 +15,7 @@ D2C brands sell through Instagram and WhatsApp. Customers ask about products, si
 Answering by hand doesn't scale. Answering with a plain chatbot gets facts wrong, and a wrong answer about price or stock costs more than a slow one.
 
 ## What I built
-I co-founded Pipr and run its engineering as CTO. Pipr is an AI workspace where agents answer customers on Instagram and WhatsApp and help turn chats into sales. Product knowledge sits in vector search built on Pinecone and MongoDB.
+I co-founded Pipr and, as CTO, run its product and engineering. Pipr is an AI workspace where agents answer customers on Instagram and WhatsApp and help turn chats into sales. Product knowledge sits in vector search built on Pinecone and MongoDB.
 
 ## The hard part
 Keeping agents correct in production. A better prompt was never enough. What works is the system around the model: rules in code, fact checks, and regression tests built from real failures. That work became the [Agent Reliability Platform](/#work).
