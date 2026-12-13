@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import Stamp from '../components/Stamp.astro';
 import Banner from '../components/Banner.astro';
+import Icon from '../components/Icon.astro';
 import { SITE, SHOW_DRAFTS } from '../data/site';
 import { PROJECTS, EXPERIENCE, SIDE, HIGHLIGHT } from '../data/work';
 import { getCollection } from 'astro:content';
@@ -113,9 +114,9 @@ const jsonld = {
         <span class="sr-only" aria-live="polite" data-copy-status></span>
       </div>
       <ul>
-        <li><a href={SITE.github} rel="me noopener">github</a></li>
-        <li><a href={SITE.x} rel="me noopener">x/@proguptaX</a></li>
-        <li><a href={SITE.linkedin} rel="me noopener">linkedin</a></li>
+        <li><a class="soc" href={SITE.github} rel="me noopener"><Icon name="github" />github</a></li>
+        <li><a class="soc" href={SITE.x} rel="me noopener"><Icon name="x" />@proguptaX</a></li>
+        <li><a class="soc" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />linkedin</a></li>
         <li><a href="/prosofts">prosofts</a> <span class="d">(I take some client work)</span></li>
       </ul>
       <noscript><p style="margin-top:36px"><span class="g">$</span> <span class="cursor" aria-hidden="true"></span></p></noscript>

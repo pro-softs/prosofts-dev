@@ -180,6 +180,10 @@ html:not(.js) .js-only { display: none !important; }
 
 /* elsewhere */
 .big { font-size: clamp(18px, 3.4vw, 24px); color: var(--fg); }
+.soc { display: inline-flex; align-items: center; gap: .6ch; }
+.ico { flex: none; }
+.contact .soc .ico { color: var(--g); }
+.foot nav { align-items: center; }
 .contact ul { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .aside { color: var(--dim); font-size: 14px; margin-top: 16px; }
 .cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--g); vertical-align: -.2em; }
