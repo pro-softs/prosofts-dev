@@ -10,7 +10,7 @@ const nav = [
   { k: 'work', href: '/#work', label: 'work' },
   { k: 'projects', href: '/#projects', label: 'projects' },
   { k: 'notes', href: '/writing', label: 'notes' },
-  { k: 'contact', href: '/#contact', label: 'mail' },
+  { k: 'contact', href: '/contact', label: 'contact' },
 ] as const;
 import Icon from '../components/Icon.astro';
 ---
@@ -58,7 +58,7 @@ import Icon from '../components/Icon.astro';
   <footer class="foot">
     <div class="w">
       <span>Proshanto Gupta · Bengaluru, India · © 2026</span>
-      <nav aria-label="Footer"><a class="soc" href={SITE.github} rel="me noopener" aria-label="GitHub"><Icon name="github" size={15} /></a><a class="soc" href={SITE.x} rel="me noopener" aria-label="X (Twitter)"><Icon name="x" size={15} /></a><a class="soc" href={SITE.linkedin} rel="me noopener" aria-label="LinkedIn"><Icon name="linkedin" size={15} /></a><a href="/prosofts">client work</a><a href="/privacy">privacy</a><a href="/rss.xml">rss</a><a href="#top">top ↑</a></nav>
+      <nav aria-label="Footer"><a class="soc" href={SITE.github} rel="me noopener" aria-label="GitHub"><Icon name="github" size={15} /></a><a class="soc" href={SITE.x} rel="me noopener" aria-label="X (Twitter)"><Icon name="x" size={15} /></a><a class="soc" href={SITE.linkedin} rel="me noopener" aria-label="LinkedIn"><Icon name="linkedin" size={15} /></a><a href="/contact">contact</a><a href="/prosofts">client work</a><a href="/privacy">privacy</a><a href="/rss.xml">rss</a><a href="#top">top ↑</a></nav>
     </div>
   </footer>
   <script>import '../scripts/main.ts';</script>

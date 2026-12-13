@@ -179,6 +179,13 @@ if (secs.length && 'IntersectionObserver' in window) {
   secs.forEach((s) => o.observe(s));
 }
 
+/* contact form: build a clean mailto link (spaces as %20, not +) */
+document.querySelectorAll<HTMLFormElement>('form.compose').forEach((f) => f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = (n: string) => encodeURIComponent((f.elements.namedItem(n) as HTMLInputElement).value.trim());
+  location.href = `${f.getAttribute('action')}?subject=${v('subject')}&body=${v('body')}`;
+}));
+
 /* copy email */
 document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
   const status = btn.parentElement?.querySelector<HTMLElement>('[data-copy-status]');

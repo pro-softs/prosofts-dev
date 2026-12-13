@@ -203,6 +203,18 @@ html:not(.js) .js-only { display: none !important; }
 .sh-form input::placeholder { color: var(--dim); }
 .sh-form:focus-within { box-shadow: 0 1px 0 var(--g); }
 
+/* contact page */
+.contact-page .sec { margin-top: 40px; }
+.contact-page .d { color: var(--dim); }
+.compose { display: grid; gap: 6px; max-width: 640px; margin-top: 12px; }
+.compose label { color: var(--dim); font-size: 14px; margin-top: 8px; }
+.compose input, .compose textarea { background: var(--bg-2); border: 1px solid var(--line); color: var(--fg); font: inherit; padding: 10px 12px; resize: vertical; }
+.compose input:focus, .compose textarea:focus { outline: none; border-color: var(--g); }
+.compose ::placeholder { color: var(--dim); }
+.compose .btn { justify-self: start; margin-top: 12px; }
+.soc-list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.soc-list .ico { color: var(--g); }
+
 /* article pages */
 .related { margin-top: 48px; }
 .related h2 { font-size: inherit; font-weight: 500; color: var(--fg); margin: 0 0 12px; }

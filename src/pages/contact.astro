@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'ContactPage', url: `${SITE.url}/contact`, name: 'Contact Proshanto Gupta',
+  mainEntity: { '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`, sameAs: [SITE.github, SITE.x, SITE.linkedin] },
+};
+---
+<Base title="Contact · Proshanto Gupta" description="Email Proshanto Gupta or book a free 15-minute call about your app, AI agent or startup's tech. Based in Bengaluru, working IST with US overlap." jsonld={jsonld} active="contact">
+  <article class="w article contact-page">
+    <a class="back" href="/">← index</a>
+    <p class="cmd">mail proshanto</p>
+    <h1>Get in touch.</h1>
+    <p class="sub">Building something that has to keep working, taking a vibe-coded app to production, or just want to talk shop? Write to me or book a call.</p>
+
+    <section class="sec" aria-labelledby="c-mail">
+      <h2 id="c-mail" class="lab"><span class="tw">Email</span></h2>
+      <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <div class="row">
+        <button class="btn js-only" type="button" data-copy={SITE.email}>copy</button>
+        <a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a>
+        <span class="sr-only" aria-live="polite" data-copy-status></span>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="c-write">
+      <h2 id="c-write" class="lab"><span class="tw">Write it here</span></h2>
+      <p class="d">This opens your email app with the message filled in. Nothing is stored on this site.</p>
+      <form class="compose" action={`mailto:${SITE.email}`} method="get" enctype="text/plain">
+        <label for="c-subject">Subject</label>
+        <input id="c-subject" name="subject" type="text" placeholder="e.g. Taking our Lovable app to production" required />
+        <label for="c-body">Message</label>
+        <textarea id="c-body" name="body" rows="8" placeholder={"What are you building?\nWhere is it now: idea, prototype, or live with users?\nWhat do you need: an audit, a rescue, a build, or someone to run the tech?\nAny deadline?"} required></textarea>
+        <button class="btn" type="submit">open in my email app →</button>
+      </form>
+    </section>
+
+    <section class="sec" aria-labelledby="c-else">
+      <h2 id="c-else" class="lab"><span class="tw">Elsewhere</span></h2>
+      <ul class="soc-list">
+        <li><a class="soc" href={SITE.github} rel="me noopener"><Icon name="github" />github</a></li>
+        <li><a class="soc" href={SITE.x} rel="me noopener"><Icon name="x" />@proguptaX</a></li>
+        <li><a class="soc" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />linkedin</a></li>
+      </ul>
+      <p class="d">Bengaluru, India. I work IST hours with overlap for US teams.</p>
+      <p class="d">Looking for how I work with founders and what it costs? See <a href="/prosofts">client work</a>.</p>
+    </section>
+  </article>
+</Base>
