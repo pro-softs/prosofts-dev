@@ -81,11 +81,11 @@ const LIST: Omit<Project, 'no'>[] = [
 ];
 export const PROJECTS: Project[] = LIST.map((p, i) => ({ ...p, no: String(LIST.length - i).padStart(3, '0') }));
 const by = (slugs: string[]) => slugs.map((s) => PROJECTS.find((p) => p.slug === s)!).filter(Boolean);
-// Jobs and companies, newest first; tash leads as the highlight.
+// Jobs and companies, newest first.
 export const EXPERIENCE = by(['updraft', 'tash', 'pipr', 'fanfliq', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
 // Things I design and build myself.
 export const SIDE = by(['nexus', 'plainsight', 'halo', 'reliability', 'altcloud', 'eazyemailer', 'servx24', 'whatsapp-bot']);
-export const HIGHLIGHT = 'tash';
+export const HIGHLIGHT: string = ''; // no entry is highlighted
 
 // Nexus loop, as Proshanto wrote it.
 export const NEXUS_LOOP = [
