@@ -1,7 +1,7 @@
 ---
 title: "Nexus"
 description: Self-maintaining software. An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves. People only review and handle the hard cases.
-role: Founder & architect
+role: Personal project, in progress
 stack: ["Next.js", "React", "TypeScript", "Postgres (RLS)", "Supabase migrations", "Claude agents", "Self-hosted runner", "Playwright", "Vitest + PGlite"]
 link: https://nexus.prosofts.dev
 order: 0

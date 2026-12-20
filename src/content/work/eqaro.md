@@ -20,6 +20,9 @@ I architected a modular backend and moved the monolith onto it: auth, KYC, under
 - **A WhatsApp agent** for property recommendations and claims.
 - **An AI claims-management platform** that replaces the spreadsheets, inboxes and WhatsApp threads.
 
+## The hard part
+KYC depended on Indian vendors for PAN and Aadhaar checks, and any of them could fail at random. I set up backup vendors so a failed check moved to another provider instead of stopping the user, and tracked each vendor's usage. The underwriting AI then worked on top of those results.
+
 ## Result
 5× growth on the backend, zero downtime.
 

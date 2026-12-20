@@ -21,7 +21,7 @@ export const STATUS_TONE: Record<Status, 'r' | 'b' | 'k'> = {
 // newest first
 // newest first; entry numbers are assigned from this order
 const LIST: Omit<Project, 'no'>[] = [
-  { slug: 'nexus', name: 'Nexus', status: 'live', when: '', part: 'Founder & architect', scope: 'architecture, agents, runner and product', caseStudy: true,
+  { slug: 'nexus', name: 'Nexus', status: 'building', when: '', part: 'Personal project', scope: 'architecture, agents, runner and product', caseStudy: true,
     line: 'Self-maintaining software. An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves.',
     link: { href: 'https://nexus.prosofts.dev', label: 'nexus.prosofts.dev' }, confirm: 'Nexus: start year' },
   { slug: 'halo', name: 'Project Halo', status: 'pilot', when: '2026', part: 'Founder & architect', scope: 'agents and product',
