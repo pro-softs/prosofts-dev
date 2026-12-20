@@ -33,7 +33,7 @@ const LIST: Omit<Project, 'no'>[] = [
   { slug: 'tash', name: 'tash', status: 'shipped', when: '', part: 'Lead engineer (contract)', scope: 'design, app and backend, plus brokerage and payments integrations', caseStudy: true,
     line: 'US investing and trading platform (YC) where customers own fractions of vaulted assets. The founders kept my redesign over their own, the investor portal shipped in 4 days, and the app reached the App Store on deadline.',
     confirm: 'tash: link' },
-  { slug: 'pipr', name: 'Pipr', status: 'live', when: '2026–', part: 'Co-founder & CTO', scope: 'product and engineering, architecture, AI agents', caseStudy: true,
+  { slug: 'pipr', name: 'Pipr', status: 'done', when: '2025–26', part: 'Co-founder & CTO', scope: 'product and engineering, architecture, AI agents', caseStudy: true,
     line: 'AI sales workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales. 24 brands; about ₹36 lakh (~$40K) in tracked sales in one month.',
     link: { href: 'https://heypipr.com', label: 'heypipr.com' } },
   { slug: 'servx24', name: 'ServX24', status: 'shipped', when: '2026', part: 'Built for a client (contract)', scope: 'the whole mobile app, on their backend (89 of 97 commits)',
