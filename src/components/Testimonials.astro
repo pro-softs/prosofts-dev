@@ -1,0 +1,13 @@
+---
+import { TESTIMONIALS } from '../data/site';
+---
+{TESTIMONIALS.length > 0 && (
+  <ul class="quotes">
+    {TESTIMONIALS.map((t) => (
+      <li>
+        <blockquote>“{t.quote}”</blockquote>
+        <p class="by">{t.name} · {t.title}, {t.company}</p>
+      </li>
+    ))}
+  </ul>
+)}

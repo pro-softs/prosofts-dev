@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../data/site';
-interface Props { title: string; description?: string; og?: string; type?: 'website' | 'article'; jsonld?: object; active?: 'index' | 'projects' | 'notes' | 'contact' }
+interface Props { title: string; description?: string; og?: string; type?: 'website' | 'article'; jsonld?: object; active?: 'index' | 'projects' | 'notes' | 'contact' | 'hire' }
 const { title, description = SITE.description, og = 'home', type = 'website', jsonld, active } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
 const ogImage = new URL(`/og/${og}.png`, SITE.url).href;
@@ -10,6 +10,7 @@ const nav = [
   { k: 'work', href: '/#work', label: 'work' },
   { k: 'projects', href: '/#projects', label: 'projects' },
   { k: 'notes', href: '/writing', label: 'notes' },
+  { k: 'hire', href: '/prosofts', label: 'hire me' },
   { k: 'contact', href: '/contact', label: 'contact' },
 ] as const;
 import Icon from '../components/Icon.astro';
