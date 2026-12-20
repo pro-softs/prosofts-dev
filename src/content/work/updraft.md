@@ -17,7 +17,4 @@ The app covers a lot of ground: credit report, loans, credit cards, banking, bil
 50 screens in one week, straight from the Figma design system, on Expo for iOS, Android and web. I still build the app and run its releases.
 
 ## Result
-50 screens in a week, for an app with 1M+ members. [CONFIRM: anything else you want to say]
-
-## Quote
-[CONFIRM: quote from Updraft, with name and title]
+50 screens in a week, for an app with 1M+ members.

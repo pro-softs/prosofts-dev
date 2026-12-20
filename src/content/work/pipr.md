@@ -24,7 +24,4 @@ Keeping agents correct in production. A better prompt was never enough. What wor
 AI agents in production for 24 D2C brands, with about ₹36 lakh (~$40K) in tracked sales in one month.
 
 ## My role vs theirs
-I own architecture, the agents and the engineering. [CONFIRM: co-founder's role]
-
-## Quote
-[CONFIRM: quote from Pipr co-founder, with name and title]
+I own architecture, the agents and the engineering.

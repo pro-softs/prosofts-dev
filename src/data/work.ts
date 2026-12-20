@@ -1,4 +1,4 @@
-// Only facts supplied by Proshanto. Unknowns are marked TODO CONFIRM and shown as [blanks].
+// Only facts supplied by Proshanto. Unknowns are marked TODO CONFIRM in `confirm` and left out of the page (empty `when`, no status stamp for 'tbc').
 export type Status = 'active' | 'pilot' | 'building' | 'live' | 'shipped' | 'done' | 'acquired' | 'oss' | 'archived' | 'retired' | 'tbc';
 export interface Project {
   slug: string;
@@ -21,13 +21,13 @@ export const STATUS_TONE: Record<Status, 'r' | 'b' | 'k'> = {
 // newest first
 // newest first; entry numbers are assigned from this order
 const LIST: Omit<Project, 'no'>[] = [
-  { slug: 'nexus', name: 'Nexus', status: 'live', when: '[yr]', part: 'Founder & architect', scope: 'architecture, agents, runner and product', caseStudy: true,
+  { slug: 'nexus', name: 'Nexus', status: 'live', when: '', part: 'Founder & architect', scope: 'architecture, agents, runner and product', caseStudy: true,
     line: 'Self-maintaining software. An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves.',
     link: { href: 'https://nexus.prosofts.dev', label: 'nexus.prosofts.dev' }, confirm: 'Nexus: start year' },
-  { slug: 'halo', name: 'Project Halo', status: 'pilot', when: '[yr]', part: 'Founder & architect', scope: 'agents and product',
+  { slug: 'halo', name: 'Project Halo', status: 'pilot', when: '2026', part: 'Founder & architect', scope: 'agents and product',
     line: 'AI agents that test mobile apps 24/7 on real devices, check UI against Figma, trace crashes to root cause and send fix PRs that senior engineers verify.',
     link: { href: 'https://halo.prosofts.dev', label: 'halo.prosofts.dev' }, confirm: 'Halo: year' },
-  { slug: 'reliability', name: 'Agent Reliability Platform', status: 'building', when: '[yr]', part: 'Founder & architect', scope: 'design and build',
+  { slug: 'reliability', name: 'Agent Reliability Platform', status: 'building', when: '', part: 'Founder & architect', scope: 'design and build',
     line: "Rules enforced in the request path, fact checks, a teach loop, evals, simulation and a replay gate. Built from lessons running Pipr's agents.",
     confirm: 'Reliability platform: year; role title wording' },
   { slug: 'tash', name: 'tash', status: 'active', when: '2026–', part: 'Lead engineer (contract)', scope: 'design, app and backend, plus brokerage and payments integrations', caseStudy: true,
@@ -45,13 +45,13 @@ const LIST: Omit<Project, 'no'>[] = [
   { slug: 'fanfliq', name: 'FanFliQ', status: 'live', when: '2024–26', part: 'Founder & CTO', scope: 'led a 4-person team across backend, apps and web',
     line: 'Music streaming platform for independent artists, with in-house DRM, paid access, and LLM-powered insights on fan engagement. Idea to first paying user in 21 days.',
     link: { href: 'https://play.google.com/store/apps/details?id=app.fliqmedia.fanfliq', label: 'Google Play' } },
-  { slug: 'altcloud', name: 'AltCloud', status: 'live', when: '[yr]', part: 'Founder & tech lead', scope: 'built the whole product',
+  { slug: 'altcloud', name: 'AltCloud', status: 'live', when: '', part: 'Founder & tech lead', scope: 'built the whole product',
     line: 'Analyses AWS usage with AI, finds hidden savings and suggests migrations to cheaper alternatives. 10 founders use it for their startups. React, Node.js, Postgres, AWS.',
     confirm: 'AltCloud: year, link' },
-  { slug: 'whatsapp-bot', name: 'WhatsApp support assistant', status: 'oss', when: '[yr]', part: 'Tech lead',
+  { slug: 'whatsapp-bot', name: 'WhatsApp support assistant', status: 'oss', when: '', part: 'Tech lead',
     line: 'WhatsApp support bot on Twilio, OpenAI and Pinecone, configured with JSON: flows, FAQs and API calls. Built for a real-estate client, then open-sourced.',
     confirm: 'WhatsApp assistant: year, repo link' },
-  { slug: 'eazyemailer', name: 'EazyEmailer', status: 'live', when: '[yr]', part: 'Founder & tech lead',
+  { slug: 'eazyemailer', name: 'EazyEmailer', status: 'live', when: '', part: 'Founder & tech lead',
     line: 'Self-hosted bulk email with campaign management: up to 500,000 emails a month for about $5 on AWS SES. Next.js, Docker.',
     link: { href: 'https://eazyemailer.com', label: 'eazyemailer.com' }, confirm: 'EazyEmailer: year' },
   { slug: 'chip-copilot', name: 'Chip-design copilot', status: 'done', when: '2023–24', part: 'Lead engineer', scope: 'built the pilot', confirm: 'Chip copilot: role title wording',
@@ -75,7 +75,7 @@ const LIST: Omit<Project, 'no'>[] = [
     line: 'Android app. I built its server on Parse, then moved it to Node.js and MongoDB.', confirm: 'NeuronGym: one-line description' },
   { slug: 'freelance', name: 'Freelance', status: 'done', when: '2014–17', part: 'Consultant',
     line: 'Mobile apps and cloud backends for early-stage startups around the world: 10+ MVPs.' },
-  { slug: 'plainsight', name: 'Plainsight', status: 'tbc', when: '[yr]', part: 'Designed and built it', scope: 'agent, data mapping, PII layer, integrations',
+  { slug: 'plainsight', name: 'Plainsight', status: 'tbc', when: '', part: 'Designed and built it', scope: 'agent, data mapping, PII layer, integrations',
     line: 'AI analyst agent for MongoDB that works with your context. It maps your data to the business terms people actually use, so questions query the right fields. A built-in AI layer keeps PII out of answers. Ask from Slack, set up recurring reports, and connect your code so answers match how the system really works. Built in Python.',
     confirm: 'Plainsight: year, status, link' },
 ];

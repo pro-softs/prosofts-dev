@@ -17,13 +17,10 @@ Ship a real investing app, not a demo, to the App Store in time. Investing apps 
 I work with tash on contract and own the product's engineering end to end: design, app and backend. The founders kept my redesign over their own. I built the app from the first designs to the App Store, including the brokerage and payments integrations with North Capital and Coinflow, and shipped the investor portal in 4 days.
 
 ## The hard part
-Money-moving flows have to be correct the first time. [CONFIRM: the specific hard part Proshanto wants to describe]
+Money-moving flows have to be correct the first time.
 
 ## Result
-Live on the App Store before Demo Day. Investor portal shipped in 4 days. [CONFIRM: dates, any numbers]
+Live on the App Store before Demo Day. Investor portal shipped in 4 days.
 
 ## My role vs theirs
-Lead engineer on contract: design, app and backend. I still build it. [CONFIRM: what the tash team owned]
-
-## Quote
-[CONFIRM: quote from a tash founder, with name and title]
+Lead engineer on contract: design, app and backend. I still build it.
