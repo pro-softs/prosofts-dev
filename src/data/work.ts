@@ -36,9 +36,6 @@ const LIST: Omit<Project, 'no'>[] = [
   { slug: 'pipr', name: 'Pipr', status: 'live', when: '2026–', part: 'Co-founder & CTO', scope: 'product and engineering, architecture, AI agents', caseStudy: true,
     line: 'AI sales workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales. 24 brands; about ₹36 lakh (~$40K) in tracked sales in one month.',
     link: { href: 'https://heypipr.com', label: 'heypipr.com' } },
-  { slug: 'updraft', name: 'Updraft', status: 'active', when: '2025–', part: 'Product engineer', scope: 'mobile app and releases', caseStudy: true,
-    line: 'UK fintech app with 1M+ members, FCA-regulated. 50 screens in one week, straight from their Figma design system.',
-  },
   { slug: 'servx24', name: 'ServX24', status: 'shipped', when: '2026', part: 'Built for a client (contract)', scope: 'the whole mobile app, on their backend (89 of 97 commits)',
     line: 'Cab app for a corporate fleet ERP: employees book rides, drivers run trips, live map tracking, SOS and trip sharing. A working app on their real backend 1 day after the project started.',
   },
@@ -82,7 +79,7 @@ const LIST: Omit<Project, 'no'>[] = [
 export const PROJECTS: Project[] = LIST.map((p, i) => ({ ...p, no: String(LIST.length - i).padStart(3, '0') }));
 const by = (slugs: string[]) => slugs.map((s) => PROJECTS.find((p) => p.slug === s)!).filter(Boolean);
 // Jobs and companies, newest first; tash leads as the highlight.
-export const EXPERIENCE = by(['tash', 'updraft', 'pipr', 'fanfliq', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
+export const EXPERIENCE = by(['tash', 'pipr', 'fanfliq', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
 // Things I design and build myself.
 export const SIDE = by(['nexus', 'plainsight', 'halo', 'reliability', 'altcloud', 'eazyemailer', 'servx24', 'whatsapp-bot']);
 export const HIGHLIGHT = 'tash';

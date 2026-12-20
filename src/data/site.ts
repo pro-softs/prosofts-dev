@@ -33,7 +33,6 @@ export const OFFERS = [
 // Results a visitor can check, shown near the top of the homepage.
 export const PROOF = [
   { n: '138,000+', t: 'installs on oJam, as its only engineer', href: '/#work' },
-  { n: '1M+', t: 'members on Updraft, an FCA-regulated UK fintech app', href: '/work/updraft' },
   { n: 'Demo Day', t: 'tash (YC S26) reached the App Store before it', href: '/work/tash' },
   { n: '₹36 lakh', t: 'tracked sales in one month across 24 brands on Pipr', href: '/work/pipr' },
 ];

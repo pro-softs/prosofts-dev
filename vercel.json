@@ -16,6 +16,11 @@
       "source": "/writing/vibe-coded-to-production-checklist",
       "destination": "/writing/vibe-coded-app-production-checklist",
       "permanent": true
+    },
+    {
+      "source": "/work/updraft",
+      "destination": "/#work",
+      "permanent": false
     }
   ]
 }

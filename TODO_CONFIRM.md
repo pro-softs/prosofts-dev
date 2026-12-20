@@ -20,9 +20,6 @@ Also: supply `public/me.jpg` (square, real photo), testimonials (name, title, co
 | `src/content/work/tash.md:23` | dates, any numbers |
 | `src/content/work/tash.md:26` | what the tash team owned |
 | `src/content/work/tash.md:29` | quote from a tash founder, with name and title |
-| `src/content/work/updraft.md:8` | quote |
-| `src/content/work/updraft.md:20` | anything else you want to say |
-| `src/content/work/updraft.md:23` | quote from Updraft, with name and title |
 | `src/data/site.ts:7` | switch to a hello@prosofts.dev mailbox later? |
 | `src/data/site.ts:10` | X handle (not on the live site) |
 | `src/data/work.ts:1` | and shown as [blanks]. |
