@@ -4,7 +4,8 @@ import Label from '../components/Label.astro';
 import Stamp from '../components/Stamp.astro';
 import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, SHOW_DRAFTS } from '../data/site';
+import Testimonials from '../components/Testimonials.astro';
+import { SITE, SHOW_DRAFTS, OFFERS, PROOF } from '../data/site';
 import { PROJECTS, EXPERIENCE, SIDE, HIGHLIGHT } from '../data/work';
 import { getCollection } from 'astro:content';
 
@@ -16,10 +17,27 @@ const jsonld = {
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
 };
 ---
-<Base title="Proshanto Gupta · software engineer & entrepreneur" description="Proshanto Gupta, software engineer and entrepreneur in Bengaluru. First engineer or CTO for 10+ years. From vibe-coded to production-ready: I turn ideas and prototypes into systems real users can rely on." jsonld={jsonld} active="index">
+<Base title="From vibe-coded to production-ready · Proshanto Gupta" description="I take AI-built apps and agents from demo to production: security, payments, app store launch and on-call. Launch audit $500 in 48 hours. Proshanto Gupta, first engineer or CTO for 10+ years, Bengaluru with US overlap." jsonld={jsonld} active="index">
   <div class="w">
     <h1 class="sr-only">Proshanto Gupta</h1>
     <Banner />
+
+    <section class="hire box" aria-labelledby="s-hire" id="hire">
+      <p class="cmd">cat ~/hire</p>
+      <div class="out">
+      <h2 id="s-hire">From vibe-coded to production-ready.</h2>
+      <p class="tl">Your app was built fast, often with AI tools. It demos well. I make it hold up when it meets real users, real money and app store review, and I stay accountable when it doesn't.</p>
+      <ul class="proof">
+        {PROOF.map((p) => <li><b>{p.n}</b><a href={p.href}>{p.t}</a></li>)}
+      </ul>
+      <ul class="offers">
+        {OFFERS.map((o) => <li><span class="k">{o.name}</span><span><span class="p">{o.price}</span> · {o.for}</span></li>)}
+      </ul>
+      <div class="row"><a class="btn" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="/prosofts#audit">start with a $500 launch audit</a></div>
+      <p class="fit">Best fit: founders of US and UK startups with an AI-built or freelancer-built app or agent that is about to launch, or already breaking. Bengaluru, working US business hours. Code and store accounts are yours from day one.</p>
+      <Testimonials />
+      </div>
+    </section>
 
     <p class="cmd who">whoami</p>
     <dl class="finger who out">
@@ -41,23 +59,14 @@ const jsonld = {
     </section>
 
     <section class="sec" aria-labelledby="s-now" id="now">
-      <Label n="2" text="Currently:" id="s-now" />
-      <div class="box">
-        <p class="cmd">cat ~/now</p>
-        <div class="out">
-        <h3>From vibe-coded to production-ready.</h3>
-        <p class="tl">I turn ideas and prototypes into systems real users can rely on.</p>
-        <p>A lot of what reaches me now was built fast, often with AI tools. It demos well. Then it meets real users, real money and app store review, and things start to break. My job is to make it hold up, and to stay accountable when it doesn't.</p>
-        <ul class="now">
-          <li><span class="k">idea → plan</span><span>What to build first, the architecture, and what can wait.</span></li>
-          <li><span class="k">prototype → production</span><span>Security, data rules, payments, store review, and tests that catch regressions.</span></li>
-          <li><span class="k">AI agent → reliable</span><span>Rules enforced in code, evals, replay before release, and a fallback when the model is wrong.</span></li>
-          <li><span class="k">launch → running</span><span>Releases, monitoring and on-call, with code in your GitHub from day one.</span></li>
-        </ul>
-        <p class="also">Alongside that I build the Updraft app, run product and engineering at Pipr, and build <a href="/work/nexus">nexus</a> to do the maintenance part on its own.</p>
-        <div class="row"><a class="btn" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="/prosofts">how I work with founders</a></div>
-        </div>
-      </div>
+      <Label n="2" text="What I do:" id="s-now" />
+      <ul class="now">
+        <li><span class="k">idea → plan</span><span>What to build first, the architecture, and what can wait.</span></li>
+        <li><span class="k">prototype → production</span><span>Security, data rules, payments, store review, and tests that catch regressions.</span></li>
+        <li><span class="k">AI agent → reliable</span><span>Rules enforced in code, evals, replay before release, and a fallback when the model is wrong.</span></li>
+        <li><span class="k">launch → running</span><span>Releases, monitoring and on-call, with code in your GitHub from day one.</span></li>
+      </ul>
+      <p class="d">Alongside client work I build the Updraft app, run product and engineering at Pipr, and build <a href="/work/nexus">nexus</a> to do the maintenance part on its own. <a href="/prosofts">How I work with founders, and what it costs →</a></p>
     </section>
 
     <section class="sec" aria-labelledby="s-work" id="work">
@@ -106,7 +115,7 @@ const jsonld = {
 
     <section class="sec contact" aria-labelledby="s-contact" id="contact">
       <Label n="6" text="Elsewhere:" id="s-contact" />
-      <p>Building something that has to keep working, want to try Nexus, or just want to talk shop? Write to me.</p>
+      <p>Taking a vibe-coded app to production, launching on the App Store, or making an AI agent reliable? Book a call or write to me.</p>
       <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <div class="row">
         <button class="btn js-only" type="button" data-copy={SITE.email}>copy</button>
@@ -117,7 +126,7 @@ const jsonld = {
         <li><a class="soc" href={SITE.github} rel="me noopener"><Icon name="github" />github</a></li>
         <li><a class="soc" href={SITE.x} rel="me noopener"><Icon name="x" />@proguptaX</a></li>
         <li><a class="soc" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />linkedin</a></li>
-        <li><a href="/prosofts">prosofts</a> <span class="d">(I take some client work)</span></li>
+        <li><a href="/prosofts">client work and prices</a></li>
       </ul>
       <noscript><p style="margin-top:36px"><span class="g">$</span> <span class="cursor" aria-hidden="true"></span></p></noscript>
       <div class="shell js-only" id="shell">

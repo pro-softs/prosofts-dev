@@ -1,37 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
-import { SITE } from '../data/site';
+import Testimonials from '../components/Testimonials.astro';
+import { SITE, OFFERS, PROOF } from '../data/site';
 ---
-<Base title="Client work · Prosofts · Proshanto Gupta" description="How I work with startup teams through Prosofts: audits, build sprints, and embedded engineering." og="home">
+<Base title="Client work · Prosofts · Proshanto Gupta" description="How I work with startup teams through Prosofts: audits, build sprints, and embedded engineering." og="home" active="hire">
   <div class="w article">
     <a class="back" href="/">← index</a>
     <Label n="6" text="client work" />
     <h1>Get your app live, and keep it working.</h1>
     <p class="sub">Alongside my own projects, I build and rescue apps for founders through ProSofts. One senior engineer, accountable for every line.</p>
+    <ul class="proof">
+      {PROOF.map((p) => <li><b>{p.n}</b><a href={p.href}>{p.t}</a></li>)}
+    </ul>
+    <Testimonials />
     <div class="svcs" style="margin-top:36px">
-      <article class="svc">
-        <span class="n">01</span><h3>Launch audit</h3>
-        <p><span>for</span>Founders with an AI-built app or agent about to meet real users.</p>
-        <p><span>you get</span>A plain-English verdict in 48 hours: keep, fix or rebuild the risky parts. Every issue ranked. Data rules, exposed keys, payment webhooks, and Apple's and Google's top rejection reasons.</p>
-        <div class="price"><b>$500</b> · 48 hours · credited to your build</div>
-      </article>
-      <article class="svc">
-        <span class="n">02</span><h3>Rescue or launch sprint</h3>
-        <p><span>for</span>An app that needs fixing, or a new app that needs to reach the App Store and Google Play.</p>
-        <p><span>you get</span>Native iOS and Android, a Node and Supabase backend, payments, tests and the store launch. Daily builds, weekly call.</p>
-        <div class="price">rescue from <b>$3,000</b> · 2-week launch from <b>$6,500</b></div>
-      </article>
-      <article class="svc">
-        <span class="n">03</span><h3>Care &amp; grow</h3>
-        <p><span>for</span>Apps that are live and need a senior engineer every month.</p>
-        <p><span>you get</span>Releases, fixes, monitoring and new features. Cancel anytime.</p>
-        <div class="price">from <b>$1,000</b>/month</div>
-      </article>
+      {OFFERS.map((o, i) => (
+        <article class="svc" id={o.id}>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{o.name}</h3>
+          <p><span>for</span>{o.for}</p>
+          <p><span>you get</span>{o.get}</p>
+          <div class="price"><b>{o.price}</b> · {o.terms}</div>
+        </article>
+      ))}
     </div>
     <p class="aside">Invoiced in USD · NDA on request · you own the code and store accounts from day one · overlap with US business hours</p>
 
-    <h2 class="title" style="margin-top:72px">How a project runs.</h2>
+    <h2 class="title" style="margin-top:72px">Is this a fit?</h2>
+    <ul class="fitlist yes">
+      <li>You have an app or agent built fast, with Lovable, Bolt, Cursor or a freelancer, and real users or money are coming.</li>
+      <li>You need it on the App Store and Google Play, with payments that don't double-charge.</li>
+      <li>You want one senior engineer who owns the outcome, not a team to manage.</li>
+    </ul>
+    <ul class="fitlist no" style="margin-top:10px">
+      <li>You need a large team for a long enterprise build.</li>
+      <li>You want the cheapest hourly rate.</li>
+    </ul>
+
+    <h2 class="title" style="margin-top:56px">On the free 15-minute call.</h2>
+    <p>You show me the app, or describe it, and tell me what has to happen and by when. I tell you honestly whether it needs an audit, a sprint, a rebuild, or nothing from me. If there's a fit, you get a fixed price and a written plan within a day.</p>
+
+    <h2 class="title" style="margin-top:56px">How a project runs.</h2>
     <ol class="steps">
       <li><h3>call</h3><p>15 minutes, free. You show me what you have.</p></li>
       <li><h3>audit or scope</h3><p>Fixed price, written plan, no surprises.</p></li>
