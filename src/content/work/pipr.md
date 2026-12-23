@@ -21,7 +21,7 @@ I co-founded Pipr and, as CTO, ran its product and engineering. Pipr is an AI wo
 Keeping agents correct in production. A better prompt was never enough. What works is the system around the model: rules in code, fact checks, and regression tests built from real failures. That work became the [Agent Reliability Platform](/#work).
 
 ## Result
-AI agents in production for 24 D2C brands, with about ₹36 lakh (~$40K) in tracked sales in one month.
+AI agents in production for 24 D2C brands, with about $40K in tracked sales in one month.
 
 ## My role vs theirs
 I owned architecture, the agents and the engineering.

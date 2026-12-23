@@ -6,11 +6,16 @@ import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { SITE, SHOW_DRAFTS, OFFERS, PROOF } from '../data/site';
-import { PROJECTS, EXPERIENCE, SIDE, HIGHLIGHT } from '../data/work';
+import { PROJECTS, EXPERIENCE, SIDE, HIGHLIGHT, MAIN_XP, MAIN_SIDE } from '../data/work';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toISOString().slice(0, 7);
+const xpMain = EXPERIENCE.filter((p) => MAIN_XP.includes(p.slug));
+const xpRest = EXPERIENCE.filter((p) => !MAIN_XP.includes(p.slug));
+const sideMain = SIDE.filter((p) => MAIN_SIDE.includes(p.slug));
+const sideRest = SIDE.filter((p) => !MAIN_SIDE.includes(p.slug));
+const NOTES_SHOWN = 4;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
   jobTitle: 'Software engineer and entrepreneur', alumniOf: { '@type': 'CollegeOrUniversity', name: 'National Institute of Technology Jamshedpur' }, address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
@@ -41,10 +46,8 @@ const jsonld = {
 
     <p class="cmd who">whoami</p>
     <dl class="finger who out">
-      <div><dt>Login</dt><dd>proshanto</dd></div>
       <div><dt>Name</dt><dd>Proshanto Gupta</dd></div>
-      <div><dt>Directory</dt><dd>/home/bengaluru</dd></div>
-      <div><dt>Hours</dt><dd>IST, US overlap</dd></div>
+      <div><dt>Hours</dt><dd>Bengaluru, US overlap</dd></div>
       <div class="wide"><dt>Role</dt><dd>software engineer &amp; entrepreneur · first engineer or CTO for 10+ years</dd></div>
       <div class="wide"><dt>Studied</dt><dd>B.Tech computer science, NIT Jamshedpur, 2016</dd></div>
       <div class="wide"><dt>Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
@@ -52,10 +55,7 @@ const jsonld = {
 
     <section class="sec" aria-labelledby="s-plan">
       <Label n="1" text="Plan:" id="s-plan" />
-      <p class="lead">I'm a software engineer and entrepreneur. Startups bring me in to run their tech: architecture, backend, mobile, AI agents, and the releases that keep it all up. {SITE.tagline}</p>
-      <p>For 10+ years I've been the engineer startups call first, and the one who gets paged when it breaks. I started freelancing in 2014, co-founded oJam and, as its only engineer, took it past 138,000 installs, and was founding engineer at GoalTeller. I ran a consultancy, WeDigIT, to six-figure revenue as fractional CTO for its clients, architected Eqaro's backend through 5× growth with zero downtime, and as founder and CTO of FanFliQ led a team of four to a paying user in 21 days.</p>
-      <p>Today I build the Updraft app. Before that, I led engineering for tash (YC) on contract, taking the app from first designs to the App Store. I also co-founded Pipr, where I ran product and engineering. Most of what I build now is about one question: what does the system do when the model is wrong?</p>
-      <p>The line I work by: the best way to predict the future is to invent it.</p>
+      <p class="lead">For 10+ years I've been the engineer startups call first, and the one who gets paged when it breaks. Today I build the Updraft app. Before that I led engineering for tash (YC) and co-founded Pipr. {SITE.tagline}</p>
     </section>
 
     <section class="sec" aria-labelledby="s-now" id="now">
@@ -73,7 +73,7 @@ const jsonld = {
       <Label n="3" text="Experience:" id="s-work" />
       <p class="cmd">git log --author=proshanto</p>
       <ol class="xp out">
-        {EXPERIENCE.map((p) => (
+        {xpMain.map((p) => (
           <li class:list={{ hl: p.slug === HIGHLIGHT }}>
             {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
             <span class="when">{p.when}</span>
@@ -85,6 +85,22 @@ const jsonld = {
           </li>
         ))}
       </ol>
+      <details class="more">
+        <summary>show {xpRest.length} earlier roles</summary>
+        <ol class="xp out">
+          {xpRest.map((p) => (
+          <li class:list={{ hl: p.slug === HIGHLIGHT }}>
+            {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
+            <span class="when">{p.when}</span>
+            <div class="body">
+              <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>}{p.slug === HIGHLIGHT && <span class="tag">YC</span>} <Stamp status={p.status} press={false} /></p>
+              <p class="role">{p.part}{p.scope && <span class="scope"> · {p.scope}</span>}</p>
+              <p class="line">{p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}{p.caseStudy && <> · <a href={`/work/${p.slug}`}>read more →</a></>}</p>
+            </div>
+          </li>
+          ))}
+        </ol>
+      </details>
     </section>
 
     <section class="sec" aria-labelledby="s-projects" id="projects">
@@ -92,7 +108,7 @@ const jsonld = {
       <p class="cmd">tree ~/projects -L 1</p>
       <ul class="tree out">
         <li class="root">~/projects</li>
-        {SIDE.map((p, i) => (
+        {sideMain.map((p, i) => (
           <li class:list={{ hl: i === 0 }}>
             {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
             {p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.slug}/</a> : <span class="n">{p.slug}/</span>}
@@ -101,16 +117,29 @@ const jsonld = {
           </li>
         ))}
       </ul>
-      <p class="count out">{SIDE.length} directories</p>
+      <details class="more">
+        <summary>show {sideRest.length} more projects</summary>
+        <ul class="tree out">
+          {sideRest.map((p) => (
+          <li class:list={{ hl: false }}>
+            {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
+            {p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.slug}/</a> : <span class="n">{p.slug}/</span>}
+            <Stamp status={p.status} press={false} />
+            <span class="t"><span class="role">{p.part}</span>{p.scope && <span class="scope"> · {p.scope}</span>}<br />{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</span>
+          </li>
+          ))}
+        </ul>
+      </details>
     </section>
 
     <section class="sec" aria-labelledby="s-notes" id="notes">
       <Label n="5" text="Notes:" id="s-notes" />
       <ul class="notes">
-        {posts.map((p) => (
+        {posts.slice(0, NOTES_SHOWN).map((p) => (
           <li><a href={`/writing/${p.id}`}><span class="dt">{fmt(p.data.date)}</span><span class="t">{p.data.title}{p.data.draft && <span class="draft">draft</span>}</span><span class="m">{p.data.readingTime}</span></a></li>
         ))}
       </ul>
+      {posts.length > NOTES_SHOWN && <p class="d"><a href="/writing">all {posts.length} notes →</a></p>}
     </section>
 
     <section class="sec contact" aria-labelledby="s-contact" id="contact">

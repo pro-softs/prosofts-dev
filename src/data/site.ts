@@ -33,7 +33,7 @@ export const OFFERS = [
 // Results a visitor can check, shown near the top of the homepage.
 export const PROOF = [
   { n: '138,000+', t: 'installs on oJam, as its only engineer', href: '/#work' },
-  { n: '₹36 lakh', t: 'tracked sales in one month across 24 brands on Pipr', href: '/work/pipr' },
+  { n: '$40K', t: 'tracked sales in one month across 24 brands on Pipr', href: '/work/pipr' },
 ];
 
 // Client quotes. Add real ones only: { quote, name, title, company }. The section stays hidden while this is empty.

@@ -24,9 +24,9 @@ const LIST: Omit<Project, 'no'>[] = [
   { slug: 'nexus', name: 'Nexus', status: 'building', when: '', part: 'Personal project', scope: 'architecture, agents, runner and product', caseStudy: true,
     line: 'Self-maintaining software. An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves.',
     link: { href: 'https://nexus.prosofts.dev', label: 'nexus.prosofts.dev' }, confirm: 'Nexus: start year' },
-  { slug: 'halo', name: 'Project Halo', status: 'pilot', when: '2026', part: 'Founder & architect', scope: 'agents and product',
+  { slug: 'justrelease', name: 'JustRelease', status: 'pilot', when: '2026', part: 'Founder & architect', scope: 'agents and product',
     line: 'AI agents that test mobile apps 24/7 on real devices, check UI against Figma, trace crashes to root cause and send fix PRs that senior engineers verify.',
-    link: { href: 'https://halo.prosofts.dev', label: 'halo.prosofts.dev' }, confirm: 'Halo: year' },
+    link: { href: 'https://justrelease.app', label: 'justrelease.app' }, confirm: 'JustRelease: year' },
   { slug: 'reliability', name: 'Agent Reliability Platform', status: 'building', when: '', part: 'Founder & architect', scope: 'design and build',
     line: "Rules enforced in the request path, fact checks, a teach loop, evals, simulation and a replay gate. Built from lessons running Pipr's agents.",
     confirm: 'Reliability platform: year; role title wording' },
@@ -37,7 +37,7 @@ const LIST: Omit<Project, 'no'>[] = [
     line: 'UK fintech app. I build the app from their Figma design system and run its releases.',
   },
   { slug: 'pipr', name: 'Pipr', status: 'done', when: '2025–26', part: 'Co-founder & CTO', scope: 'product and engineering, architecture, AI agents', caseStudy: true,
-    line: 'AI sales workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales. 24 brands; about ₹36 lakh (~$40K) in tracked sales in one month.',
+    line: 'AI sales workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales. 24 brands; about $40K in tracked sales in one month.',
     link: { href: 'https://heypipr.com', label: 'heypipr.com' } },
   { slug: 'servx24', name: 'ServX24', status: 'shipped', when: '2026', part: 'Built for a client (contract)', scope: 'the whole mobile app, on their backend (89 of 97 commits)',
     line: 'Cab app for a corporate fleet ERP: employees book rides, drivers run trips, live map tracking, SOS and trip sharing. A working app on their real backend 1 day after the project started.',
@@ -84,8 +84,11 @@ const by = (slugs: string[]) => slugs.map((s) => PROJECTS.find((p) => p.slug ===
 // Jobs and companies, newest first.
 export const EXPERIENCE = by(['updraft', 'tash', 'pipr', 'fanfliq', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
 // Things I design and build myself.
-export const SIDE = by(['nexus', 'plainsight', 'halo', 'reliability', 'altcloud', 'eazyemailer', 'servx24', 'whatsapp-bot']);
+export const SIDE = by(['nexus', 'justrelease', 'plainsight', 'reliability', 'altcloud', 'eazyemailer', 'servx24', 'whatsapp-bot']);
 export const HIGHLIGHT: string = ''; // no entry is highlighted
+// The homepage shows only these; the rest sit behind a "show more" line.
+export const MAIN_XP = ['updraft', 'tash', 'pipr', 'fanfliq', 'eqaro', 'ojam'];
+export const MAIN_SIDE = ['nexus', 'justrelease'];
 
 // Nexus loop, as Proshanto wrote it.
 export const NEXUS_LOOP = [

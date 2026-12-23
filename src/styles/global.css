@@ -325,3 +325,12 @@ html:not(.js) .js-only { display: none !important; }
 .fitlist.no li::before { content: "- "; color: var(--r); }
 @media (max-width: 600px) { .proof { grid-template-columns: 1fr; } .offers li { grid-template-columns: 1fr; } }
 .hire + .cmd { margin-top: 44px; }
+
+/* Home page: earlier roles and extra projects sit behind a "show more" line */
+.more { margin-top: 14px; }
+.more > summary { cursor: pointer; color: var(--dim); list-style: none; width: fit-content; padding: 6px 0; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::before { content: "+ "; color: var(--g); }
+.more[open] > summary::before { content: "- "; }
+.more > summary:hover { color: var(--g); }
+.more[open] > summary { margin-bottom: 6px; }
