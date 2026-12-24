@@ -4,15 +4,14 @@ import Label from '../components/Label.astro';
 import Stamp from '../components/Stamp.astro';
 import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
-import Testimonials from '../components/Testimonials.astro';
-import { SITE, SHOW_DRAFTS, OFFERS, PROOF } from '../data/site';
-import { PROJECTS, EXPERIENCE, SIDE, HIGHLIGHT, MAIN_XP, MAIN_SIDE } from '../data/work';
+import '@fontsource-variable/inter';
+import { SITE, SHOW_DRAFTS, STATS, SERVICES, STORY } from '../data/site';
+import { PROJECTS, EXPERIENCE, SIDE, MAIN_SIDE, FEATURED } from '../data/work';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toISOString().slice(0, 7);
-const xpMain = EXPERIENCE.filter((p) => MAIN_XP.includes(p.slug));
-const xpRest = EXPERIENCE.filter((p) => !MAIN_XP.includes(p.slug));
+const featured = FEATURED.map((s) => PROJECTS.find((p) => p.slug === s)!);
 const sideMain = SIDE.filter((p) => MAIN_SIDE.includes(p.slug));
 const sideRest = SIDE.filter((p) => !MAIN_SIDE.includes(p.slug));
 const NOTES_SHOWN = 4;
@@ -22,80 +21,70 @@ const jsonld = {
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
 };
 ---
-<Base title="From vibe-coded to production-ready · Proshanto Gupta" description="I take AI-built apps and agents from demo to production: security, payments, app store launch and on-call. Launch audit $500 in 48 hours. Proshanto Gupta, first engineer or CTO for 10+ years, Bengaluru with US overlap." jsonld={jsonld} active="index">
-  <div class="w">
-    <h1 class="sr-only">Proshanto Gupta</h1>
-    <Banner />
-
-    <section class="hire box" aria-labelledby="s-hire" id="hire">
-      <p class="cmd">cat ~/hire</p>
-      <div class="out">
-      <h2 id="s-hire">From vibe-coded to production-ready.</h2>
-      <p class="tl">Your app was built fast, often with AI tools. It demos well. I make it hold up when it meets real users, real money and app store review, and I stay accountable when it doesn't.</p>
-      <ul class="proof">
-        {PROOF.map((p) => <li><b>{p.n}</b><a href={p.href}>{p.t}</a></li>)}
+<Base title="Proshanto Gupta · Mobile apps, backends and AI agents" description="Senior engineer in Bengaluru, 10+ years as first engineer or CTO. React Native apps, backends and AI agents for US and UK startups: Updraft, tash (YC), Pipr." jsonld={jsonld} active="index">
+  <div class="w home">
+    <section class="hero" aria-labelledby="s-hero">
+      <Banner />
+      <p class="eyebrow">Proshanto Gupta · senior engineer · Bengaluru, working with US and UK teams</p>
+      <h1 id="s-hero">I build mobile apps, backends and AI agents that keep working after the demo.</h1>
+      <p class="sub">For 10+ years I've been the first engineer or CTO that startups call, and the one who gets paged when it breaks. Today I build the Updraft app, a UK fintech. Before that I led engineering for tash (YC) and co-founded Pipr.</p>
+      <ul class="stats">
+        {STATS.map((p) => <li><b>{p.n}</b><span>{p.t}</span></li>)}
       </ul>
-      <ul class="offers">
-        {OFFERS.map((o) => <li><span class="k">{o.name}</span><span><span class="p">{o.price}</span> · {o.for}</span></li>)}
-      </ul>
-      <div class="row"><a class="btn" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="/prosofts#audit">start with a $500 launch audit</a></div>
-      <p class="fit">Best fit: founders of US and UK startups with an AI-built or freelancer-built app or agent that is about to launch, or already breaking. Bengaluru, working US business hours. Code and store accounts are yours from day one.</p>
-      <Testimonials />
-      </div>
-    </section>
-
-    <p class="cmd who">whoami</p>
-    <dl class="finger who out">
-      <div><dt>Name</dt><dd>Proshanto Gupta</dd></div>
-      <div><dt>Hours</dt><dd>Bengaluru, US overlap</dd></div>
-      <div class="wide"><dt>Role</dt><dd>software engineer &amp; entrepreneur · first engineer or CTO for 10+ years</dd></div>
-      <div class="wide"><dt>Studied</dt><dd>B.Tech computer science, NIT Jamshedpur, 2016</dd></div>
-      <div class="wide"><dt>Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
-    </dl>
-
-    <section class="sec" aria-labelledby="s-plan">
-      <Label n="1" text="Plan:" id="s-plan" />
-      <p class="lead">For 10+ years I've been the engineer startups call first, and the one who gets paged when it breaks. Today I build the Updraft app. Before that I led engineering for tash (YC) and co-founded Pipr. {SITE.tagline}</p>
+      <div class="row"><a class="btn solid" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#work">see the work</a><a class="btn ghost" href="/prosofts">how I work, and prices</a></div>
     </section>
 
     <section class="sec" aria-labelledby="s-now" id="now">
-      <Label n="2" text="What I do:" id="s-now" />
-      <ul class="now">
-        <li><span class="k">idea → plan</span><span>What to build first, the architecture, and what can wait.</span></li>
-        <li><span class="k">prototype → production</span><span>Security, data rules, payments, store review, and tests that catch regressions.</span></li>
-        <li><span class="k">AI agent → reliable</span><span>Rules enforced in code, evals, replay before release, and a fallback when the model is wrong.</span></li>
-        <li><span class="k">launch → running</span><span>Releases, monitoring and on-call, with code in your GitHub from day one.</span></li>
-      </ul>
-      <p class="d">Alongside client work I build <a href="/work/nexus">nexus</a>, my own project, to do the maintenance part on its own. <a href="/prosofts">How I work with founders, and what it costs →</a></p>
+      <Label n="1" text="What I do:" id="s-now" />
+      <div class="cards3">
+        {SERVICES.map((s) => (
+          <article class="card">
+            <h3>{s.name}</h3>
+            <p class="what">{s.what}</p>
+            <ul class="chips">{s.tags.map((t) => <li>{t}</li>)}</ul>
+            <p class="pf"><span>proof</span>{s.proof}</p>
+          </article>
+        ))}
+      </div>
+      <p class="d note">Need one senior engineer for all three? That is most of my work. <a href="/prosofts">How I work with founders, and what it costs →</a></p>
     </section>
 
-    <section class="sec" aria-labelledby="s-work" id="work">
-      <Label n="3" text="Experience:" id="s-work" />
-      <p class="cmd">git log --author=proshanto</p>
-      <ol class="xp out">
-        {xpMain.map((p) => (
-          <li class:list={{ hl: p.slug === HIGHLIGHT }}>
-            {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
-            <span class="when">{p.when}</span>
-            <div class="body">
-              <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>}{p.slug === HIGHLIGHT && <span class="tag">YC</span>} <Stamp status={p.status} press={false} /></p>
-              <p class="role">{p.part}{p.scope && <span class="scope"> · {p.scope}</span>}</p>
-              <p class="line">{p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}{p.caseStudy && <> · <a href={`/work/${p.slug}`}>read more →</a></>}</p>
-            </div>
+    <section class="sec" aria-labelledby="s-story" id="story">
+      <Label n="2" text="Story:" id="s-story" />
+      <ol class="story">
+        {STORY.map((b) => (
+          <li>
+            <span class="when">{b.when}</span>
+            <div><h3>{b.title}</h3><p>{b.text}</p></div>
           </li>
         ))}
       </ol>
+    </section>
+
+    <section class="sec" aria-labelledby="s-work" id="work">
+      <Label n="3" text="Selected work:" id="s-work" />
+      <div class="cards2">
+        {featured.map((p) => (
+          <article class="card work">
+            <p class="meta"><span>{p.when || ' '}</span><Stamp status={p.status} press={false} /></p>
+            <h3>{p.caseStudy ? <a href={`/work/${p.slug}`}>{p.name}</a> : p.name}{p.slug === 'tash' && <span class="tag">YC</span>}</h3>
+            <p class="role">{p.part}{p.scope && <> · {p.scope}</>}</p>
+            <p class="what">{p.line}</p>
+            {p.caseStudy && <a class="go" href={`/work/${p.slug}`}>read the case study →</a>}
+            {!p.caseStudy && p.link && <a class="go" href={p.link.href} rel="noopener">{p.link.label} →</a>}
+          </article>
+        ))}
+      </div>
       <details class="more">
-        <summary>show {xpRest.length} earlier roles</summary>
-        <ol class="xp out">
-          {xpRest.map((p) => (
-          <li class:list={{ hl: p.slug === HIGHLIGHT }}>
-            {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
+        <summary>show all {EXPERIENCE.length} roles, 2014 to now</summary>
+        <ol class="xp">
+          {EXPERIENCE.map((p) => (
+          <li>
             <span class="when">{p.when}</span>
             <div class="body">
-              <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>}{p.slug === HIGHLIGHT && <span class="tag">YC</span>} <Stamp status={p.status} press={false} /></p>
+              <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>} <Stamp status={p.status} press={false} /></p>
               <p class="role">{p.part}{p.scope && <span class="scope"> · {p.scope}</span>}</p>
-              <p class="line">{p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}{p.caseStudy && <> · <a href={`/work/${p.slug}`}>read more →</a></>}</p>
+              <p class="line">{p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</p>
             </div>
           </li>
           ))}
@@ -104,28 +93,24 @@ const jsonld = {
     </section>
 
     <section class="sec" aria-labelledby="s-projects" id="projects">
-      <Label n="4" text="Projects:" id="s-projects" />
-      <p class="cmd">tree ~/projects -L 1</p>
-      <ul class="tree out">
-        <li class="root">~/projects</li>
-        {sideMain.map((p, i) => (
-          <li class:list={{ hl: i === 0 }}>
-            {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
-            {p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.slug}/</a> : <span class="n">{p.slug}/</span>}
-            <Stamp status={p.status} press={false} />
-            <span class="t"><span class="role">{p.part}</span>{p.scope && <span class="scope"> · {p.scope}</span>}<br />{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</span>
-          </li>
+      <Label n="4" text="My own projects:" id="s-projects" />
+      <div class="cards2">
+        {sideMain.map((p) => (
+          <article class="card work">
+            <p class="meta"><span>{p.part}</span><Stamp status={p.status} press={false} /></p>
+            <h3>{p.caseStudy ? <a href={`/work/${p.slug}`}>{p.name}</a> : p.name}</h3>
+            <p class="what">{p.line}</p>
+            {p.link && <a class="go" href={p.link.href} rel="noopener">{p.link.label} →</a>}
+          </article>
         ))}
-      </ul>
+      </div>
       <details class="more">
         <summary>show {sideRest.length} more projects</summary>
-        <ul class="tree out">
+        <ul class="plist">
           {sideRest.map((p) => (
-          <li class:list={{ hl: false }}>
-            {p.confirm && <Fragment set:html={`<!-- TODO CONFIRM: ${p.confirm} -->`} />}
-            {p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.slug}/</a> : <span class="n">{p.slug}/</span>}
-            <Stamp status={p.status} press={false} />
-            <span class="t"><span class="role">{p.part}</span>{p.scope && <span class="scope"> · {p.scope}</span>}<br />{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</span>
+          <li>
+            <p class="head"><span class="n">{p.name}</span> <Stamp status={p.status} press={false} /></p>
+            <p class="line">{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</p>
           </li>
           ))}
         </ul>

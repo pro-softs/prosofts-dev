@@ -38,3 +38,40 @@ export const PROOF = [
 
 // Client quotes. Add real ones only: { quote, name, title, company }. The section stays hidden while this is empty.
 export const TESTIMONIALS: { quote: string; name: string; title: string; company: string }[] = [];
+
+// Homepage hero: three results a visitor can check. Facts already stated in src/data/work.ts.
+export const STATS = [
+  { n: '$40K', t: 'tracked sales in one month across 24 brands, from the AI agents I built at Pipr' },
+  { n: '5×', t: 'growth with zero downtime on the Eqaro backend I architected' },
+  { n: '138,000+', t: 'installs on oJam, where I built all of the tech' },
+];
+
+// Homepage services. Every proof line restates a fact from src/data/work.ts.
+export const SERVICES = [
+  { name: 'Mobile apps',
+    what: 'React Native apps for iOS and Android, built from your Figma, with releases and store review handled.',
+    tags: ['React Native', 'iOS + Android', 'Figma to app', 'releases'],
+    proof: 'I build the Updraft app from their Figma design system and run its releases. The tash app reached the App Store on deadline.' },
+  { name: 'AI engineering',
+    what: 'AI agents and LLM workflows that work on real customer data: retrieval, tool calls, rules enforced in code, evals and replay before every release, and a fallback when the model is wrong.',
+    tags: ['AI agents', 'LLM workflows', 'RAG', 'evals', 'WhatsApp + Instagram'],
+    proof: 'Pipr\'s sales agents: 24 brands, about $40K in tracked sales in one month. At Eqaro: LLM KYC checks, a WhatsApp agent and an AI claims platform.' },
+  { name: 'Backends and production',
+    what: 'Node.js and Python backends, payments, KYC and integrations, then the part after launch: monitoring, on-call and fixes.',
+    tags: ['Node.js', 'Python', 'payments', 'KYC', 'on-call'],
+    proof: 'Moved Eqaro from a fragile monolith to modular services through 5× growth. Built brokerage and payments integrations for tash.' },
+];
+
+// Homepage story: five beats, each from entries in src/data/work.ts.
+export const STORY = [
+  { when: '2014–18', title: 'Shipping before graduating',
+    text: 'Freelance MVPs for early-stage startups while studying computer science at NIT Jamshedpur, then co-founder of oJam, a music collaboration app: all of the tech, 138,000+ installs.' },
+  { when: '2019–22', title: 'Early engineer at startups',
+    text: 'Emtropy Labs, later acquired by SupportLogic. Founding engineer at GoalTeller, a fintech, where releases went from every 2 weeks to every 2 days.' },
+  { when: '2022–25', title: 'Running a consultancy',
+    text: 'Founded WeDigIT as fractional CTO: 10+ production apps for fintech, AI and real-estate startups. Architected the Eqaro Guarantees backend and built its LLM KYC checks and AI claims platform.' },
+  { when: '2024–26', title: 'Founder and CTO',
+    text: 'FanFliQ, music streaming for independent artists: idea to first paying user in 21 days. Then Pipr, AI sales agents for D2C brands on Instagram and WhatsApp: 24 brands, about $40K in tracked sales in one month.' },
+  { when: 'Now', title: 'Product engineer, and building my own tools',
+    text: 'Lead engineer on contract for tash (YC), then the Updraft app, which I build today. Alongside, I build nexus and JustRelease: AI agents that maintain and test software.' },
+];

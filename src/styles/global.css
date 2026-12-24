@@ -334,3 +334,58 @@ html:not(.js) .js-only { display: none !important; }
 .more[open] > summary::before { content: "- "; }
 .more > summary:hover { color: var(--g); }
 .more[open] > summary { margin-bottom: 6px; }
+
+/* ═════ Home v2: who I am first, three services, story, selected work ═════ */
+.home { --sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.home .banner { width: min(100%, 300px); margin: 30px 0 22px; }
+.hero .eyebrow { color: var(--g); font-size: 13.5px; margin: 0 0 14px; }
+.hero h1 { font: 600 clamp(30px, 5.2vw, 50px)/1.12 var(--sans); letter-spacing: -.03em; color: #f4efe3; margin: 0 0 18px; text-wrap: balance; }
+.hero .sub { font: 400 clamp(16.5px, 1.9vw, 19px)/1.6 var(--sans); color: #cbc5b7; max-width: 62ch; margin: 0 0 26px; }
+.stats { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--bg-2); }
+.stats li { padding: 16px 18px 18px; border-left: 1px solid var(--line); }
+.stats li:first-child { border-left: 0; }
+.stats b { display: block; font: 600 clamp(26px, 3.6vw, 36px)/1.1 var(--sans); letter-spacing: -.02em; color: var(--y); margin-bottom: 6px; }
+.stats span { display: block; font: 400 14px/1.45 var(--sans); color: var(--dim); }
+.btn.solid { background: var(--g); color: var(--bg); font-weight: 500; }
+.btn.solid:hover { background: #c1e5a7; }
+.home .btn { padding: 9px 16px; }
+.home .sec { margin-top: 76px; }
+.home .lab { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--g); margin-bottom: 20px; }
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cards2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); background: var(--bg-2); padding: 20px 20px 22px; display: flex; flex-direction: column; }
+.card h3 { font: 600 21px/1.25 var(--sans); letter-spacing: -.015em; color: #f4efe3; margin: 0 0 10px; }
+.card h3 a { color: inherit; text-decoration-color: var(--faint); }
+.card h3 a:hover { color: var(--g); }
+.card .what { font: 400 15px/1.6 var(--sans); color: #cbc5b7; margin: 0 0 14px; }
+.chips { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { font-size: 12px; line-height: 1.5; color: var(--g); border: 1px solid #a6d18940; padding: 1px 8px; }
+.card .pf { margin: auto 0 0; padding-top: 14px; border-top: 1px dashed var(--line); font: 400 14px/1.55 var(--sans); color: var(--dim); }
+.card .pf span { display: block; font: 400 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--y); margin-bottom: 4px; }
+.home .note { margin: 18px 0 0; font-size: 14.5px; }
+.card.work .meta { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 10px; font-size: 13px; color: var(--dim); }
+.card.work .role { font-size: 13.5px; line-height: 1.55; color: var(--g); margin: 0 0 10px; }
+.card.work .tag { margin-left: 10px; padding: 1px 7px; color: #141310; background: var(--y); font: 500 12px var(--mono); vertical-align: 3px; }
+.card.work .go { margin-top: auto; font-size: 14px; color: var(--fg); }
+.story { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.story li { position: relative; display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 0 3ch; padding: 0 0 26px 22px; }
+.story li:last-child { padding-bottom: 0; }
+.story li::before { content: ""; position: absolute; left: -5px; top: 8px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--g); }
+.story li:last-child::before { background: var(--g); }
+.story .when { color: var(--dim); font-size: 14px; padding-top: 3px; }
+.story h3 { font: 600 18px/1.3 var(--sans); color: #f4efe3; margin: 0 0 4px; }
+.story p { font: 400 15px/1.6 var(--sans); color: #b9b3a5; margin: 0; max-width: 64ch; }
+.plist { list-style: none; margin: 0; padding: 0; }
+.plist li { padding: 10px 0 12px; border-top: 1px dashed var(--line); }
+.plist p { margin: 0; }
+.plist .n { color: var(--fg); font-weight: 500; }
+.plist .line { color: var(--dim); }
+.plist .line a { color: var(--dim); }
+@media (max-width: 860px) { .cards3 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .cards2, .stats { grid-template-columns: 1fr; }
+  .stats li { border-left: 0; border-top: 1px solid var(--line); }
+  .stats li:first-child { border-top: 0; }
+  .story li { grid-template-columns: 1fr; padding-left: 18px; }
+  .home .sec { margin-top: 56px; }
+}
