@@ -5,15 +5,13 @@ import Stamp from '../components/Stamp.astro';
 import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
-import { SITE, SHOW_DRAFTS, STATS, SERVICES, STORY } from '../data/site';
-import { PROJECTS, EXPERIENCE, SIDE, MAIN_SIDE, FEATURED } from '../data/work';
+import { SITE, SHOW_DRAFTS, STATS, STORY } from '../data/site';
+import { EXPERIENCE, SIDE } from '../data/work';
+import { BUILT, DO } from '../data/gallery';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toISOString().slice(0, 7);
-const featured = FEATURED.map((s) => PROJECTS.find((p) => p.slug === s)!);
-const sideMain = SIDE.filter((p) => MAIN_SIDE.includes(p.slug));
-const sideRest = SIDE.filter((p) => !MAIN_SIDE.includes(p.slug));
 const NOTES_SHOWN = 4;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
@@ -27,22 +25,42 @@ const jsonld = {
       <Banner />
       <p class="eyebrow">Proshanto Gupta · senior engineer · Bengaluru, working with US and UK teams</p>
       <h1 id="s-hero">I build mobile apps, backends and AI agents that keep working after the demo.</h1>
-      <p class="sub">For 10+ years I've been the first engineer or CTO that startups call, and the one who gets paged when it breaks. Today I build the Updraft app, a UK fintech. Before that I led engineering for tash (YC) and co-founded Pipr.</p>
+      <p class="sub">10+ years as the first engineer or CTO at startups. Today I build the Updraft app. Before that I led engineering for tash (YC) and co-founded Pipr.</p>
       <ul class="stats">
         {STATS.map((p) => <li><b>{p.n}</b><span>{p.t}</span></li>)}
       </ul>
-      <div class="row"><a class="btn solid" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#work">see the work</a><a class="btn ghost" href="/prosofts">how I work, and prices</a></div>
+      <div class="row"><a class="btn solid" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#built">see what I built</a><a class="btn ghost" href="/prosofts">how I work, and prices</a></div>
+    </section>
+
+    <section class="sec" aria-labelledby="s-built" id="built">
+      <Label n="1" text="Things I built:" id="s-built" />
+      <div class="gal">
+        {BUILT.map((p) => (
+          <article class:list={['built', p.kind]}>
+            <div class="shots">
+              {p.shots.map((i) => <img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async" />)}
+            </div>
+            <div class="txt">
+              <h3>{p.name}{p.tag && <span class="tag">{p.tag}</span>}</h3>
+              <p class="what">{p.what}</p>
+              <p class="mine">{p.mine}</p>
+              <p class="links">
+                {p.links.map((l) => <a href={l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} →</a>)}
+                {p.caseStudy && !p.links.some((l) => l.href === `/work/${p.slug}`) && <a class="cs" href={`/work/${p.slug}`}>the story</a>}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
 
     <section class="sec" aria-labelledby="s-now" id="now">
-      <Label n="1" text="What I do:" id="s-now" />
+      <Label n="2" text="What I do:" id="s-now" />
       <div class="cards3">
-        {SERVICES.map((s) => (
+        {DO.map((s) => (
           <article class="card">
             <h3>{s.name}</h3>
-            <p class="what">{s.what}</p>
-            <ul class="chips">{s.tags.map((t) => <li>{t}</li>)}</ul>
-            <p class="pf"><span>proof</span>{s.proof}</p>
+            <p class="what" style="margin:0">{s.what}</p>
           </article>
         ))}
       </div>
@@ -50,7 +68,7 @@ const jsonld = {
     </section>
 
     <section class="sec" aria-labelledby="s-story" id="story">
-      <Label n="2" text="Story:" id="s-story" />
+      <Label n="3" text="Story:" id="s-story" />
       <ol class="story">
         {STORY.map((b) => (
           <li>
@@ -59,22 +77,6 @@ const jsonld = {
           </li>
         ))}
       </ol>
-    </section>
-
-    <section class="sec" aria-labelledby="s-work" id="work">
-      <Label n="3" text="Selected work:" id="s-work" />
-      <div class="cards2">
-        {featured.map((p) => (
-          <article class="card work">
-            <p class="meta"><span>{p.when || ' '}</span><Stamp status={p.status} press={false} /></p>
-            <h3>{p.caseStudy ? <a href={`/work/${p.slug}`}>{p.name}</a> : p.name}{p.slug === 'tash' && <span class="tag">YC</span>}</h3>
-            <p class="role">{p.part}{p.scope && <> · {p.scope}</>}</p>
-            <p class="what">{p.line}</p>
-            {p.caseStudy && <a class="go" href={`/work/${p.slug}`}>read the case study →</a>}
-            {!p.caseStudy && p.link && <a class="go" href={p.link.href} rel="noopener">{p.link.label} →</a>}
-          </article>
-        ))}
-      </div>
       <details class="more">
         <summary>show all {EXPERIENCE.length} roles, 2014 to now</summary>
         <ol class="xp">
@@ -90,26 +92,12 @@ const jsonld = {
           ))}
         </ol>
       </details>
-    </section>
-
-    <section class="sec" aria-labelledby="s-projects" id="projects">
-      <Label n="4" text="My own projects:" id="s-projects" />
-      <div class="cards2">
-        {sideMain.map((p) => (
-          <article class="card work">
-            <p class="meta"><span>{p.part}</span><Stamp status={p.status} press={false} /></p>
-            <h3>{p.caseStudy ? <a href={`/work/${p.slug}`}>{p.name}</a> : p.name}</h3>
-            <p class="what">{p.line}</p>
-            {p.link && <a class="go" href={p.link.href} rel="noopener">{p.link.label} →</a>}
-          </article>
-        ))}
-      </div>
       <details class="more">
-        <summary>show {sideRest.length} more projects</summary>
+        <summary>show {SIDE.length} projects of my own</summary>
         <ul class="plist">
-          {sideRest.map((p) => (
+          {SIDE.map((p) => (
           <li>
-            <p class="head"><span class="n">{p.name}</span> <Stamp status={p.status} press={false} /></p>
+            <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>} <Stamp status={p.status} press={false} /></p>
             <p class="line">{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</p>
           </li>
           ))}
@@ -118,7 +106,7 @@ const jsonld = {
     </section>
 
     <section class="sec" aria-labelledby="s-notes" id="notes">
-      <Label n="5" text="Notes:" id="s-notes" />
+      <Label n="4" text="Notes:" id="s-notes" />
       <ul class="notes">
         {posts.slice(0, NOTES_SHOWN).map((p) => (
           <li><a href={`/writing/${p.id}`}><span class="dt">{fmt(p.data.date)}</span><span class="t">{p.data.title}{p.data.draft && <span class="draft">draft</span>}</span><span class="m">{p.data.readingTime}</span></a></li>
@@ -128,7 +116,7 @@ const jsonld = {
     </section>
 
     <section class="sec contact" aria-labelledby="s-contact" id="contact">
-      <Label n="6" text="Elsewhere:" id="s-contact" />
+      <Label n="5" text="Elsewhere:" id="s-contact" />
       <p>Taking a vibe-coded app to production, launching on the App Store, or making an AI agent reliable? Book a call or write to me.</p>
       <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <div class="row">

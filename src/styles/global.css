@@ -389,3 +389,20 @@ html:not(.js) .js-only { display: none !important; }
   .story li { grid-template-columns: 1fr; padding-left: 18px; }
   .home .sec { margin-top: 56px; }
 }
+
+/* Home: things I built, each with pictures and links */
+.gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.built { border: 1px solid var(--line); background: var(--bg-2); display: flex; flex-direction: column; min-width: 0; }
+.built .shots { display: flex; gap: 10px; justify-content: center; align-items: flex-start; padding: 18px 18px 0; background: #100f0d; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; overflow: hidden; }
+.built.phones .shots img { width: calc((100% - 20px) / 3); max-width: 170px; height: auto; border-radius: 12px 12px 0 0; border: 1px solid var(--line); border-bottom: 0; }
+.built.wide .shots { padding: 0; aspect-ratio: 16 / 9; }
+.built.wide .shots img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.built .txt { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.built h3 { font: 600 21px/1.25 var(--sans); letter-spacing: -.015em; color: #f4efe3; margin: 0 0 8px; }
+.built .tag { margin-left: 10px; padding: 1px 7px; color: #141310; background: var(--y); font: 500 12px var(--mono); vertical-align: 3px; }
+.built .what { font: 400 16px/1.55 var(--sans); color: #dcd6c8; margin: 0 0 6px; }
+.built .mine { font: 400 14.5px/1.55 var(--sans); color: var(--dim); margin: 0 0 14px; }
+.built .links { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.built .links a { color: var(--g); }
+.built .links a.cs { color: var(--dim); }
+@media (max-width: 720px) { .gal { grid-template-columns: minmax(0, 1fr); } }
