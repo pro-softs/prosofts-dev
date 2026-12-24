@@ -31,7 +31,7 @@ export const BUILT: Built[] = [
     links: [{ href: 'https://heypipr.com', label: 'heypipr.com' }] },
   { slug: 'tash', name: 'tash', tag: 'YC', what: 'A US platform for investing in trading cards.',
     mine: 'Lead engineer on contract: design, app and backend. The app reached the App Store on deadline.', kind: 'wide', caseStudy: true,
-    shots: [{ src: '/work/tash.jpg', alt: 'tash: the investment platform for trading cards', w: 800, h: 450 }],
+    shots: [{ src: '/work/tash.jpg', alt: 'tash: the investment platform for trading cards', w: 1120, h: 630 }],
     links: [{ href: 'https://tradetash.com', label: 'tradetash.com' }] },
   { slug: 'fanfliq', name: 'FanFliQ', what: 'A music app where independent artists sell their music straight to fans.',
     mine: 'Founder and CTO. Idea to first paying user in 21 days.', kind: 'phones',
