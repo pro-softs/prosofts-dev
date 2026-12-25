@@ -51,7 +51,7 @@ export const SERVICES = [
   { name: 'Mobile apps',
     what: 'React Native apps for iOS and Android, built from your Figma, with releases and store review handled.',
     tags: ['React Native', 'iOS + Android', 'Figma to app', 'releases'],
-    proof: 'I build the Updraft app from their Figma design system and run its releases. The tash app reached the App Store on deadline.' },
+    proof: 'The tash app reached the App Store on deadline.' },
   { name: 'AI engineering',
     what: 'AI agents and LLM workflows that work on real customer data: retrieval, tool calls, rules enforced in code, evals and replay before every release, and a fallback when the model is wrong.',
     tags: ['AI agents', 'LLM workflows', 'RAG', 'evals', 'WhatsApp + Instagram'],
@@ -73,5 +73,5 @@ export const STORY = [
   { when: '2024–26', title: 'Founder and CTO',
     text: 'FanFliQ, music streaming for independent artists: idea to first paying user in 21 days. Then Pipr, AI sales agents for D2C brands on Instagram and WhatsApp: 24 brands, about $40K in tracked sales in one month.' },
   { when: 'Now', title: 'Product engineer, and building my own tools',
-    text: 'Lead engineer on contract for tash (YC), then the Updraft app, which I build today. Alongside, I build nexus and JustRelease: AI agents that maintain and test software.' },
+    text: 'Lead engineer on contract for startups, most recently tash (YC). Alongside, I build nexus and JustRelease: AI agents that maintain and test software.' },
 ];

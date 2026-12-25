@@ -33,9 +33,6 @@ const LIST: Omit<Project, 'no'>[] = [
   { slug: 'tash', name: 'tash', status: 'shipped', when: '', part: 'Lead engineer (contract)', scope: 'design, app and backend, plus brokerage and payments integrations', caseStudy: true,
     line: 'US investing and trading platform (YC) where customers own fractions of vaulted assets. The founders kept my redesign over their own, the investor portal shipped in 4 days, and the app reached the App Store on deadline.',
     confirm: 'tash: link' },
-  { slug: 'updraft', name: 'Updraft', status: 'active', when: '2025–', part: 'Product engineer', scope: 'mobile app and releases',
-    line: 'UK fintech app. I build the app from their Figma design system and run its releases.',
-  },
   { slug: 'pipr', name: 'Pipr', status: 'done', when: '2025–26', part: 'Co-founder & CTO', scope: 'product and engineering, architecture, AI agents', caseStudy: true,
     line: 'AI sales workspace that helps D2C brands answer customers on Instagram and WhatsApp and turn chats into sales. 24 brands; about $40K in tracked sales in one month.',
     link: { href: 'https://heypipr.com', label: 'heypipr.com' } },
@@ -82,15 +79,15 @@ const LIST: Omit<Project, 'no'>[] = [
 export const PROJECTS: Project[] = LIST.map((p, i) => ({ ...p, no: String(LIST.length - i).padStart(3, '0') }));
 const by = (slugs: string[]) => slugs.map((s) => PROJECTS.find((p) => p.slug === s)!).filter(Boolean);
 // Jobs and companies, newest first.
-export const EXPERIENCE = by(['updraft', 'tash', 'pipr', 'fanfliq', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
+export const EXPERIENCE = by(['tash', 'pipr', 'fanfliq', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
 // Things I design and build myself.
 export const SIDE = by(['nexus', 'justrelease', 'plainsight', 'reliability', 'altcloud', 'eazyemailer', 'servx24', 'whatsapp-bot']);
 export const HIGHLIGHT: string = ''; // no entry is highlighted
 // The homepage shows only these; the rest sit behind a "show more" line.
-export const MAIN_XP = ['updraft', 'tash', 'pipr', 'fanfliq', 'eqaro', 'ojam'];
+export const MAIN_XP = ['tash', 'pipr', 'fanfliq', 'eqaro', 'ojam'];
 export const MAIN_SIDE = ['nexus', 'justrelease'];
 // The four roles shown as cards on the homepage.
-export const FEATURED = ['updraft', 'tash', 'pipr', 'eqaro'];
+export const FEATURED = ['tash', 'pipr', 'eqaro'];
 
 // Nexus loop, as Proshanto wrote it.
 export const NEXUS_LOOP = [

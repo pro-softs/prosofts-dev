@@ -14,17 +14,6 @@ export interface Built {
 }
 
 export const BUILT: Built[] = [
-  { slug: 'updraft', name: 'Updraft', what: 'A UK app that helps people pay off credit card debt.',
-    mine: 'I build the app and run its releases.', kind: 'phones', // no case study: removed 21 Dec, /work/updraft redirects to /#work
-    shots: [
-      { src: '/work/updraft-1.jpg', alt: 'Updraft app: opening screen', w: 460, h: 996 },
-      { src: '/work/updraft-2.jpg', alt: 'Updraft app: credit score screen', w: 460, h: 996 },
-      { src: '/work/updraft-3.jpg', alt: 'Updraft app: borrowings screen', w: 460, h: 996 },
-    ],
-    links: [
-      { href: 'https://apps.apple.com/gb/app/updraft/id1373018727', label: 'App Store' },
-      { href: 'https://play.google.com/store/apps/details?id=com.updraft.app', label: 'Google Play' },
-    ] },
   { slug: 'pipr', name: 'Pipr', what: 'An AI assistant that answers shoppers on Instagram and WhatsApp for online stores, and closes the sale.',
     mine: 'Co-founder and CTO. 24 brands, about $40K in sales in one month.', kind: 'phones', caseStudy: true,
     shots: [{ src: '/work/pipr-1.jpg', alt: 'Pipr inbox: the AI answers a shopper and she pays online', w: 460, h: 996 }],
@@ -81,9 +70,9 @@ export const GUARD: (Built & { rail: string })[] = [
 ];
 
 // Homepage, section 4: four projects with pictures, each opening its own page where one exists.
-export const SELECTED = ['updraft', 'tash', 'pipr', 'fanfliq'].map((s) => BUILT.find((b) => b.slug === s)!);
+export const SELECTED = ['pipr', 'tash', 'fanfliq', 'eazyemailer'].map((s) => BUILT.find((b) => b.slug === s)!);
 // Slugs already shown above the grid; the "everything I've shipped" grid lists the rest.
-export const SHOWN = ['updraft', 'tash', 'pipr', 'fanfliq', 'justrelease', 'nexus', 'reliability'];
+export const SHOWN = ['tash', 'pipr', 'fanfliq', 'eazyemailer', 'justrelease', 'nexus', 'reliability'];
 
 // Homepage, last section: three ways to work with me.
 export const HIRE = [
