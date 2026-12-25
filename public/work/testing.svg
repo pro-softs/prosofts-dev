@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Agents that test apps: they use the app, compare the screens and report what broke">
+  <rect width="1280" height="720" fill="#1b1a16"/>
+  <g font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">
+    <text x="640" y="170" fill="#f4efe3" font-size="46" font-weight="700" letter-spacing="-1">Agents that test apps</text>
+    <text x="640" y="214" fill="#9a9486" font-size="24">They use the app like a person would, before real people do</text>
+    <g fill="#141310" stroke="#2e2b25" stroke-width="2">
+      <rect x="150" y="290" width="290" height="200" rx="14"/><rect x="495" y="290" width="290" height="200" rx="14"/><rect x="840" y="290" width="290" height="200" rx="14" stroke="#a6d189"/>
+    </g>
+    <g fill="none" stroke="#3a372f" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"><path d="M440 390H495"/><path d="M785 390H840"/></g>
+    <g fill="none" stroke="#a6d189" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="271" y="328" width="48" height="88" rx="9"/><path d="M290 404h10"/>
+      <circle cx="632" cy="368" r="28"/><path d="M652 388l22 22"/>
+      <path d="M960 328h50v88h-50zM972 350h26M972 370h26M972 390h16"/>
+    </g>
+    <g fill="#f4efe3" font-size="25" font-weight="600"><text x="295" y="462">Use the app</text><text x="640" y="462">Compare screens</text><text x="985" y="462">Report what broke</text></g>
+    <text x="640" y="570" fill="#9a9486" font-size="21">A recording for every problem found</text>
+  </g>
+</svg>

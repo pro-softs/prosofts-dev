@@ -21,12 +21,6 @@ export const STATUS_TONE: Record<Status, 'r' | 'b' | 'k'> = {
 // newest first
 // newest first; entry numbers are assigned from this order
 const LIST: Omit<Project, 'no'>[] = [
-  { slug: 'nexus', name: 'Nexus', status: 'building', when: '', part: 'Personal project', scope: 'architecture, agents, runner and product', caseStudy: true,
-    line: 'Self-maintaining software. An AI maintenance team that notices production problems, fixes them, proves the fix, and ships it after a human approves.',
-    link: { href: 'https://nexus.prosofts.dev', label: 'nexus.prosofts.dev' }, confirm: 'Nexus: start year' },
-  { slug: 'justrelease', name: 'JustRelease', status: 'building', when: '2026', part: 'Founder & architect', scope: 'agents and product',
-    line: 'AI agents that test mobile apps on every release, so problems are found before users find them. In development.',
-    link: { href: 'https://justrelease.app', label: 'justrelease.app' }, confirm: 'JustRelease: year' },
   { slug: 'reliability', name: 'Agent Reliability Platform', status: 'building', when: '', part: 'Founder & architect', scope: 'design and build',
     line: "Rules enforced in the request path, fact checks, a teach loop, evals, simulation and a replay gate. Built from lessons running Pipr's agents.",
     confirm: 'Reliability platform: year; role title wording' },
@@ -84,22 +78,10 @@ const by = (slugs: string[]) => slugs.map((s) => PROJECTS.find((p) => p.slug ===
 // Jobs and companies, newest first.
 export const EXPERIENCE = by(['updraft', 'tash', 'pipr', 'fanfliq', 'chip-copilot', 'eqaro', 'wedigit', 'goalteller', 'kargo', 'emtropy', 'earlyapp', 'ojam', 'neurongym', 'freelance']);
 // Things I design and build myself.
-export const SIDE = by(['nexus', 'justrelease', 'plainsight', 'reliability', 'altcloud', 'eazyemailer', 'servx24', 'whatsapp-bot']);
+export const SIDE = by(['plainsight', 'reliability', 'altcloud', 'eazyemailer', 'servx24', 'whatsapp-bot']);
 export const HIGHLIGHT: string = ''; // no entry is highlighted
 // The homepage shows only these; the rest sit behind a "show more" line.
 export const MAIN_XP = ['updraft', 'tash', 'pipr', 'fanfliq', 'eqaro', 'ojam'];
-export const MAIN_SIDE = ['nexus', 'justrelease'];
+export const MAIN_SIDE: string[] = [];
 // The four roles shown as cards on the homepage.
 export const FEATURED = ['updraft', 'tash', 'pipr', 'eqaro'];
-
-// Nexus loop, as Proshanto wrote it.
-export const NEXUS_LOOP = [
-  ['triage', 'Triage the problem.'],
-  ['reproduce', 'Reproduce the bug.'],
-  ['plan', 'Plan the fix in plain language. Ask the right person if design or details are missing.'],
-  ['fix', 'Fix it in an isolated environment.'],
-  ['test', 'Test it, with before and after screenshots.'],
-  ['review', 'Review the change with a second agent.'],
-  ['ship', 'Ship after the owner approves, through staging or as a hotfix.'],
-  ['confirm', 'Confirm the error has stopped in production. Reopen if it comes back.'],
-] as const;

@@ -20,14 +20,14 @@ const jsonld = {
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
 };
 ---
-<Base title="Proshanto Gupta · Guardrails for AI-built software" description="Senior engineer in Bengaluru, 10+ years shipping mobile apps, backends and AI agents for startups. Now building the testing, review and maintenance that AI-built software needs." jsonld={jsonld} active="index">
+<Base title="Proshanto Gupta · Guardrails for AI-built software" description="Senior engineer in Bengaluru, 10+ years shipping mobile apps, backends and AI agents for startups. Interested in the testing, review and maintenance that AI-built software needs." jsonld={jsonld} active="index">
   <div class="w home">
     <section class="hero" aria-labelledby="s-hero">
       <Banner />
       <p class="eyebrow">Proshanto Gupta · senior engineer · Bengaluru, working with teams in the US, UK and Europe</p>
-      <h1 id="s-hero">AI writes the code now. I build what keeps it from breaking things.</h1>
-      <p class="sub">I've spent 10+ years shipping mobile apps, backends and AI agents for startups as first engineer or CTO. Today I build the Updraft app, and my own tools for testing and maintaining software that AI wrote.</p>
-      <div class="row"><a class="btn solid" href="#building">see what I'm building</a><a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#work">see client work</a></div>
+      <h1 id="s-hero">AI writes the code now. I care about what keeps it from breaking things.</h1>
+      <p class="sub">I've spent 10+ years shipping mobile apps, backends and AI agents for startups as first engineer or CTO. Today I build the Updraft app. On my own time, I explore how to test and maintain software that AI wrote.</p>
+      <div class="row"><a class="btn solid" href="#building">see what I'm exploring</a><a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#work">see client work</a></div>
     </section>
 
     <section class="sec" aria-labelledby="s-focus" id="focus">
@@ -42,12 +42,12 @@ const jsonld = {
           <li><b>Review</b><span>by something independent of whatever wrote the change, with a person approving anything that matters.</span></li>
           <li><b>Maintenance</b><span>after launch: noticing what broke in production and fixing it with proof.</span></li>
         </ul>
-        <p>I've run AI agents for paying customers and watched them go wrong in ways no demo shows. That is why this is what I build now.</p>
+        <p>I've run AI agents for paying customers and watched them go wrong in ways no demo shows. That is why I spend my own time on this.</p>
       </div>
     </section>
 
     <section class="sec" aria-labelledby="s-building" id="building">
-      <Label n="2" text="What I'm building for it:" id="s-building" />
+      <Label n="2" text="Personal projects on this:" id="s-building" />
       <div class="gal three">
         {GUARD.map((p) => (
           <article class:list={['built', p.kind]}>

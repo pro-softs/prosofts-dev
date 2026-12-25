@@ -21,6 +21,11 @@
       "source": "/work/updraft",
       "destination": "/#work",
       "permanent": false
+    },
+    {
+      "source": "/work/nexus",
+      "destination": "/#building",
+      "permanent": false
     }
   ]
 }

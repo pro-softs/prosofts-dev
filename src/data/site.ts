@@ -72,6 +72,6 @@ export const STORY = [
     text: 'Founded WeDigIT as fractional CTO: 10+ production apps for fintech, AI and real-estate startups. Architected the Eqaro Guarantees backend and built its LLM KYC checks and AI claims platform.' },
   { when: '2024–26', title: 'Founder and CTO',
     text: 'FanFliQ, music streaming for independent artists: idea to first paying user in 21 days. Then Pipr, AI sales agents for D2C brands on Instagram and WhatsApp: 24 brands, about $40K in tracked sales in one month.' },
-  { when: 'Now', title: 'Product engineer, and building my own tools',
-    text: 'Lead engineer on contract for tash (YC), then the Updraft app, which I build today. Alongside, I build nexus and JustRelease: AI agents that maintain and test software.' },
+  { when: 'Now', title: 'Product engineer',
+    text: 'Lead engineer on contract for tash (YC), then the Updraft app, which I build today. On my own time, personal projects on keeping AI-built software reliable.' },
 ];

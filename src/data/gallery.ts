@@ -1,5 +1,5 @@
 // Homepage "Things I built": a picture, one plain line and the links for each product.
-// Pictures live in public/work/. Store and site pictures are the products' own listing images; nexus.svg is a diagram, not a screenshot.
+// Pictures live in public/work/. Store and site pictures are the products' own listing images; the .svg files are diagrams, not screenshots.
 export interface Shot { src: string; alt: string; w: number; h: number }
 export interface Built {
   slug: string;
@@ -40,14 +40,6 @@ export const BUILT: Built[] = [
       { src: '/work/fanfliq-2.jpg', alt: 'FanFliQ: an artist page with exclusive tracks', w: 460, h: 818 },
     ],
     links: [{ href: 'https://play.google.com/store/apps/details?id=app.fliqmedia.fanfliq', label: 'Google Play' }] },
-  { slug: 'justrelease', name: 'JustRelease', what: 'AI that tests your mobile app before every release and tells you what broke.',
-    mine: 'My own product.', kind: 'wide',
-    shots: [{ src: '/work/justrelease.jpg', alt: 'JustRelease home page', w: 1280, h: 720 }],
-    links: [{ href: 'https://justrelease.app', label: 'justrelease.app' }] },
-  { slug: 'nexus', name: 'Nexus', what: 'AI that notices a bug in a live app, fixes it, and ships the fix after you approve.',
-    mine: 'My own product, built for software agencies.', kind: 'wide', caseStudy: true,
-    shots: [{ src: '/work/nexus.svg', alt: 'How Nexus works: notices, fixes, proves, you approve, ships', w: 1280, h: 720 }],
-    links: [{ href: '/work/nexus', label: 'how it works' }] },
   { slug: 'eazyemailer', name: 'EazyEmailer', what: 'Send bulk email from your own server for about $5 a month.',
     mine: 'I built and sell it.', kind: 'wide',
     shots: [{ src: '/work/eazyemailer.jpg', alt: 'EazyEmailer dashboard', w: 1280, h: 715 }],
@@ -61,19 +53,17 @@ export const DO = [
   { name: 'Backends', what: 'The servers, payments and logins behind an app, and keeping them running after launch.' },
 ];
 
-// Homepage, section 2: what I am building for the focus. One card per guardrail.
+// Homepage, section 2: personal projects behind the focus, one per guardrail. No product names or product links here (Proshanto, 25 Dec 2026).
 export const GUARD: (Built & { rail: string })[] = [
-  { rail: 'Guardrail 1 · testing', slug: 'justrelease', name: 'JustRelease', kind: 'wide',
-    what: 'AI agents use your mobile app like a real person before every release, on 20+ screen sizes, and tell you what broke and why.',
-    mine: 'They compare screens with your Figma designs and can reproduce a crash reported in Sentry.',
-    shots: [{ src: '/work/justrelease.jpg', alt: 'JustRelease home page', w: 1280, h: 720 }],
-    links: [{ href: 'https://justrelease.app', label: 'justrelease.app' }] },
-  { rail: 'Guardrail 2 · review and maintenance', slug: 'nexus', name: 'Nexus', kind: 'wide', caseStudy: true,
-    what: 'A maintenance team made of AI agents. It notices a problem in production, writes the fix, has a separate agent review it and proves the fix works.',
-    mine: 'It ships only after a person approves. Nothing merges without an approved review.',
-    shots: [{ src: '/work/nexus.svg', alt: 'How Nexus works: notices, fixes, proves, you approve, ships', w: 1280, h: 720 }],
-    links: [{ href: '/work/nexus', label: 'how it works' }] },
-  { rail: 'Guardrail 3 · keeping AI agents in line', slug: 'reliability', name: 'Agent reliability', kind: 'wide',
+  { rail: 'Testing', slug: 'testing', name: 'Agents that test apps', kind: 'wide',
+    what: 'AI agents that use a mobile app like a real person, on different screen sizes, and report what broke and why.',
+    mine: 'What I am working out: can they catch the problems the AI that wrote the code did not see?',
+    shots: [{ src: '/work/testing.svg', alt: 'Agents that test apps: use the app, compare screens, report what broke', w: 1280, h: 720 }], links: [] },
+  { rail: 'Review and maintenance', slug: 'maintenance', name: 'Self-maintaining software', kind: 'wide',
+    what: 'Agents that notice a problem in production, write the fix, have a separate agent review it, and prove that it works.',
+    mine: 'What I am working out: how much can they do alone, and where must a person approve?',
+    shots: [{ src: '/work/maintenance.svg', alt: 'Self-maintaining software: notices, fixes, proves, you approve, ships', w: 1280, h: 720 }], links: [] },
+  { rail: 'Keeping AI agents in line', slug: 'reliability', name: 'Agent reliability', kind: 'wide',
     what: 'The checks I built while running Pipr\'s sales agents for 24 brands: rules enforced in code so the model cannot skip them, and fact checks on answers.',
     mine: 'Before every release, real past conversations are replayed, so a regression is caught before a customer sees it.',
     shots: [{ src: '/work/reliability.svg', alt: 'Agent reliability: rules in code, fact checks, replay before release', w: 1280, h: 720 }],
@@ -83,7 +73,7 @@ export const GUARD: (Built & { rail: string })[] = [
 // Homepage, section 4: four projects with pictures, each opening its own page where one exists.
 export const SELECTED = ['updraft', 'tash', 'pipr', 'fanfliq'].map((s) => BUILT.find((b) => b.slug === s)!);
 // Slugs already shown above the grid; the "everything I've shipped" grid lists the rest.
-export const SHOWN = ['updraft', 'tash', 'pipr', 'fanfliq', 'justrelease', 'nexus', 'reliability'];
+export const SHOWN = ['updraft', 'tash', 'pipr', 'fanfliq', 'reliability'];
 
 // Homepage, last section: three ways to work with me.
 export const HIRE = [
