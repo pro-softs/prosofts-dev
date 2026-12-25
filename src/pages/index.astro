@@ -1,261 +1,228 @@
 ---
 import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
 import Stamp from '../components/Stamp.astro';
+import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, SHOW_DRAFTS, STORY, STATS, AGENT_WORK, OUTCOMES } from '../data/site';
-import { EXPERIENCE, PROJECTS } from '../data/work';
+import '@fontsource-variable/inter';
+import { SITE, SHOW_DRAFTS, STORY, AGENT_WORK, OUTCOMES } from '../data/site';
+import { EXPERIENCE, SIDE, PROJECTS } from '../data/work';
 import { GUARD, SELECTED, SHOWN, HIRE } from '../data/gallery';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const NOTES_SHOWN = 3;
+const fmt = (d: Date) => d.toISOString().slice(0, 7);
+const NOTES_SHOWN = 4;
 const REST = PROJECTS.filter((p) => !SHOWN.includes(p.slug));
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
   jobTitle: 'Software engineer and entrepreneur', alumniOf: { '@type': 'CollegeOrUniversity', name: 'National Institute of Technology Jamshedpur' }, address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
 };
-const rails = [
-  ['Testing', 'that runs on the real product before users see it, not tests the same AI wrote to agree with itself.'],
-  ['Review', 'by something independent of whatever wrote the change, with a person approving anything that matters.'],
-  ['Maintenance', 'after launch: noticing what broke in production and fixing it with proof.'],
-];
-const [s1, s2] = STATS;
-const cardTone = ['c-dark', 'c-blue', 'c-soft'];
-const caseLink = (p: { slug: string; caseStudy?: boolean; links: { href: string }[] }) => p.caseStudy && !p.links.some((l) => l.href === `/work/${p.slug}`);
 ---
 <Base title="Proshanto Gupta · AI agents and apps that do real work" description="Senior engineer in Bengaluru. I build apps, AI agents and automations that bring in sales, cut costs and remove manual work, and keep them working after launch." jsonld={jsonld} active="index">
+  <div class="w home">
+    <section class="hero" aria-labelledby="s-hero">
+      <Banner />
+      <p class="eyebrow">Proshanto Gupta · senior engineer · Bengaluru, working with teams in the US, UK and Europe</p>
+      <h1 id="s-hero">I build AI agents and apps that do real work.</h1>
+      <p class="sub">They bring in more sales, cut costs and take manual work off your team. The latest are the AI sales agents behind Pipr, live with online stores on Instagram and WhatsApp. 10+ years as first engineer or CTO; today I also build the Updraft app.</p>
+      <div class="row"><a class="btn solid" href="#pipr">see the agents I built</a><a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#work">see client work</a></div>
+    </section>
 
-  <section class="hero" aria-labelledby="h-hero">
-    <div class="w">
-      <p class="kicker rv">Senior engineer · Bengaluru · teams in the US, UK and Europe</p>
-      <h1 id="h-hero" class="rv" style="--d:1;max-width:15ch;font-size:clamp(44px,7.6vw,108px)">I build AI agents and apps that do <span class="ac">real work.</span></h1>
-      <p class="lede rv" style="--d:2">They bring in more sales, cut costs and take manual work off your team. The latest are the AI sales agents behind Pipr, live with online stores on Instagram and WhatsApp.</p>
-      <div class="row rv" style="--d:3">
-        <a class="btn" href="#pipr">See the agents I built</a>
-        <a class="btn ghost" href={SITE.cal} rel="noopener">Book a free 15-min call <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-      <p class="byline rv" style="--d:4"><span class="mono-av" aria-hidden="true">PG</span><span><b style="color:#fff;font-weight:600">Proshanto Gupta</b> · first engineer or CTO for 10+ years</span></p>
-    </div>
-  </section>
-
-  <section class="sec" id="pipr" aria-labelledby="h-pipr">
-    <div class="w agentwork">
-      <div class="agent-shot rv"><img src="/work/pipr-1.jpg" alt="Pipr inbox: the AI answers a shopper's questions, offers a discount for paying online, and she pays" width="460" height="996" loading="lazy" decoding="async" /></div>
-      <div>
-        <p class="kicker rv">Pipr · co-founder and CTO · live</p>
-        <h2 id="h-pipr" class="rv" style="--d:1">AI agents that <span class="ac">sell</span> to real customers.</h2>
-        <p class="lede rv" style="--d:2">Pipr answers shoppers on Instagram and WhatsApp for online stores. I designed the agents and ran the engineering. In one month they brought in about $40K in tracked sales across 24 brands.</p>
-        <dl class="agent-list rv" style="--d:3">
-          {AGENT_WORK.map((a) => <div><dt>{a.k}</dt><dd>{a.v}</dd></div>)}
-        </dl>
-        <div class="row rv" style="--d:4">
-          <a class="btn" href="/work/pipr">How I built it</a>
-          <a class="btn ghost" href="https://heypipr.com" rel="noopener">heypipr.com <span class="arr" aria-hidden="true">↗</span></a>
+    <section class="sec" aria-labelledby="s-pipr" id="pipr">
+      <Label n="1" text="Pipr, live:" id="s-pipr" />
+      <div class="agentwork">
+        <img class="agent-shot" src="/work/pipr-1.jpg" alt="Pipr inbox: the AI answers a shopper's questions, offers a discount for paying online, and she pays" width="460" height="996" loading="lazy" decoding="async" />
+        <div>
+          <h2>AI agents that sell to real customers</h2>
+          <p>Pipr answers shoppers on Instagram and WhatsApp for online stores. As co-founder and CTO I designed the agents and ran the engineering. In one month they brought in about $40K in tracked sales across 24 brands.</p>
+          <dl class="agent-list">
+            {AGENT_WORK.map((a) => <div><dt>{a.k}</dt><dd>{a.v}</dd></div>)}
+          </dl>
+          <div class="row"><a class="btn solid" href="/work/pipr">how I built it →</a><a class="btn ghost" href="https://heypipr.com" rel="noopener">heypipr.com →</a></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec light" id="outcomes" aria-labelledby="h-outcomes">
-    <div class="w">
-      <div class="center">
-        <p class="kicker rv">What I can build for you</p>
-        <h2 id="h-outcomes" class="h2 rv" style="--d:1">More sales. Lower costs. <span class="ac">Less manual work.</span></h2>
-      </div>
-      <div class="outcomes">
-        {OUTCOMES.map((o, i) => (
-          <article class="ocard rv" style={`--d:${i}`}><h3>{o.name}</h3><p>{o.what}</p><p class="proof">{o.proof}</p></article>
+    <section class="sec" aria-labelledby="s-outcomes" id="outcomes">
+      <Label n="2" text="What I can build for you:" id="s-outcomes" />
+      <div class="cards3">
+        {OUTCOMES.map((o) => (
+          <article class="card">
+            <h3>{o.name}</h3>
+            <p class="what">{o.what}</p>
+            <p class="pf"><span>proof</span>{o.proof}</p>
+          </article>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec" id="focus" aria-labelledby="h-focus">
-    <div class="w story">
-      <div>
-        <p class="kicker rv">Focus</p>
-        <h2 id="h-focus" class="rv" style="--d:1">Guardrails for software that <span class="ac">AI wrote.</span></h2>
-        <p class="lede rv" style="--d:2">A two-person startup can build a whole product with AI in a few weeks, and that works. The trouble starts when bigger teams do the same thing and call it "AI-native".</p>
-        <p class="lede rv" style="--d:2">The specs are written by AI. The code is written by AI. The test cases are written by AI, and often the review is too. Nobody on the team can say with confidence what the software does any more, and everyone is busy shipping more of it.</p>
-        <p class="lede rv" style="--d:3">Speed was never the hard part. The hard part is knowing that what shipped still works, and that someone checked it. I've run AI agents for paying customers and watched them go wrong in ways no demo shows. That is why I care about this so much.</p>
-      </div>
-      <div class="mock rails-box rv" style="--d:2" data-checks>
-        <span class="tag">three things that are now the most important work</span>
-        <div class="bar"><i aria-hidden="true"></i>before it reaches users</div>
-        <ul class="checks">
-          {rails.map(([k, v]) => <li class="ok"><span class="ic" aria-hidden="true">✓</span><span><b>{k}</b><span>{v}</span></span></li>)}
+    <section class="sec" aria-labelledby="s-focus" id="focus">
+      <Label n="3" text="Focus:" id="s-focus" />
+      <div class="focus">
+        <h2>Guardrails for software that AI wrote</h2>
+        <p>A two-person startup can build a whole product with AI in a few weeks, and that works. The trouble starts when bigger teams do the same thing and call it "AI-native".</p>
+        <p>The specs are written by AI. The code is written by AI. The test cases are written by AI, and often the review is too. Nobody on the team can say with confidence what the software does any more, and everyone is busy shipping more of it.</p>
+        <p>Speed was never the hard part. The hard part is knowing that what shipped still works, and that someone checked it. So three things that used to be routine are now the most important work in software:</p>
+        <ul class="rails">
+          <li><b>Testing</b><span>that runs on the real product before users see it, not tests the same AI wrote to agree with itself.</span></li>
+          <li><b>Review</b><span>by something independent of whatever wrote the change, with a person approving anything that matters.</span></li>
+          <li><b>Maintenance</b><span>after launch: noticing what broke in production and fixing it with proof.</span></li>
         </ul>
-        <p class="score"><span>Checked, by something other than the AI that wrote it</span><b data-score>{rails.length}/{rails.length}</b></p>
+        <p>I've run AI agents for paying customers and watched them go wrong in ways no demo shows. That is why I care about this so much.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec stats-sec" aria-labelledby="h-stats" style="padding-top:10px">
-    <div class="w">
-      <h2 id="h-stats" class="sr-only">Results</h2>
-      <div class="stat rv"><span class="num">{s1.n}</span><p>{s1.t}.</p></div>
-      <div class="stat flip rv"><span class="num">{s2.n}</span><p>{s2.t}.</p></div>
-      <div class="minis two">
-        <div class="mini rv"><b>138,000+</b><span>installs on oJam, where I built all of the tech.</span></div>
-        <div class="mini rv" style="--d:1"><b>10+ years</b><span>as first engineer or CTO for startups, since freelancing in 2014.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec light" id="building" aria-labelledby="h-build">
-    <div class="w">
-      <div class="center">
-        <p class="kicker rv">Personal projects</p>
-        <h2 id="h-build" class="h2 rv" style="--d:1">What I'm <span class="ac">working out.</span></h2>
-        <p class="lede rv" style="--d:2">One project for each guardrail.</p>
-      </div>
-      <div class="guard">
-        {GUARD.map((p, i) => (
-          <article class="gcard rv" style={`--d:${i}`}>
-            {p.shots.map((s) => <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />)}
+    <section class="sec" aria-labelledby="s-building" id="building">
+      <Label n="4" text="Personal projects on this:" id="s-building" />
+      <div class="gal three">
+        {GUARD.map((p) => (
+          <article class:list={['built', p.kind]}>
+            <div class="shots">
+              {p.shots.map((i) => <img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async" />)}
+            </div>
             <div class="txt">
               <p class="rail">{p.rail}</p>
-              <h3>{p.name}</h3>
-              <p>{p.what}</p>
+              <h3>{p.name}{p.tag && <span class="tag">{p.tag}</span>}</h3>
+              <p class="what">{p.what}</p>
               <p class="mine">{p.mine}</p>
-              {p.links.map((l) => <a href={l.href}>{l.label[0].toUpperCase() + l.label.slice(1)} →</a>)}
+              <p class="links">
+                {p.caseStudy && !p.links.some((l) => l.href === `/work/${p.slug}`) && <a href={`/work/${p.slug}`}>read the case study →</a>}
+                {p.links.map((l) => <a class={p.caseStudy && !l.href.startsWith('/') ? 'cs' : undefined} href={l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} →</a>)}
+              </p>
             </div>
           </article>
         ))}
       </div>
-      <ul class="find rv" aria-label="Find me">
-        <li><a href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" size={15} />LinkedIn</a></li>
-        <li><a href={SITE.github} rel="me noopener"><Icon name="github" size={15} />GitHub</a></li>
-        <li><a href={SITE.x} rel="me noopener"><Icon name="x" size={14} />@proguptaX</a></li>
-        <li><a href="/writing">Notes on AI-built software →</a></li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec" id="work" aria-labelledby="h-work">
-    <div class="w">
-      <div class="center">
-        <p class="kicker rv">Selected work</p>
-        <h2 id="h-work" class="h2 rv" style="--d:1">Shipped for <span class="ac">real users.</span></h2>
-      </div>
-      <div class="sel">
-        {SELECTED.map((p, i) => (
-          <article class:list={['scard', 'rv', p.kind]} style={`--d:${i % 2}`}>
-            <div class="shots">{p.shots.map((s) => <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />)}</div>
+    <section class="sec" aria-labelledby="s-find" id="find">
+      <Label n="5" text="Find me:" id="s-find" />
+      <ul class="soc-list find">
+        <li><a class="soc" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />linkedin</a></li>
+        <li><a class="soc" href={SITE.github} rel="me noopener"><Icon name="github" />github</a></li>
+        <li><a class="soc" href={SITE.x} rel="me noopener"><Icon name="x" />@proguptaX</a></li>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={SITE.cal} rel="noopener">book a call →</a></li>
+      </ul>
+      <p class="d note">I write about AI-built software and what breaks in it. <a href="/writing">Read the notes →</a></p>
+    </section>
+
+    <section class="sec" aria-labelledby="s-work" id="work">
+      <Label n="6" text="Selected work:" id="s-work" />
+      <div class="gal">
+        {SELECTED.map((p) => (
+          <article class:list={['built', p.kind]}>
+            <div class="shots">
+              {p.shots.map((i) => <img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async" />)}
+            </div>
             <div class="txt">
-              <h3>{p.name}{p.tag && <span class="badge">{p.tag}</span>}</h3>
-              <p>{p.what}</p>
+              <h3>{p.name}{p.tag && <span class="tag">{p.tag}</span>}</h3>
+              <p class="what">{p.what}</p>
               <p class="mine">{p.mine}</p>
-              <div class="links">
-                {caseLink(p) && <a href={`/work/${p.slug}`}>Read the case study →</a>}
-                {p.links.map((l) => <a href={l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} ↗</a>)}
-              </div>
+              <p class="links">
+                {p.caseStudy && !p.links.some((l) => l.href === `/work/${p.slug}`) && <a href={`/work/${p.slug}`}>read the case study →</a>}
+                {p.links.map((l) => <a class={p.caseStudy && !l.href.startsWith('/') ? 'cs' : undefined} href={l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} →</a>)}
+              </p>
             </div>
           </article>
         ))}
       </div>
-      <h3 class="sub-h rv">Everything else I've shipped</h3>
+    </section>
+
+    <section class="sec" aria-labelledby="s-all" id="all">
+      <Label n="7" text="Everything I've shipped:" id="s-all" />
       <ul class="tiles">
         {REST.map((p) => (
-          <li class="rv">
-            <p class="head">{p.caseStudy ? <a href={`/work/${p.slug}`}>{p.name}</a> : <span>{p.name}</span>}{p.when && <span class="yr">{p.when}</span>}</p>
+          <li>
+            <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>}{p.when && <span class="yr">{p.when}</span>}</p>
             <p class="role">{p.part}</p>
             <p class="line">{p.line}</p>
             {p.link && <p class="lk"><a href={p.link.href} rel="noopener">{p.link.label} →</a></p>}
           </li>
         ))}
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec light" id="story" aria-labelledby="h-story">
-    <div class="w">
-      <p class="kicker rv">Experience</p>
-      <h2 id="h-story" class="h2 rv" style="--d:1">Ten years, <span class="ac">five</span> chapters.</h2>
-      <ol class="timeline">
+    <section class="sec" aria-labelledby="s-story" id="story">
+      <Label n="8" text="Experience:" id="s-story" />
+      <ol class="story">
         {[...STORY].reverse().map((b) => (
-          <li class="rv"><span class="when">{b.when}</span><h3>{b.title}</h3><p>{b.text}</p></li>
+          <li>
+            <span class="when">{b.when}</span>
+            <div><h3>{b.title}</h3><p>{b.text}</p></div>
+          </li>
         ))}
       </ol>
       <details class="more">
-        <summary>Show all {EXPERIENCE.length} roles, 2014 to now</summary>
+        <summary>show all {EXPERIENCE.length} roles, 2014 to now</summary>
         <ol class="xp">
           {EXPERIENCE.map((p) => (
-            <li>
-              <span class="when">{p.when}</span>
-              <div>
-                <h3>{p.caseStudy ? <a href={`/work/${p.slug}`}>{p.name}</a> : p.name}<Stamp status={p.status} press={false} /></h3>
-                <p class="role">{p.part}{p.scope && <span> · {p.scope}</span>}</p>
-              </div>
-              <p class="line">{p.line}{p.link && <> <a href={p.link.href} rel="noopener">{p.link.label} ↗</a></>}</p>
-            </li>
+          <li>
+            <span class="when">{p.when}</span>
+            <div class="body">
+              <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>} <Stamp status={p.status} press={false} /></p>
+              <p class="role">{p.part}{p.scope && <span class="scope"> · {p.scope}</span>}</p>
+              <p class="line">{p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</p>
+            </div>
+          </li>
           ))}
         </ol>
       </details>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec light" id="hire" aria-labelledby="h-hire" style="padding-top:0">
-    <div class="w">
-      <div class="center">
-        <p class="kicker rv">Work with me</p>
-        <h2 id="h-hire" class="h2 rv" style="--d:1">Build it. Fix it. <span class="ac">Keep it working.</span></h2>
-      </div>
-      <div class="hire3">
-        {HIRE.map((h, i) => (
-          <a class:list={['card', cardTone[i], 'rv']} style={`--d:${i}`} href="/prosofts"><span class="go" aria-hidden="true">→</span><h3>{h.name}</h3><p>{h.what}</p></a>
+    <section class="sec" aria-labelledby="s-hire" id="hire">
+      <Label n="9" text="Work with me:" id="s-hire" />
+      <div class="cards3">
+        {HIRE.map((s) => (
+          <article class="card">
+            <h3>{s.name}</h3>
+            <p class="what" style="margin:0">{s.what}</p>
+          </article>
         ))}
       </div>
-      <p class="fine"><a href="/prosofts">How I work with founders, and what it costs →</a></p>
-    </div>
-  </section>
+      <p class="d note"><a href="/prosofts">How I work with founders, and what it costs →</a></p>
+    </section>
 
-  <section class="sec light" id="notes" aria-labelledby="h-notes" style="padding-top:20px;padding-bottom:150px">
-    <div class="w">
-      <div class="center">
-        <p class="kicker rv">Notes</p>
-        <h2 id="h-notes" class="h2 rv" style="--d:1">What breaks in <span class="ac">AI-built</span> software.</h2>
-      </div>
-      <div class="posts">
-        {posts.slice(0, NOTES_SHOWN).map((p, i) => (
-          <a class="post rv" style={`--d:${i}`} href={`/writing/${p.id}`}>
-            <span class="m">{fmtDate(p.data.date)} · {p.data.readingTime}</span>
-            <h3>{p.data.title}</h3>
-            <p>{p.data.description}</p>
-            <span class="more">Read →</span>
-          </a>
+    <section class="sec" aria-labelledby="s-notes" id="notes">
+      <Label n="10" text="Notes:" id="s-notes" />
+      <ul class="notes">
+        {posts.slice(0, NOTES_SHOWN).map((p) => (
+          <li><a href={`/writing/${p.id}`}><span class="dt">{fmt(p.data.date)}</span><span class="t">{p.data.title}{p.data.draft && <span class="draft">draft</span>}</span><span class="m">{p.data.readingTime}</span></a></li>
         ))}
-      </div>
-      {posts.length > NOTES_SHOWN && <div class="center" style="margin-top:36px"><a class="btn ghost" href="/writing">All {posts.length} notes</a></div>}
-    </div>
-  </section>
+      </ul>
+      {posts.length > NOTES_SHOWN && <p class="d"><a href="/writing">all {posts.length} notes →</a></p>}
+    </section>
 
-  <section class="sec final" id="contact" aria-labelledby="h-contact" style="background:var(--bg)">
-    <div class="w">
-      <div class="center">
-        <p class="kicker rv">Contact</p>
-        <h2 id="h-contact" class="h2 rv" style="--d:1">Not sure it's <span class="ac">safe to ship?</span></h2>
-        <p class="lede rv" style="--d:2">Have an app that AI built, or need one built properly? A few lines is enough. This opens your email app with the message filled in; nothing is stored on this site.</p>
+    <section class="sec contact" aria-labelledby="s-contact" id="contact">
+      <Label n="11" text="Contact:" id="s-contact" />
+      <p>Have an app that AI built and you are not sure it is safe to ship? Or need one built properly? Book a call or write to me.</p>
+      <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <div class="row">
+        <button class="btn js-only" type="button" data-copy={SITE.email}>copy</button>
+        <a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a>
+        <span class="sr-only" aria-live="polite" data-copy-status></span>
       </div>
-      <form class="form rv" data-brief action={`mailto:${SITE.email}`} method="get" enctype="text/plain">
-        <div><label class="l" for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required /></div>
-        <div><label class="l" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
-        <div><label class="l" for="f-co">Company <span class="d">(optional)</span></label><input id="f-co" name="company" type="text" autocomplete="organization" /></div>
-        <div><label class="l" for="f-url">App or website <span class="d">(optional)</span></label><input id="f-url" name="url" type="url" placeholder="https://" /></div>
-        <fieldset class="full"><legend>What do you need?</legend>
-          <div class="opts">
-            {HIRE.map((h) => <label class="opt"><input type="radio" name="need" value={h.name} /><span>{h.name}</span></label>)}
-            <label class="opt"><input type="radio" name="need" value="Not sure yet" checked /><span>Not sure yet</span></label>
-          </div>
-        </fieldset>
-        <div class="full"><label class="l" for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder={"What are you building, and where is it now?\nAny deadline?"} required></textarea></div>
-        <div class="send">
-          <button class="btn blue" type="submit">Send my brief →</button>
-          <p>Or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href={SITE.cal} rel="noopener">book a 15-min call</a></p>
-        </div>
-      </form>
-    </div>
-  </section>
+      <ul>
+        <li><a class="soc" href={SITE.github} rel="me noopener"><Icon name="github" />github</a></li>
+        <li><a class="soc" href={SITE.x} rel="me noopener"><Icon name="x" />@proguptaX</a></li>
+        <li><a class="soc" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />linkedin</a></li>
+        <li><a href="/prosofts">client work and prices</a></li>
+      </ul>
+      <noscript><p style="margin-top:36px"><span class="g">$</span> <span class="cursor" aria-hidden="true"></span></p></noscript>
+      <div class="shell js-only" id="shell">
+        <div class="sh-log" aria-live="polite"></div>
+        <form class="sh-form" autocomplete="off">
+          <label for="sh" class="sh-ps">$</label>
+          <input id="sh" name="sh" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="go" placeholder="type help, or press / from anywhere" aria-label="Type a command. Try help." />
+        </form>
+      </div>
+      <script type="application/json" id="sh-data" set:html={JSON.stringify({
+        email: SITE.email, cal: SITE.cal, github: SITE.github, linkedin: SITE.linkedin,
+        projects: [...EXPERIENCE, ...SIDE].map((p) => ({ kind: SIDE.includes(p) ? 'p' : 'x', slug: p.slug, name: p.name, part: p.part, when: p.when, status: p.status, line: p.line, page: p.caseStudy ? `/work/${p.slug}` : p.link?.href })),
+        notes: posts.map((p) => ({ slug: p.id, title: p.data.title })),
+      }).replace(/</g, '\\u003c')} />
+    </section>
+  </div>
 </Base>

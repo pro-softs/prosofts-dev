@@ -1,17 +1,17 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../data/site';
-interface Props { title: string; description?: string; og?: string; type?: 'website' | 'article'; jsonld?: object; active?: string }
+interface Props { title: string; description?: string; og?: string; type?: 'website' | 'article'; jsonld?: object; active?: 'index' | 'projects' | 'notes' | 'contact' | 'hire' }
 const { title, description = SITE.description, og = 'home', type = 'website', jsonld, active } = Astro.props;
-const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
 const ogImage = new URL(`/og/${og}.png`, SITE.url).href;
 const nav = [
-  { k: 'focus', href: '/#focus', label: 'Focus' },
-  { k: 'projects', href: '/#building', label: 'Projects' },
-  { k: 'work', href: '/#work', label: 'Work' },
-  { k: 'notes', href: '/writing', label: 'Notes' },
-  { k: 'hire', href: '/prosofts', label: 'Hire me' },
+  { k: 'index', href: '/', label: 'plan' },
+  { k: 'work', href: '/#work', label: 'work' },
+  { k: 'projects', href: '/#building', label: 'projects' },
+  { k: 'notes', href: '/writing', label: 'notes' },
+  { k: 'hire', href: '/prosofts', label: 'hire me' },
+  { k: 'contact', href: '/contact', label: 'contact' },
 ] as const;
 import Icon from '../components/Icon.astro';
 ---
@@ -23,10 +23,10 @@ import Icon from '../components/Icon.astro';
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content="#060a13" />
+  <meta name="theme-color" content="#141310" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="Proshanto Gupta · notes" href="/rss.xml" />
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -40,52 +40,26 @@ import Icon from '../components/Icon.astro';
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   <script is:inline>
     (function(){var d=document.documentElement;d.classList.add('js');
-    try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__rv)d.classList.remove('motion')},2500);}}catch(e){}})();
+    try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('tw-on');setTimeout(function(){if(!window.__tw)d.classList.remove('tw-on')},3000);}}catch(e){}
+    try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('booted')){d.classList.add('boot');sessionStorage.setItem('booted','1');}}catch(e){}})();
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top" id="top">
-    <div class="pill">
-      <a class="brand" href="/" aria-label="Proshanto Gupta, home"><b>Proshanto Gupta</b><small>software engineer &amp; entrepreneur</small></a>
-      <nav class="nav" aria-label="Main">
-        <ul class="links">
-          {nav.map((n) => <li><a href={n.href} aria-current={active === n.k ? 'page' : undefined}>{n.label}</a></li>)}
-        </ul>
-        <details class="menu"><summary>Menu</summary><ul>
-          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-        </ul></details>
-        <a class="cta-pill" href="/contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main" class:list={[{ page: !isHome }]}><slot /></main>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="w">
+    <header class="bar" id="top">
+      <a class="me" href="/">~ <b>proshanto</b></a>
+      <nav aria-label="Main"><ul>
+        {nav.map((n) => <li><a href={n.href} data-nav={n.k} aria-current={active === n.k ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul></nav>
+    </header>
+  </div>
+  <main id="main"><slot /></main>
   <footer class="foot">
     <div class="w">
-      <div class="cols">
-        <div>
-          <a class="brand" href="/"><b>Proshanto Gupta</b><small>software engineer &amp; entrepreneur</small></a>
-          <p>Senior engineer in Bengaluru, working with teams in the US, UK and Europe.<br />Guardrails for software that AI wrote.</p>
-          <div class="socs">
-            <a href={SITE.github} rel="me noopener" aria-label="GitHub"><Icon name="github" size={16} /></a>
-            <a href={SITE.x} rel="me noopener" aria-label="X (Twitter)"><Icon name="x" size={15} /></a>
-            <a href={SITE.linkedin} rel="me noopener" aria-label="LinkedIn"><Icon name="linkedin" size={16} /></a>
-          </div>
-        </div>
-        <div><h2>Work</h2><ul>
-          <li><a href="/prosofts">Client work &amp; pricing</a></li>
-          <li><a href="/#work">Selected work</a></li>
-          <li><a href="/#building">Personal projects</a></li>
-          <li><a href="/writing">Notes</a></li>
-        </ul></div>
-        <div><h2>Contact</h2><ul>
-          <li><a href="/contact">Get in touch</a></li>
-          <li><a href={SITE.cal} rel="noopener">Book a 15-min call</a></li>
-          <li><a href="/rss.xml">RSS</a></li>
-          <li><a href="/privacy">Privacy</a></li>
-        </ul></div>
-      </div>
-      <div class="legal"><span>© 2026 Proshanto Gupta · prosofts.dev</span><a href="#top">Back to top ↑</a></div>
+      <span>Proshanto Gupta · Bengaluru, India · © 2026</span>
+      <nav aria-label="Footer"><a class="soc" href={SITE.github} rel="me noopener" aria-label="GitHub"><Icon name="github" size={15} /></a><a class="soc" href={SITE.x} rel="me noopener" aria-label="X (Twitter)"><Icon name="x" size={15} /></a><a class="soc" href={SITE.linkedin} rel="me noopener" aria-label="LinkedIn"><Icon name="linkedin" size={15} /></a><a href="/contact">contact</a><a href="/prosofts">client work</a><a href="/privacy">privacy</a><a href="/rss.xml">rss</a><a href="#top">top ↑</a></nav>
     </div>
   </footer>
   <script>import '../scripts/main.ts';</script>

@@ -6,7 +6,7 @@ import { SITE, OFFERS, PROOF } from '../data/site';
 ---
 <Base title="Client work · Prosofts · Proshanto Gupta" description="How I work with startup teams through Prosofts: audits, build sprints, and embedded engineering." og="home" active="hire">
   <div class="w article">
-    <a class="back" href="/">← Home</a>
+    <a class="back" href="/">← index</a>
     <Label n="6" text="client work" />
     <h1>Get your app live, and keep it working.</h1>
     <p class="sub">Alongside my own projects, I build and rescue apps for founders through ProSofts. One senior engineer, accountable for every line.</p>
@@ -17,7 +17,7 @@ import { SITE, OFFERS, PROOF } from '../data/site';
     <div class="svcs" style="margin-top:36px">
       {OFFERS.map((o, i) => (
         <article class="svc" id={o.id}>
-          <span class="n">{String(i + 1).padStart(2, '0')}</span><h2>{o.name}</h2>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{o.name}</h3>
           <p><span>for</span>{o.for}</p>
           <p><span>you get</span>{o.get}</p>
           <div class="price"><b>{o.price}</b> · {o.terms}</div>
@@ -47,6 +47,6 @@ import { SITE, OFFERS, PROOF } from '../data/site';
       <li><h3>build</h3><p>Weekly demos, code in your GitHub, apps in your store accounts.</p></li>
       <li><h3>handover or stay on</h3><p>Docs and a walkthrough, or I keep running it monthly.</p></li>
     </ol>
-    <div class="cta"><p>Bengaluru, working US business hours. Every change is reviewed by me.</p><a class="btn" href={SITE.cal} rel="noopener">Book a free 15-min call</a></div>
+    <div class="cta"><p>Bengaluru, working US business hours. Every change is reviewed by me.</p><a class="btn" href={SITE.cal} rel="noopener">book a free 15-min call →</a></div>
   </div>
 </Base>
