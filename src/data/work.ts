@@ -33,7 +33,7 @@ const LIST: Omit<Project, 'no'>[] = [
   { slug: 'tash', name: 'tash', status: 'shipped', when: '', part: 'Lead engineer (contract)', scope: 'design, app and backend, plus brokerage and payments integrations', caseStudy: true,
     line: 'US investing and trading platform (YC) where customers own fractions of vaulted assets. The founders kept my redesign over their own, the investor portal shipped in 4 days, and the app reached the App Store on deadline.',
     confirm: 'tash: link' },
-  { slug: 'updraft', name: 'Updraft', status: 'active', when: '2025–', part: 'Product engineer', scope: 'mobile app and releases', caseStudy: true,
+  { slug: 'updraft', name: 'Updraft', status: 'active', when: '2025–', part: 'Product engineer', scope: 'mobile app and releases',
     line: 'UK fintech app. I build the app from their Figma design system and run its releases.',
   },
   { slug: 'pipr', name: 'Pipr', status: 'done', when: '2025–26', part: 'Co-founder & CTO', scope: 'product and engineering, architecture, AI agents', caseStudy: true,

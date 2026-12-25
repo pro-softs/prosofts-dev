@@ -15,7 +15,7 @@ export interface Built {
 
 export const BUILT: Built[] = [
   { slug: 'updraft', name: 'Updraft', what: 'A UK app that helps people pay off credit card debt.',
-    mine: 'I build the app and run its releases.', kind: 'phones', caseStudy: true,
+    mine: 'I build the app and run its releases.', kind: 'phones', // no case study: removed 21 Dec, /work/updraft redirects to /#work
     shots: [
       { src: '/work/updraft-1.jpg', alt: 'Updraft app: opening screen', w: 460, h: 996 },
       { src: '/work/updraft-2.jpg', alt: 'Updraft app: credit score screen', w: 460, h: 996 },
