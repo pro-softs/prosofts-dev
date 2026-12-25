@@ -15,7 +15,7 @@ const p = PROJECTS.find((x) => x.slug === item.id);
 ---
 <Base title={`${d.title} · Proshanto Gupta`} description={d.description} og={`work-${item.id}`} type="article" active="projects">
   <article class="w article">
-    <a class="back" href="/#projects">← the ledger</a>
+    <a class="back" href="/#work">← all work</a>
     <p class="meta" style="margin-bottom:14px"><span>entry {p?.no}</span><span>{p?.when}</span>{p && <Stamp status={p.status} press={false} />}</p>
     <h1>{d.title}</h1>
     <p class="sub">{d.description}</p>

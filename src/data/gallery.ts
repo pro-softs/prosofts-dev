@@ -15,7 +15,7 @@ export interface Built {
 
 export const BUILT: Built[] = [
   { slug: 'updraft', name: 'Updraft', what: 'A UK app that helps people pay off credit card debt.',
-    mine: 'I build the app and run its releases.', kind: 'phones',
+    mine: 'I build the app and run its releases.', kind: 'phones', caseStudy: true,
     shots: [
       { src: '/work/updraft-1.jpg', alt: 'Updraft app: opening screen', w: 460, h: 996 },
       { src: '/work/updraft-2.jpg', alt: 'Updraft app: credit score screen', w: 460, h: 996 },
@@ -59,4 +59,35 @@ export const DO = [
   { name: 'Mobile apps', what: 'iPhone and Android apps, from the design to the app stores.' },
   { name: 'AI agents', what: 'AI that answers your customers and does real tasks, tested so it does not go wrong.' },
   { name: 'Backends', what: 'The servers, payments and logins behind an app, and keeping them running after launch.' },
+];
+
+// Homepage, section 2: what I am building for the focus. One card per guardrail.
+export const GUARD: (Built & { rail: string })[] = [
+  { rail: 'Guardrail 1 · testing', slug: 'justrelease', name: 'JustRelease', kind: 'wide',
+    what: 'AI agents use your mobile app like a real person before every release, on 20+ screen sizes, and tell you what broke and why.',
+    mine: 'They compare screens with your Figma designs and can reproduce a crash reported in Sentry.',
+    shots: [{ src: '/work/justrelease.jpg', alt: 'JustRelease home page', w: 1280, h: 720 }],
+    links: [{ href: 'https://justrelease.app', label: 'justrelease.app' }] },
+  { rail: 'Guardrail 2 · review and maintenance', slug: 'nexus', name: 'Nexus', kind: 'wide', caseStudy: true,
+    what: 'A maintenance team made of AI agents. It notices a problem in production, writes the fix, has a separate agent review it and proves the fix works.',
+    mine: 'It ships only after a person approves. Nothing merges without an approved review.',
+    shots: [{ src: '/work/nexus.svg', alt: 'How Nexus works: notices, fixes, proves, you approve, ships', w: 1280, h: 720 }],
+    links: [{ href: '/work/nexus', label: 'how it works' }] },
+  { rail: 'Guardrail 3 · keeping AI agents in line', slug: 'reliability', name: 'Agent reliability', kind: 'wide',
+    what: 'The checks I built while running Pipr\'s sales agents for 24 brands: rules enforced in code so the model cannot skip them, and fact checks on answers.',
+    mine: 'Before every release, real past conversations are replayed, so a regression is caught before a customer sees it.',
+    shots: [{ src: '/work/reliability.svg', alt: 'Agent reliability: rules in code, fact checks, replay before release', w: 1280, h: 720 }],
+    links: [{ href: '/work/pipr', label: 'where it came from' }] },
+];
+
+// Homepage, section 4: four projects with pictures, each opening its own page where one exists.
+export const SELECTED = ['updraft', 'tash', 'pipr', 'fanfliq'].map((s) => BUILT.find((b) => b.slug === s)!);
+// Slugs already shown above the grid; the "everything I've shipped" grid lists the rest.
+export const SHOWN = ['updraft', 'tash', 'pipr', 'fanfliq', 'justrelease', 'nexus', 'reliability'];
+
+// Homepage, last section: three ways to work with me.
+export const HIRE = [
+  { name: 'Build it', what: 'A mobile app from first screen to both app stores, with the backend.' },
+  { name: 'Fix it', what: 'Take over an app that AI or a previous team built, find what is broken, and make it safe to ship.' },
+  { name: 'Keep it working', what: 'Releases, testing and fixes every month, with every release checked before users see it.' },
 ];

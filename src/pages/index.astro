@@ -5,37 +5,86 @@ import Stamp from '../components/Stamp.astro';
 import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
-import { SITE, SHOW_DRAFTS, STATS, STORY } from '../data/site';
-import { EXPERIENCE, SIDE } from '../data/work';
-import { BUILT, DO } from '../data/gallery';
+import { SITE, SHOW_DRAFTS, STORY } from '../data/site';
+import { EXPERIENCE, SIDE, PROJECTS } from '../data/work';
+import { GUARD, SELECTED, SHOWN, HIRE } from '../data/gallery';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toISOString().slice(0, 7);
 const NOTES_SHOWN = 4;
+const REST = PROJECTS.filter((p) => !SHOWN.includes(p.slug));
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: SITE.person, url: SITE.url, email: `mailto:${SITE.email}`,
   jobTitle: 'Software engineer and entrepreneur', alumniOf: { '@type': 'CollegeOrUniversity', name: 'National Institute of Technology Jamshedpur' }, address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   sameAs: [SITE.linkedin, SITE.x, SITE.github],
 };
 ---
-<Base title="Proshanto Gupta · Mobile apps, backends and AI agents" description="Senior engineer in Bengaluru, 10+ years as first engineer or CTO. React Native apps, backends and AI agents for US and UK startups: Updraft, tash (YC), Pipr." jsonld={jsonld} active="index">
+<Base title="Proshanto Gupta · Guardrails for AI-built software" description="Senior engineer in Bengaluru, 10+ years shipping mobile apps, backends and AI agents for startups. Now building the testing, review and maintenance that AI-built software needs." jsonld={jsonld} active="index">
   <div class="w home">
     <section class="hero" aria-labelledby="s-hero">
       <Banner />
-      <p class="eyebrow">Proshanto Gupta · senior engineer · Bengaluru, working with US and UK teams</p>
-      <h1 id="s-hero">I build mobile apps, backends and AI agents that keep working after the demo.</h1>
-      <p class="sub">10+ years as the first engineer or CTO at startups. Today I build the Updraft app. Before that I led engineering for tash (YC) and co-founded Pipr.</p>
-      <ul class="stats">
-        {STATS.map((p) => <li><b>{p.n}</b><span>{p.t}</span></li>)}
-      </ul>
-      <div class="row"><a class="btn solid" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#built">see what I built</a><a class="btn ghost" href="/prosofts">how I work, and prices</a></div>
+      <p class="eyebrow">Proshanto Gupta · senior engineer · Bengaluru, working with teams in the US, UK and Europe</p>
+      <h1 id="s-hero">AI writes the code now. I build what keeps it from breaking things.</h1>
+      <p class="sub">I've spent 10+ years shipping mobile apps, backends and AI agents for startups as first engineer or CTO. Today I build the Updraft app, and my own tools for testing and maintaining software that AI wrote.</p>
+      <div class="row"><a class="btn solid" href="#building">see what I'm building</a><a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#work">see client work</a></div>
     </section>
 
-    <section class="sec" aria-labelledby="s-built" id="built">
-      <Label n="1" text="Things I built:" id="s-built" />
+    <section class="sec" aria-labelledby="s-focus" id="focus">
+      <Label n="1" text="Focus:" id="s-focus" />
+      <div class="focus">
+        <h2>Guardrails for software that AI wrote</h2>
+        <p>A two-person startup can build a whole product with AI in a few weeks, and that works. The trouble starts when bigger teams do the same thing and call it "AI-native".</p>
+        <p>The specs are written by AI. The code is written by AI. The test cases are written by AI, and often the review is too. Nobody on the team can say with confidence what the software does any more, and everyone is busy shipping more of it.</p>
+        <p>Speed was never the hard part. The hard part is knowing that what shipped still works, and that someone checked it. So three things that used to be routine are now the most important work in software:</p>
+        <ul class="rails">
+          <li><b>Testing</b><span>that runs on the real product before users see it, not tests the same AI wrote to agree with itself.</span></li>
+          <li><b>Review</b><span>by something independent of whatever wrote the change, with a person approving anything that matters.</span></li>
+          <li><b>Maintenance</b><span>after launch: noticing what broke in production and fixing it with proof.</span></li>
+        </ul>
+        <p>I've run AI agents for paying customers and watched them go wrong in ways no demo shows. That is why this is what I build now.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s-building" id="building">
+      <Label n="2" text="What I'm building for it:" id="s-building" />
+      <div class="gal three">
+        {GUARD.map((p) => (
+          <article class:list={['built', p.kind]}>
+            <div class="shots">
+              {p.shots.map((i) => <img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async" />)}
+            </div>
+            <div class="txt">
+              <p class="rail">{p.rail}</p>
+              <h3>{p.name}{p.tag && <span class="tag">{p.tag}</span>}</h3>
+              <p class="what">{p.what}</p>
+              <p class="mine">{p.mine}</p>
+              <p class="links">
+                {p.caseStudy && !p.links.some((l) => l.href === `/work/${p.slug}`) && <a href={`/work/${p.slug}`}>read the case study →</a>}
+                {p.links.map((l) => <a class={p.caseStudy && !l.href.startsWith('/') ? 'cs' : undefined} href={l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} →</a>)}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s-find" id="find">
+      <Label n="3" text="Find me:" id="s-find" />
+      <ul class="soc-list find">
+        <li><a class="soc" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />linkedin</a></li>
+        <li><a class="soc" href={SITE.github} rel="me noopener"><Icon name="github" />github</a></li>
+        <li><a class="soc" href={SITE.x} rel="me noopener"><Icon name="x" />@proguptaX</a></li>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={SITE.cal} rel="noopener">book a call →</a></li>
+      </ul>
+      <p class="d note">I write about AI-built software and what breaks in it. <a href="/writing">Read the notes →</a></p>
+    </section>
+
+    <section class="sec" aria-labelledby="s-work" id="work">
+      <Label n="4" text="Selected work:" id="s-work" />
       <div class="gal">
-        {BUILT.map((p) => (
+        {SELECTED.map((p) => (
           <article class:list={['built', p.kind]}>
             <div class="shots">
               {p.shots.map((i) => <img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async" />)}
@@ -45,8 +94,8 @@ const jsonld = {
               <p class="what">{p.what}</p>
               <p class="mine">{p.mine}</p>
               <p class="links">
-                {p.links.map((l) => <a href={l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} →</a>)}
-                {p.caseStudy && !p.links.some((l) => l.href === `/work/${p.slug}`) && <a class="cs" href={`/work/${p.slug}`}>the story</a>}
+                {p.caseStudy && !p.links.some((l) => l.href === `/work/${p.slug}`) && <a href={`/work/${p.slug}`}>read the case study →</a>}
+                {p.links.map((l) => <a class={p.caseStudy && !l.href.startsWith('/') ? 'cs' : undefined} href={l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} →</a>)}
               </p>
             </div>
           </article>
@@ -54,23 +103,24 @@ const jsonld = {
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="s-now" id="now">
-      <Label n="2" text="What I do:" id="s-now" />
-      <div class="cards3">
-        {DO.map((s) => (
-          <article class="card">
-            <h3>{s.name}</h3>
-            <p class="what" style="margin:0">{s.what}</p>
-          </article>
+    <section class="sec" aria-labelledby="s-all" id="all">
+      <Label n="5" text="Everything I've shipped:" id="s-all" />
+      <ul class="tiles">
+        {REST.map((p) => (
+          <li>
+            <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>}{p.when && <span class="yr">{p.when}</span>}</p>
+            <p class="role">{p.part}</p>
+            <p class="line">{p.line}</p>
+            {p.link && <p class="lk"><a href={p.link.href} rel="noopener">{p.link.label} →</a></p>}
+          </li>
         ))}
-      </div>
-      <p class="d note">Need one senior engineer for all three? That is most of my work. <a href="/prosofts">How I work with founders, and what it costs →</a></p>
+      </ul>
     </section>
 
     <section class="sec" aria-labelledby="s-story" id="story">
-      <Label n="3" text="Story:" id="s-story" />
+      <Label n="6" text="Experience:" id="s-story" />
       <ol class="story">
-        {STORY.map((b) => (
+        {[...STORY].reverse().map((b) => (
           <li>
             <span class="when">{b.when}</span>
             <div><h3>{b.title}</h3><p>{b.text}</p></div>
@@ -92,21 +142,23 @@ const jsonld = {
           ))}
         </ol>
       </details>
-      <details class="more">
-        <summary>show {SIDE.length} projects of my own</summary>
-        <ul class="plist">
-          {SIDE.map((p) => (
-          <li>
-            <p class="head">{p.caseStudy ? <a class="n" href={`/work/${p.slug}`}>{p.name}</a> : <span class="n">{p.name}</span>} <Stamp status={p.status} press={false} /></p>
-            <p class="line">{p.line.includes('[') ? <span class="blank">{p.line}</span> : p.line}{p.link && <> · <a href={p.link.href} rel="noopener">{p.link.label}</a></>}</p>
-          </li>
-          ))}
-        </ul>
-      </details>
+    </section>
+
+    <section class="sec" aria-labelledby="s-hire" id="hire">
+      <Label n="7" text="Work with me:" id="s-hire" />
+      <div class="cards3">
+        {HIRE.map((s) => (
+          <article class="card">
+            <h3>{s.name}</h3>
+            <p class="what" style="margin:0">{s.what}</p>
+          </article>
+        ))}
+      </div>
+      <p class="d note"><a href="/prosofts">How I work with founders, and what it costs →</a></p>
     </section>
 
     <section class="sec" aria-labelledby="s-notes" id="notes">
-      <Label n="4" text="Notes:" id="s-notes" />
+      <Label n="8" text="Notes:" id="s-notes" />
       <ul class="notes">
         {posts.slice(0, NOTES_SHOWN).map((p) => (
           <li><a href={`/writing/${p.id}`}><span class="dt">{fmt(p.data.date)}</span><span class="t">{p.data.title}{p.data.draft && <span class="draft">draft</span>}</span><span class="m">{p.data.readingTime}</span></a></li>
@@ -116,8 +168,8 @@ const jsonld = {
     </section>
 
     <section class="sec contact" aria-labelledby="s-contact" id="contact">
-      <Label n="5" text="Elsewhere:" id="s-contact" />
-      <p>Taking a vibe-coded app to production, launching on the App Store, or making an AI agent reliable? Book a call or write to me.</p>
+      <Label n="9" text="Contact:" id="s-contact" />
+      <p>Have an app that AI built and you are not sure it is safe to ship? Or need one built properly? Book a call or write to me.</p>
       <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <div class="row">
         <button class="btn js-only" type="button" data-copy={SITE.email}>copy</button>
