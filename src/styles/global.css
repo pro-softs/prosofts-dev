@@ -508,3 +508,22 @@ details.more .xp { margin-top: 24px; }
 .fitlist.yes li::before { content: "✓"; background: var(--blue-3); color: #fff; }
 .fitlist.no { background: #0b1222b3; border: 1px solid var(--line); color: var(--dim); }
 .fitlist.no li::before { content: "–"; border: 1.5px solid #4a5570; color: #8c97b0; }
+
+/* ── Pipr section and outcomes (26 Dec 2026) ── */
+.agentwork { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.agentwork h2 { font-size: clamp(34px, 4.8vw, 64px); letter-spacing: -.045em; }
+.agent-shot { display: grid; place-items: center; padding: 36px 24px; border-radius: var(--r); border: 1px solid var(--line); background: radial-gradient(90% 80% at 50% 100%, #1d4ed880, transparent 70%), #0b1328; }
+.agent-shot img { width: min(100%, 290px); height: auto; border-radius: 26px; box-shadow: 0 30px 80px -20px #000c; }
+.agent-list { margin: 28px 0 0; display: grid; }
+.agent-list div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.agent-list dt { font-weight: 600; color: #fff; }
+.agent-list dd { margin: 0; color: #bcc6dc; font-size: 15.5px; line-height: 1.5; }
+.agentwork .row { margin-top: 26px; justify-content: flex-start; }
+.outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.ocard { display: flex; flex-direction: column; padding: 28px; border-radius: var(--r); background: var(--paper-2); }
+.ocard h3 { font-size: 26px; letter-spacing: -.035em; }
+.ocard p { margin: 12px 0 0; color: var(--ink-dim); font-size: 15.5px; }
+.ocard .proof { margin-top: auto; padding-top: 22px; color: var(--ink); font-weight: 500; }
+.minis.two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 860px) { .agentwork, .outcomes { grid-template-columns: minmax(0, 1fr); } .agent-shot { order: 2; } }
+@media (max-width: 760px) { .minis.two { grid-template-columns: 1fr; } .agent-list div { grid-template-columns: 1fr; gap: 2px; } }

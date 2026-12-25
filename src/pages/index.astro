@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Stamp from '../components/Stamp.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, SHOW_DRAFTS, STORY, STATS } from '../data/site';
+import { SITE, SHOW_DRAFTS, STORY, STATS, AGENT_WORK, OUTCOMES } from '../data/site';
 import { EXPERIENCE, PROJECTS } from '../data/work';
 import { GUARD, SELECTED, SHOWN, HIRE } from '../data/gallery';
 import { getCollection } from 'astro:content';
@@ -21,22 +21,54 @@ const rails = [
   ['Review', 'by something independent of whatever wrote the change, with a person approving anything that matters.'],
   ['Maintenance', 'after launch: noticing what broke in production and fixing it with proof.'],
 ];
-const [s1, s2, ...sRest] = STATS;
+const [s1, s2] = STATS;
 const cardTone = ['c-dark', 'c-blue', 'c-soft'];
 const caseLink = (p: { slug: string; caseStudy?: boolean; links: { href: string }[] }) => p.caseStudy && !p.links.some((l) => l.href === `/work/${p.slug}`);
 ---
-<Base title="Proshanto Gupta · Guardrails for AI-built software" description="Senior engineer in Bengaluru, 10+ years shipping mobile apps, backends and AI agents for startups. Interested in the testing, review and maintenance that AI-built software needs." jsonld={jsonld} active="index">
+<Base title="Proshanto Gupta · Guardrails for AI-built software" description="Senior engineer in Bengaluru. I build apps, AI agents and automations that bring in sales, cut costs and remove manual work, and keep them working after launch." jsonld={jsonld} active="index">
 
   <section class="hero" aria-labelledby="h-hero">
     <div class="w">
       <p class="kicker rv">Senior engineer · Bengaluru · teams in the US, UK and Europe</p>
       <h1 id="h-hero" class="rv" style="--d:1;max-width:15ch;font-size:clamp(44px,7.6vw,108px)">AI writes the code now. I care about what keeps it from <span class="ac">breaking things.</span></h1>
-      <p class="lede rv" style="--d:2">I've spent 10+ years shipping mobile apps, backends and AI agents for startups as first engineer or CTO. Today I build the Updraft app. On my own time, I explore how to test and maintain software that AI wrote.</p>
+      <p class="lede rv" style="--d:2">I build apps, AI agents and automations that bring in more sales, cut costs and take manual work off your team. Most recently, the AI sales agents behind Pipr, live with online stores on Instagram and WhatsApp.</p>
       <div class="row rv" style="--d:3">
-        <a class="btn" href="#building">See what I'm exploring</a>
+        <a class="btn" href="#pipr">See the agents I built</a>
         <a class="btn ghost" href={SITE.cal} rel="noopener">Book a free 15-min call <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <p class="byline rv" style="--d:4"><span class="mono-av" aria-hidden="true">PG</span><span><b style="color:#fff;font-weight:600">Proshanto Gupta</b> · first engineer or CTO for 10+ years</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="pipr" aria-labelledby="h-pipr">
+    <div class="w agentwork">
+      <div class="agent-shot rv"><img src="/work/pipr-1.jpg" alt="Pipr inbox: the AI answers a shopper's questions, offers a discount for paying online, and she pays" width="460" height="996" loading="lazy" decoding="async" /></div>
+      <div>
+        <p class="kicker rv">Pipr · co-founder and CTO · live</p>
+        <h2 id="h-pipr" class="rv" style="--d:1">AI agents that <span class="ac">sell</span> to real customers.</h2>
+        <p class="lede rv" style="--d:2">Pipr answers shoppers on Instagram and WhatsApp for online stores. I designed the agents and ran the engineering. In one month they brought in about $40K in tracked sales across 24 brands.</p>
+        <dl class="agent-list rv" style="--d:3">
+          {AGENT_WORK.map((a) => <div><dt>{a.k}</dt><dd>{a.v}</dd></div>)}
+        </dl>
+        <div class="row rv" style="--d:4">
+          <a class="btn" href="/work/pipr">How I built it</a>
+          <a class="btn ghost" href="https://heypipr.com" rel="noopener">heypipr.com <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light" id="outcomes" aria-labelledby="h-outcomes">
+    <div class="w">
+      <div class="center">
+        <p class="kicker rv">What I can build for you</p>
+        <h2 id="h-outcomes" class="h2 rv" style="--d:1">More sales. Lower costs. <span class="ac">Less manual work.</span></h2>
+      </div>
+      <div class="outcomes">
+        {OUTCOMES.map((o, i) => (
+          <article class="ocard rv" style={`--d:${i}`}><h3>{o.name}</h3><p>{o.what}</p><p class="proof">{o.proof}</p></article>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -47,7 +79,7 @@ const caseLink = (p: { slug: string; caseStudy?: boolean; links: { href: string 
         <h2 id="h-focus" class="rv" style="--d:1">Guardrails for software that <span class="ac">AI wrote.</span></h2>
         <p class="lede rv" style="--d:2">A two-person startup can build a whole product with AI in a few weeks, and that works. The trouble starts when bigger teams do the same thing and call it "AI-native".</p>
         <p class="lede rv" style="--d:2">The specs are written by AI. The code is written by AI. The test cases are written by AI, and often the review is too. Nobody on the team can say with confidence what the software does any more, and everyone is busy shipping more of it.</p>
-        <p class="lede rv" style="--d:3">Speed was never the hard part. The hard part is knowing that what shipped still works, and that someone checked it. I've run AI agents for paying customers and watched them go wrong in ways no demo shows. That is why I spend my own time on this.</p>
+        <p class="lede rv" style="--d:3">Speed was never the hard part. The hard part is knowing that what shipped still works, and that someone checked it. I've run AI agents for paying customers and watched them go wrong in ways no demo shows. That is why I care about this so much.</p>
       </div>
       <div class="mock rails-box rv" style="--d:2" data-checks>
         <span class="tag">three things that are now the most important work</span>
@@ -65,10 +97,9 @@ const caseLink = (p: { slug: string; caseStudy?: boolean; links: { href: string 
       <h2 id="h-stats" class="sr-only">Results</h2>
       <div class="stat rv"><span class="num">{s1.n}</span><p>{s1.t}.</p></div>
       <div class="stat flip rv"><span class="num">{s2.n}</span><p>{s2.t}.</p></div>
-      <div class="minis">
-        {sRest.map((s, i) => <div class="mini rv" style={`--d:${i}`}><b>{s.n}</b><span>{s.t}.</span></div>)}
-        <div class="mini rv" style="--d:1"><b>21 days</b><span>from idea to first paying user at FanFliQ, as founder and CTO.</span></div>
-        <div class="mini rv" style="--d:2"><b>10+ years</b><span>as first engineer or CTO for startups, since freelancing in 2014.</span></div>
+      <div class="minis two">
+        <div class="mini rv"><b>138,000+</b><span>installs on oJam, where I built all of the tech.</span></div>
+        <div class="mini rv" style="--d:1"><b>10+ years</b><span>as first engineer or CTO for startups, since freelancing in 2014.</span></div>
       </div>
     </div>
   </section>
@@ -78,7 +109,7 @@ const caseLink = (p: { slug: string; caseStudy?: boolean; links: { href: string 
       <div class="center">
         <p class="kicker rv">Personal projects</p>
         <h2 id="h-build" class="h2 rv" style="--d:1">What I'm <span class="ac">working out.</span></h2>
-        <p class="lede rv" style="--d:2">One project for each guardrail, built on my own time.</p>
+        <p class="lede rv" style="--d:2">One project for each guardrail.</p>
       </div>
       <div class="guard">
         {GUARD.map((p, i) => (

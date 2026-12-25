@@ -39,11 +39,10 @@ export const PROOF = [
 // Client quotes. Add real ones only: { quote, name, title, company }. The section stays hidden while this is empty.
 export const TESTIMONIALS: { quote: string; name: string; title: string; company: string }[] = [];
 
-// Homepage hero: three results a visitor can check. Facts already stated in src/data/work.ts.
+// Homepage results a visitor can check (the Pipr number has its own section). Facts already stated in src/data/work.ts.
 export const STATS = [
-  { n: '$40K', t: 'tracked sales in one month across 24 brands, from the AI agents I built at Pipr' },
   { n: '5×', t: 'growth with zero downtime on the Eqaro backend I architected' },
-  { n: '138,000+', t: 'installs on oJam, where I built all of the tech' },
+  { n: '21 days', t: 'from idea to first paying user at FanFliQ, as founder and CTO' },
 ];
 
 // Homepage services. Every proof line restates a fact from src/data/work.ts.
@@ -73,5 +72,23 @@ export const STORY = [
   { when: '2024–26', title: 'Founder and CTO',
     text: 'FanFliQ, music streaming for independent artists: idea to first paying user in 21 days. Then Pipr, AI sales agents for D2C brands on Instagram and WhatsApp: 24 brands, about $40K in tracked sales in one month.' },
   { when: 'Now', title: 'Product engineer',
-    text: 'Lead engineer on contract for tash (YC), then the Updraft app, which I build today. On my own time, personal projects on keeping AI-built software reliable.' },
+    text: 'Lead engineer on contract for tash (YC), then the Updraft app, which I build today. Also building tools that keep AI-built software reliable.' },
+];
+
+// Homepage Pipr section. Features are the ones listed on heypipr.com (read 26 Dec 2026); the build details are from the Pipr case study.
+export const AGENT_WORK = [
+  { k: 'Sells', v: 'Answers DMs and comments from live stock and policies, then sends the checkout link.' },
+  { k: 'Follows up', v: 'Recovers abandoned carts and confirms cash-on-delivery orders on WhatsApp.' },
+  { k: 'Stays correct', v: 'Rules enforced in code, facts checked before sending, real past chats replayed before every release.' },
+  { k: 'Knows its limits', v: 'Hands the chat to a person when it is unsure.' },
+];
+
+// Homepage "What I can build for you". Every proof line restates a fact from src/data/work.ts or gallery.ts.
+export const OUTCOMES = [
+  { name: 'Increase revenue', what: 'Agents that answer customers in minutes, follow up on lost orders and close the sale. Apps your customers buy through.',
+    proof: 'Pipr: about $40K in tracked sales in one month for 24 brands.' },
+  { name: 'Cut costs', what: 'Replace a costly tool with one you own, and see where the money goes.',
+    proof: 'EazyEmailer: bulk email from your own server for about $5 a month.' },
+  { name: 'Remove manual work', what: 'Automations that read documents, check them, update your systems and ask a person only when needed.',
+    proof: 'Eqaro: AI checks for KYC, a WhatsApp agent and a claims platform.' },
 ];
