@@ -9,17 +9,17 @@ const jsonld = {
 ---
 <Base title="Contact · Proshanto Gupta" description="Email Proshanto Gupta or book a free 15-minute call about your app, AI agent or startup's tech. Based in Bengaluru, working IST with US overlap." jsonld={jsonld} active="contact">
   <article class="w article contact-page">
-    <a class="back" href="/">← index</a>
-    <p class="cmd">mail proshanto</p>
-    <h1>Get in touch.</h1>
+    <a class="back" href="/">← Home</a>
+    <p class="cmd">Contact</p>
+    <h1>Get in <span class="ac">touch.</span></h1>
     <p class="sub">Building something that has to keep working, taking a vibe-coded app to production, or just want to talk shop? Write to me or book a call.</p>
 
     <section class="sec" aria-labelledby="c-mail">
       <h2 id="c-mail" class="lab"><span class="tw">Email</span></h2>
       <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <div class="row">
-        <button class="btn js-only" type="button" data-copy={SITE.email}>copy</button>
-        <a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a>
+        <button class="btn js-only" type="button" data-copy={SITE.email}>Copy address</button>
+        <a class="btn ghost" href={SITE.cal} rel="noopener">Book a free 15-min call</a>
         <span class="sr-only" aria-live="polite" data-copy-status></span>
       </div>
     </section>
@@ -32,7 +32,7 @@ const jsonld = {
         <input id="c-subject" name="subject" type="text" placeholder="e.g. Taking our Lovable app to production" required />
         <label for="c-body">Message</label>
         <textarea id="c-body" name="body" rows="8" placeholder={"What are you building?\nWhere is it now: idea, prototype, or live with users?\nWhat do you need: an audit, a rescue, a build, or someone to run the tech?\nAny deadline?"} required></textarea>
-        <button class="btn" type="submit">open in my email app →</button>
+        <button class="btn" type="submit">Open in my email app →</button>
       </form>
     </section>
 

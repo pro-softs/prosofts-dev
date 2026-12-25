@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="404 · not found · Proshanto Gupta" description="This page does not exist.">
-  <section class="w notfound">
-    <p class="cmd">cat this-page</p><p class="r">cat: no such file or directory (404)</p>
-    <p>No entry in the ledger for this page.</p>
-    <p><a class="btn" href="/">back to the index →</a></p>
+  <section class="article notfound">
+    <p class="cmd" style="justify-content:center">404</p>
+    <h1>This page <span class="ac">doesn't exist.</span></h1>
+    <p class="sub" style="margin-inline:auto">The link may be old, or the page has moved.</p>
+    <div class="row" style="justify-content:center;margin-top:30px"><a class="btn" href="/">Back home</a><a class="btn ghost" href="/writing">Read the notes</a></div>
   </section>
 </Base>

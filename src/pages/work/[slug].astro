@@ -14,7 +14,7 @@ const p = PROJECTS.find((x) => x.slug === item.id);
 ---
 <Base title={`${d.title} · Proshanto Gupta`} description={d.description} og={`work-${item.id}`} type="article" active="projects">
   <article class="w article">
-    <a class="back" href="/#work">← all work</a>
+    <a class="back" href="/#work">← All work</a>
     <p class="meta" style="margin-bottom:14px"><span>entry {p?.no}</span><span>{p?.when}</span>{p && <Stamp status={p.status} press={false} />}</p>
     <h1>{d.title}</h1>
     <p class="sub">{d.description}</p>
@@ -25,7 +25,7 @@ const p = PROJECTS.find((x) => x.slug === item.id);
         {d.link && <div><dt>link</dt><dd><a href={d.link} rel="noopener">{d.link.replace(/^https?:\/\//, '')} ↗</a></dd></div>}
       </dl>
       <div class="md" style="margin-top:28px"><Content /></div>
-      <div class="cta"><p>Want to talk about {d.title.split(':')[0]}?</p><a class="btn" href="/contact">say hello →</a></div>
+      <div class="cta"><p>Want to talk about {d.title.split(':')[0]}?</p><a class="btn" href="/contact">Get in touch →</a></div>
     </div>
   </article>
 </Base>
