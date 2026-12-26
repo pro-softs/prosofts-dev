@@ -85,9 +85,9 @@ export const OFFERS: Offer[] = [
       { name: 'Run the flows', what: 'Each change is replayed against past conversations before it ships. When an answer goes wrong, you hear it from me first, with the fix.' },
     ],
     proof: [
-      { name: 'Pipr', what: 'Co-founder and CTO. Its AI agents answer shoppers on Instagram and WhatsApp for online stores: about $40K in tracked sales in one month across 24 brands.' },
+      { name: 'Pipr · live', what: 'Co-founder and CTO. Its AI agents answer shoppers on Instagram and WhatsApp for online stores: about $40K in tracked sales in one month across 24 brands.' },
       { name: 'Eqaro', what: 'For a rental guarantee company I built LLM identity checks, a WhatsApp agent and an AI claims platform.' },
-      { name: 'How I test agents', what: 'Graded outcomes, simulated difficult users and a replay gate before every deploy. The method is written up on this site.' },
+      { name: 'Agent reliability platform', what: 'What I am building now, from lessons running Pipr\'s agents: rules enforced in the request path, fact checks, evals, simulation and a replay gate.' },
     ],
     steps: [
       HOW[0],
