@@ -1,8 +1,8 @@
-// One page per kind of person Proshanto writes to (26 Dec 2026). Every proof line restates a fact already on this
+// One page per kind of person Proshanto writes to (26 Dec 2026; /ai added the same day). Every proof line restates a fact already on this
 // site (src/data/work.ts, gallery.ts, site.ts). No prices. No JustRelease or Nexus. First person.
 export type Offer = {
   slug: string; eyebrow: string; title: string; sub: string; firstLabel: string;
-  first: { name: string; what: string }[]; proof: { name: string; what: string }[]; steps: { k: string; v: string }[]; note?: string;
+  first: { name: string; what: string }[]; proof: { name: string; what: string }[]; steps: { k: string; v: string }[]; note?: string; read?: { href: string; label: string };
 };
 
 const P = {
@@ -73,5 +73,28 @@ export const OFFERS: Offer[] = [
       { k: 'One estimate, free', v: 'I size a real design of yours, so you can see how I think.' },
       { k: 'One project together', v: 'We do one client build. If it goes well, we do the next.' },
     ],
+  },
+  {
+    slug: 'ai', eyebrow: 'For AI startups and teams that run on agents',
+    title: 'The AI engineer who stays after the demo.',
+    sub: 'You sell an AI agent, or your business now runs on a few, and a good AI engineer takes months to hire. I build the agent, connect it to your customer\'s real systems and keep its flows working, on contract from Bengaluru.',
+    firstLabel: 'What I take on:',
+    first: [
+      { name: 'Build the agent', what: 'Retrieval, tool calls, and the rules it must never break, enforced in code and not only in a prompt.' },
+      { name: 'Deploy it at your customer', what: 'I work with your customer\'s team and data, connect WhatsApp, Instagram, payments or their own systems, and get the agent into daily use.' },
+      { name: 'Run the flows', what: 'Each change is replayed against past conversations before it ships. When an answer goes wrong, you hear it from me first, with the fix.' },
+    ],
+    proof: [
+      { name: 'Pipr', what: 'Co-founder and CTO. Its AI agents answer shoppers on Instagram and WhatsApp for online stores: about $40K in tracked sales in one month across 24 brands.' },
+      { name: 'Eqaro', what: 'For a rental guarantee company I built LLM identity checks, a WhatsApp agent and an AI claims platform.' },
+      { name: 'How I test agents', what: 'Graded outcomes, simulated difficult users and a replay gate before every deploy. The method is written up on this site.' },
+    ],
+    steps: [
+      HOW[0],
+      { k: 'One fixed piece of work', v: 'One agent flow built end to end, or a test set for the agent you already have, so you judge me on work.' },
+      HOW[2],
+    ],
+    read: { href: '/writing/how-to-test-an-ai-agent', label: 'Read: how to test an AI agent →' },
+    note: 'Hours: I work from Bengaluru. That covers the full working day in India, Dubai and Singapore, the full UK day, and about four hours with US Pacific.',
   },
 ];

@@ -32,7 +32,7 @@ const { o } = Astro.props as { o: Offer };
       <div class="cards3">
         {o.proof.map((c) => <article class="card"><h3>{c.name}</h3><p class="what">{c.what}</p></article>)}
       </div>
-      <p class="note"><a href="/#work">See all client work →</a></p>
+      <p class="note">{o.read && <><a href={o.read.href}>{o.read.label}</a> · </>}<a href="/#work">See all client work →</a></p>
     </section>
 
     <section class="sec" aria-labelledby="s-how">
