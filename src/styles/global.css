@@ -444,3 +444,10 @@ html:not(.js) .js-only { display: none !important; }
 .agent-list dt { color: var(--y); font: 600 15.5px/1.55 var(--sans); }
 .agent-list dd { margin: 0; font: 400 15.5px/1.55 var(--sans); color: #cbc5b7; }
 @media (max-width: 720px) { .agentwork { grid-template-columns: minmax(0, 1fr); } .agent-shot { max-width: 220px; } .agent-list div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* offer pages (26 Dec 2026) */
+.offer .card .what { margin-bottom: 0; }
+.offer .rails li { grid-template-columns: 22ch minmax(0, 1fr); }
+@media (max-width: 620px) { .offer .rails li { grid-template-columns: 1fr; gap: 2px; } }
+.offer .hero { margin-top: 44px; }
+.offer .note { color: #cbc5b7; font: 400 14.5px/1.6 var(--sans); max-width: 70ch; }

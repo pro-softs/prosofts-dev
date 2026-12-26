@@ -4,6 +4,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';
 import { SHOW_DRAFTS } from '../../data/site';
+import { OFFERS } from '../../data/offers';
 
 const font = (w: number) => readFileSync(`node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-${w}-normal.woff`);
 const fonts = [
@@ -17,6 +18,7 @@ export async function getStaticPaths() {
   return [
     { params: { slug: 'home' }, props: { kicker: 'Proshanto Gupta', title: 'From idea to a product people pay for. First engineer or CTO for 10+ years.' } },
     { params: { slug: 'writing' }, props: { kicker: '§ notes', title: 'Things I write down.' } },
+    ...OFFERS.map((o) => ({ params: { slug: `for-${o.slug}` }, props: { kicker: 'Proshanto Gupta', title: o.title } })),
     ...posts.map((p) => ({ params: { slug: `writing-${p.id}` }, props: { kicker: `§ notes · ${p.data.readingTime}`, title: p.data.title } })),
     ...work.map((w) => ({ params: { slug: `work-${w.id}` }, props: { kicker: `§ ledger · ${w.id}`, title: w.data.title } })),
   ];

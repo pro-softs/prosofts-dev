@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import '@fontsource-variable/inter';
+import { SITE } from '../data/site';
+import { OFFERS, type Offer } from '../data/offers';
+
+export function getStaticPaths() {
+  return OFFERS.map((o) => ({ params: { offer: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Offer };
+---
+<Base title={`${o.title} · Proshanto Gupta`} description={o.sub} og={`for-${o.slug}`} active="hire">
+  <div class="w home offer">
+    <section class="hero" aria-labelledby="s-hero">
+      <p class="eyebrow">{o.eyebrow} · Proshanto Gupta, senior engineer, Bengaluru</p>
+      <h1 id="s-hero">{o.title}</h1>
+      <p class="sub">{o.sub}</p>
+      <div class="row"><a class="btn solid" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+    </section>
+
+    <section class="sec" aria-labelledby="s-first">
+      <Label n="1" text={o.firstLabel} id="s-first" />
+      <div class="cards3">
+        {o.first.map((c) => <article class="card"><h3>{c.name}</h3><p class="what">{c.what}</p></article>)}
+      </div>
+      {o.note && <p class="note">{o.note}</p>}
+    </section>
+
+    <section class="sec" aria-labelledby="s-proof">
+      <Label n="2" text="Work you can check:" id="s-proof" />
+      <div class="cards3">
+        {o.proof.map((c) => <article class="card"><h3>{c.name}</h3><p class="what">{c.what}</p></article>)}
+      </div>
+      <p class="note"><a href="/#work">See all client work →</a></p>
+    </section>
+
+    <section class="sec" aria-labelledby="s-how">
+      <Label n="3" text="How it works:" id="s-how" />
+      <ul class="rails">
+        {o.steps.map((s) => <li><b>{s.k}</b><span>{s.v}</span></li>)}
+      </ul>
+      <div class="row"><a class="btn solid" href={SITE.cal} rel="noopener">book a free 15-min call →</a></div>
+    </section>
+  </div>
+</Base>
