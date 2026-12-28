@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import '@fontsource-variable/inter';
+import { SITE } from '../data/site';
+import { APPS, DESIGNS, NUMBERS, GET, STEPS } from '../data/apps';
+const title = 'Your app, designed, built and live in the stores.';
+const sub = 'You bring the idea. I design every screen, build the iPhone and Android app, set up everything behind it, and get it approved by Apple and Google. One person, one fixed price.';
+---
+<Base title={`${title} · Proshanto Gupta`} description={sub} og="for-apps" active="hire">
+  <div class="w home apps">
+    <section class="hero" aria-labelledby="s-hero">
+      <p class="eyebrow">For founders and business owners · Proshanto Gupta, Bengaluru</p>
+      <h1 id="s-hero">{title}</h1>
+      <p class="sub">{sub}</p>
+      <div class="row"><a class="btn solid" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#s-apps">see the apps ↓</a></div>
+      <div class="fan" aria-hidden="true">
+        <img src="/work/updraft-2.jpg" alt="" width="460" height="996" decoding="async" />
+        <img src="/work/pipr-1.jpg" alt="" width="460" height="996" decoding="async" />
+        <img src="/work/updraft-1.jpg" alt="" width="460" height="996" decoding="async" />
+        <img src="/work/fanfliq-2.jpg" alt="" width="460" height="817" decoding="async" />
+        <img src="/work/updraft-3.jpg" alt="" width="460" height="996" decoding="async" />
+      </div>
+    </section>
+
+    <section class="sec nums" aria-label="In numbers">
+      <dl>
+        {NUMBERS.map((x) => <div class="rv"><dt>{x.n}</dt><dd>{x.t}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="sec" aria-labelledby="s-apps">
+      <Label n="1" text="Apps I have built:" id="s-apps" />
+      {APPS.map((a, i) => (
+        <article class:list={['case', a.kind, 'rv', { flip: i % 2 === 1 }]}>
+          <div class="stage">
+            {a.shots.map((s) => <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />)}
+          </div>
+          <div class="txt">
+            <h3>{a.name}{a.tag && <span class="tag">{a.tag}</span>}</h3>
+            <p class="what">{a.what}</p>
+            <p class="result">{a.result}</p>
+            <ul class="did" aria-label="What I did">{a.did.map((d) => <li>{d}</li>)}</ul>
+            <p class="links">{a.links.map((l) => <a href={l.href} rel="noopener">{l.label} →</a>)}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    {DESIGNS.length > 0 && (
+      <section class="sec" aria-labelledby="s-design">
+        <Label n="2" text="Screens I have designed:" id="s-design" />
+        {DESIGNS.map((d) => (
+          <article class="design rv">
+            <div class="strip">
+              {d.video && <video src={d.video} autoplay muted loop playsinline preload="metadata" aria-label={`${d.name}: screen recording`}></video>}
+              {d.shots.map((s) => <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />)}
+            </div>
+            <h3>{d.name}</h3>
+            <p class="what">{d.what}</p>
+          </article>
+        ))}
+      </section>
+    )}
+
+    <section class="sec" aria-labelledby="s-get">
+      <Label n={DESIGNS.length > 0 ? '3' : '2'} text="What you get:" id="s-get" />
+      <div class="cards3">
+        {GET.map((c) => <article class="card rv"><h3>{c.name}</h3><p class="what">{c.what}</p></article>)}
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s-how">
+      <Label n={DESIGNS.length > 0 ? '4' : '3'} text="How it works:" id="s-how" />
+      <ul class="rails">
+        {STEPS.map((s) => <li class="rv"><b>{s.k}</b><span>{s.v}</span></li>)}
+      </ul>
+      <div class="row"><a class="btn solid" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .apps .hero { overflow: hidden; }
+  .fan { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 1.6vw, 16px); margin: 44px 0 0; padding: 0 2px; }
+  .fan img { width: calc((100% - 4 * clamp(8px, 1.6vw, 16px)) / 5); max-width: 172px; height: auto; border-radius: 18px; border: 1px solid var(--line); background: #100f0d; box-shadow: 0 18px 40px rgb(0 0 0 / .45); }
+  .fan img:nth-child(1), .fan img:nth-child(5) { transform: translateY(26px); opacity: .8; }
+  .fan img:nth-child(2), .fan img:nth-child(4) { transform: translateY(12px); opacity: .92; }
+
+  .nums dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; }
+  .nums div { border-top: 1px solid var(--line); padding-top: 14px; min-width: 0; }
+  .nums dt { font: 600 clamp(22px, 2.6vw, 28px)/1.15 var(--sans); letter-spacing: -.02em; color: #f4efe3; }
+  .nums dd { margin: 6px 0 0; font: 400 14.5px/1.5 var(--sans); color: var(--dim); }
+
+  .case { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 44px); align-items: center; padding: clamp(18px, 3vw, 30px); margin-top: 16px; border: 1px solid var(--line); background: var(--bg-2); }
+  .case.flip .stage { order: 2; }
+  .case .stage { display: flex; justify-content: center; align-items: center; gap: 12px; min-width: 0; background: #100f0d; border: 1px solid var(--line); padding: clamp(14px, 2.4vw, 26px); }
+  .case.phones .stage img { width: calc((100% - 24px) / 3); max-width: 176px; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+  .case.phones .stage img:only-child { width: 46%; max-width: 230px; }
+  .case.wide .stage { padding: 0; }
+  .case.wide .stage img { width: 100%; height: auto; display: block; }
+  .case h3 { font: 600 clamp(24px, 2.8vw, 30px)/1.2 var(--sans); letter-spacing: -.02em; color: #f4efe3; margin: 0 0 10px; }
+  .case .tag { margin-left: 10px; padding: 1px 7px; color: #141310; background: var(--y); font: 500 12px var(--mono); vertical-align: 5px; }
+  .case .what { font: 400 17px/1.55 var(--sans); color: #dcd6c8; margin: 0 0 10px; }
+  .case .result { font: 400 15.5px/1.6 var(--sans); color: var(--g); margin: 0 0 16px; }
+  .did { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; }
+  .did li { padding: 3px 10px; border: 1px solid var(--line); font: 400 12.5px var(--mono); color: var(--dim); }
+  .case .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 14px; }
+  .case .links a { color: var(--g); }
+
+  .design { margin-top: 16px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); background: var(--bg-2); }
+  .design .strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
+  .design .strip img, .design .strip video { flex: 0 0 auto; width: min(44vw, 200px); height: auto; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; background: #100f0d; }
+  .design h3 { font: 600 22px/1.25 var(--sans); color: #f4efe3; margin: 16px 0 6px; }
+  .design .what { font: 400 15.5px/1.6 var(--sans); color: #cbc5b7; margin: 0; }
+
+  .apps .card .what { margin-bottom: 0; }
+  .apps .rails li { grid-template-columns: 24ch minmax(0, 1fr); }
+
+  @media (max-width: 760px) {
+    .nums dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case, .case.flip { grid-template-columns: minmax(0, 1fr); }
+    .case.flip .stage { order: 0; }
+    .apps .cards3 { grid-template-columns: minmax(0, 1fr); }
+    .apps .rails li { grid-template-columns: minmax(0, 1fr); gap: 4px 0; }
+    .fan { margin-top: 32px; }
+  }
+
+  /* Motion: only when the visitor has not asked for less, and only once the script is running. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .apps .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+    :global(.js) .apps .rv.in { opacity: 1; transform: none; }
+    .fan img { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+    .fan img:nth-child(3) { animation-delay: .05s; }
+    .fan img:nth-child(2), .fan img:nth-child(4) { animation-delay: .16s; }
+    .fan img:nth-child(1), .fan img:nth-child(5) { animation-delay: .28s; }
+    .case .stage img { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+    .case.phones .stage:hover img:nth-child(1) { transform: translateY(-6px) rotate(-2deg); }
+    .case.phones .stage:hover img:nth-child(2) { transform: translateY(-10px); }
+    .case.phones .stage:hover img:nth-child(3) { transform: translateY(-6px) rotate(2deg); }
+    @keyframes rise { from { opacity: 0; translate: 0 40px; } to { translate: 0 0; } }
+  }
+</style>
+
+<script>
+  const items = document.querySelectorAll('.apps .rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('in'));
+  }
+</script>
