@@ -66,11 +66,11 @@ export const NUMBERS = [
 
 export const GET = [
   { name: 'The design', what: 'Every screen drawn and shown to you before anything is built. You change what you like while it is still cheap to change.' },
-  { name: 'The app', what: 'One app for iPhone and Android, built to feel fast and to keep working on old and new phones alike.' },
+  { name: 'The app', what: 'One app for iPhone and Android, built in React Native, so both arrive together and feel fast on old and new phones alike.' },
   { name: 'Everything behind it', what: 'Sign-in, payments, notifications, your data kept safe, and a simple page where you see orders or users.' },
   { name: 'The launch', what: 'Your store listing, the screenshots and the approval from Apple and Google. I handle the back and forth.' },
+  { name: 'Tested before every release', what: 'AI agents go through the whole app like a customer would before any version reaches your users. More on this below.' },
   { name: 'After launch', what: 'Fixes, updates and new features every month if you want them. The app does not get abandoned.' },
-  { name: 'One person', what: 'You talk to the person who designs and builds it. No account manager, no handover between teams.' },
 ];
 
 export const STEPS = [
@@ -79,4 +79,26 @@ export const STEPS = [
   { k: '3. Design you approve', v: 'I design the screens. You see them on your own phone and ask for changes.' },
   { k: '4. A build every week', v: 'Each week you install the latest version and try it. Nothing is hidden until the end.' },
   { k: '5. Live in the stores', v: 'I submit it to Apple and Google and stay until it is approved and people are using it.' },
+];
+
+// Why React Native, for someone who has never heard of it. Each line is a benefit they feel, not a technical claim.
+// (28 Dec 2026, Proshanto: "lets focus react native only and its benefit like ota, fast to use, maintain easy")
+export const RN_INTRO = 'I build every app in React Native. It is the technology behind the Shopify, Discord and Coinbase apps, and it is the reason a small team, or one person, can ship what used to need two.';
+export const RN = [
+  { name: 'One app, both phones', what: 'iPhone and Android are built together, from one set of code. You pay for one app, not two, and both launch on the same day.' },
+  { name: 'Fixes the same day', what: 'Most fixes and small changes go straight to your users\' phones, without waiting days for Apple or Google to approve a new version.' },
+  { name: 'Faster to build', what: 'Changes show up on the phone in seconds while I work, so screens get built and corrected quickly. Less time means a lower price.' },
+  { name: 'Cheap to keep running', what: 'One set of code to update when Apple or Google change their rules, not two. Every new feature is built once.' },
+  { name: 'Feels like a real app', what: 'It uses the phone\'s own buttons, lists and gestures, so it scrolls and responds the way your customers expect.' },
+  { name: 'Never locked to me', what: 'React Native is one of the most widely used ways to build apps. If you hire your own team later, they can take it over.' },
+];
+
+// Testing by AI agents, explained to someone who is not technical. No product names (site rule, 25 Dec 2026).
+export const TEST_INTRO = 'Most apps reach customers after one person taps around for ten minutes. Yours goes through a full check by AI agents before every version goes out.';
+export const TEST = [
+  { k: 'They use it like a customer', v: 'The agents open the app, sign up, browse, add to cart, pay and log out. Every screen, every button, the way a real person would.' },
+  { k: 'On many different phones', v: 'Small screens, large screens, older phones and new ones, iPhone and Android. A layout that breaks on one of them gets caught.' },
+  { k: 'They show what went wrong', v: 'When something fails, I get a video of the exact moment, the steps that led to it and a suggested fix.' },
+  { k: 'I fix it before release', v: 'The problem is fixed and the agents run again. Only a version that passes goes to your customers.' },
+  { k: 'Every time, not once', v: 'The same check runs before every update, so a new feature cannot quietly break something that worked last month.' },
 ];

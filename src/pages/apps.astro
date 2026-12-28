@@ -3,9 +3,11 @@ import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import '@fontsource-variable/inter';
 import { SITE } from '../data/site';
-import { APPS, DESIGNS, NUMBERS, GET, STEPS } from '../data/apps';
+import { APPS, DESIGNS, NUMBERS, GET, STEPS, RN, RN_INTRO, TEST, TEST_INTRO } from '../data/apps';
+let n = 1;
+const num = () => String(n++);
 const title = 'Your app, designed, built and live in the stores.';
-const sub = 'You bring the idea. I design every screen, build the iPhone and Android app, set up everything behind it, and get it approved by Apple and Google. One person, one fixed price.';
+const sub = 'You bring the idea. I design every screen, build one React Native app for iPhone and Android, have AI agents test it, and get it approved by Apple and Google. One person, one fixed price.';
 ---
 <Base title={`${title} · Proshanto Gupta`} description={sub} og="for-apps" active="hire">
   <div class="w home apps">
@@ -30,7 +32,7 @@ const sub = 'You bring the idea. I design every screen, build the iPhone and And
     </section>
 
     <section class="sec" aria-labelledby="s-apps">
-      <Label n="1" text="Apps I have built:" id="s-apps" />
+      <Label n={num()} text="Apps I have built:" id="s-apps" />
       {APPS.map((a, i) => (
         <article class:list={['case', a.kind, 'rv', { flip: i % 2 === 1 }]}>
           <div class="stage">
@@ -49,7 +51,7 @@ const sub = 'You bring the idea. I design every screen, build the iPhone and And
 
     {DESIGNS.length > 0 && (
       <section class="sec" aria-labelledby="s-design">
-        <Label n="2" text="Screens I have designed:" id="s-design" />
+        <Label n={num()} text="Screens I have designed:" id="s-design" />
         {DESIGNS.map((d) => (
           <article class="design rv">
             <div class="strip">
@@ -64,14 +66,33 @@ const sub = 'You bring the idea. I design every screen, build the iPhone and And
     )}
 
     <section class="sec" aria-labelledby="s-get">
-      <Label n={DESIGNS.length > 0 ? '3' : '2'} text="What you get:" id="s-get" />
+      <Label n={num()} text="What you get:" id="s-get" />
       <div class="cards3">
         {GET.map((c) => <article class="card rv"><h3>{c.name}</h3><p class="what">{c.what}</p></article>)}
       </div>
     </section>
 
+    <section class="sec" aria-labelledby="s-rn">
+      <Label n={num()} text="Why React Native:" id="s-rn" />
+      <p class="lead rv">{RN_INTRO}</p>
+      <div class="cards3">
+        {RN.map((c) => <article class="card rv"><h3>{c.name}</h3><p class="what">{c.what}</p></article>)}
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s-test">
+      <Label n={num()} text="Tested by AI agents:" id="s-test" />
+      <p class="lead rv">{TEST_INTRO}</p>
+      <div class="test">
+        <figure class="rv"><img src="/work/testing.svg" alt="AI agents use the app, compare screens across phones and report what broke" width="1280" height="720" loading="lazy" decoding="async" /></figure>
+        <ol class="rails">
+          {TEST.map((s) => <li class="rv"><b>{s.k}</b><span>{s.v}</span></li>)}
+        </ol>
+      </div>
+    </section>
+
     <section class="sec" aria-labelledby="s-how">
-      <Label n={DESIGNS.length > 0 ? '4' : '3'} text="How it works:" id="s-how" />
+      <Label n={num()} text="How it works:" id="s-how" />
       <ul class="rails">
         {STEPS.map((s) => <li class="rv"><b>{s.k}</b><span>{s.v}</span></li>)}
       </ul>
@@ -115,6 +136,11 @@ const sub = 'You bring the idea. I design every screen, build the iPhone and And
   .design .what { font: 400 15.5px/1.6 var(--sans); color: #cbc5b7; margin: 0; }
 
   .apps .card .what { margin-bottom: 0; }
+  .apps .lead { font: 400 clamp(16.5px, 1.8vw, 18.5px)/1.6 var(--sans); color: #dcd6c8; max-width: 64ch; margin: 0 0 22px; }
+  .test figure { margin: 0 0 14px; border: 1px solid var(--line); background: #100f0d; }
+  .test figure img { display: block; width: 100%; height: auto; }
+  .test .rails { margin-top: 0; }
+  .test .rails li { grid-template-columns: 26ch minmax(0, 1fr); }
   .apps .rails li { grid-template-columns: 24ch minmax(0, 1fr); }
 
   @media (max-width: 760px) {
@@ -122,7 +148,7 @@ const sub = 'You bring the idea. I design every screen, build the iPhone and And
     .case, .case.flip { grid-template-columns: minmax(0, 1fr); }
     .case.flip .stage { order: 0; }
     .apps .cards3 { grid-template-columns: minmax(0, 1fr); }
-    .apps .rails li { grid-template-columns: minmax(0, 1fr); gap: 4px 0; }
+    .apps .rails li, .test .rails li { grid-template-columns: minmax(0, 1fr); gap: 4px 0; }
     .fan { margin-top: 32px; }
   }
 
