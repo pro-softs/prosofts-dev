@@ -236,5 +236,3 @@ Check grants first: a missing grant raises error `42501` before any policy runs.
 ### Does RLS slow down Supabase queries?
 
 It can on large tables. The Supabase docs recommend indexing every column your policies filter on and wrapping functions like `auth.uid()` in a `select`.
-
-If you want a second pair of eyes on your Supabase rules before launch, I offer a launch audit, rescue work and full builds. [See how I work](/prosofts).

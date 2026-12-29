@@ -202,5 +202,3 @@ The most common cause is that something changed the raw request body before veri
 ### How does RevenueCat retry webhooks?
 
 If your server does not return `200`, RevenueCat retries up to 5 times with exponential back-off, over roughly 80 minutes in total. After that it stops, and you can retry failed events from the dashboard. Retries reuse the same event `id`, so dedupe on it.
-
-If your app takes money and you are not sure your webhooks would survive a retry storm, I can review them with you. See how I work at [Prosofts](/prosofts).

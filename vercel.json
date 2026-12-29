@@ -26,6 +26,11 @@
       "source": "/work/nexus",
       "destination": "/#building",
       "permanent": false
+    },
+    {
+      "source": "/prosofts",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

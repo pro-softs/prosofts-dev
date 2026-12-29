@@ -110,7 +110,7 @@ if (shell && data) {
   const cmds: Record<string, (args: string[]) => void> = {
     help: () => print([
       ['work', 'where I have worked, and my role'], ['ls', 'projects I build'], ['cat &lt;project&gt;', 'what it is and what I did'], ['open &lt;project&gt;', 'go to its page'],
-      ['notes', 'things I have written'], ['whoami', 'who I am'], ['mail', 'my email'], ['cal', 'book a free 15-min call'], ['clear', 'clear the screen'],
+      ['notes', 'things I have written'], ['whoami', 'who I am'], ['mail', 'my email'], ['clear', 'clear the screen'],
     ].map(([c, d]) => `<span class="c">${c}</span><span class="d">${d}</span>`).join(''), 'grid'),
     work: () => print(D.projects.filter((p) => p.kind === 'x').map((p) => `<span class="c">${esc(p.when)}</span><span class="d">${esc(p.name)} · ${esc(p.part)}</span>`).join(''), 'grid'),
     ls: () => print(D.projects.filter((p) => p.kind === 'p').map((p) => `<span class="c">${esc(p.slug)}/</span><span class="d">${esc(p.part)} · ${esc(p.when)}</span>`).join(''), 'grid'),
@@ -125,7 +125,7 @@ if (shell && data) {
       print(`opening ${esc(p.page)} …`); go(p.page);
     },
     notes: () => print(D.notes.map((n) => a('/writing/' + n.slug, n.title)).join('<br>')),
-    whoami: () => print('Proshanto Gupta. Software engineer and entrepreneur in Bengaluru. First engineer or CTO for 10+ years. Now: taking ideas and vibe-coded apps to production-ready systems. ' + a(D.cal, 'Book a call') + '.'),
+    whoami: () => print('Proshanto Gupta. Software engineer and entrepreneur in Bengaluru. First engineer or CTO for 10+ years.'),
     mail: () => print(a('mailto:' + D.email, D.email)),
     cal: () => { print('opening my calendar …'); go(D.cal); },
     clear: () => { log.textContent = ''; },

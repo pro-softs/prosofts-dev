@@ -21,3 +21,9 @@ The page for founders and business owners who are not technical: apps with their
 Plain words, no prices. Data in `src/data/apps.ts`.
 To add design work: put pictures (or a screen recording) in `public/apps/` and add an entry to `DESIGNS` in that file.
 The "Screens I have designed" section appears by itself once the list has one entry.
+
+## No "hire me" on the public site (29 Dec 2026, Proshanto: "Remove whole hire me from prosofts.dev")
+The nav item, the /prosofts page (now redirects to /), the homepage "Work with me" section, every book-a-call button,
+the prices, and the closing sales line on each note are gone. Do not add them back without his ask.
+The offer pages (/founders, /cto, /fix, /studios, /ai, /apps) still exist for people who are sent the link, but they are
+`noindex` and left out of the sitemap, and nothing on the site links to them.

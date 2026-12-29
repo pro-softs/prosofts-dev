@@ -10,7 +10,7 @@ export function getStaticPaths() {
 }
 const { o } = Astro.props as { o: Offer };
 ---
-<Base title={`${o.title} · Proshanto Gupta`} description={o.sub} og={`for-${o.slug}`} active="hire">
+<Base title={`${o.title} · Proshanto Gupta`} description={o.sub} og={`for-${o.slug}`} active="hire" noindex>
   <div class="w home offer">
     <section class="hero" aria-labelledby="s-hero">
       <p class="eyebrow">{o.eyebrow} · Proshanto Gupta, senior engineer, Bengaluru</p>

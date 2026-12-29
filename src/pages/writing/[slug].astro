@@ -28,7 +28,7 @@ const jsonld = {
     <h1>{d.title}</h1>
     <p class="meta"><time datetime={d.date.toISOString()}>{d.date.toISOString().slice(0, 10)}</time><span>{d.readingTime} read</span><span>{d.tags.map((t) => `#${t}`).join(' ')}</span>{d.draft && <span class="draft" style="margin:0">DRAFT</span>}</p>
     <div class="sheet"><div class="md"><Content /></div>
-      <div class="cta"><p>Have an AI-built app or agent about to meet real users? I can review it.</p><a class="btn" href="/prosofts">how I work with teams →</a></div>
+      <div class="cta"><p>More on building software that holds up with real users.</p><a class="btn" href="/writing">all notes →</a></div>
     </div>
     {related.length > 0 && (
       <nav class="related" aria-labelledby="rel-h">

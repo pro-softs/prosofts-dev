@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../data/site';
-interface Props { title: string; description?: string; og?: string; type?: 'website' | 'article'; jsonld?: object; active?: 'index' | 'projects' | 'notes' | 'contact' | 'hire' }
-const { title, description = SITE.description, og = 'home', type = 'website', jsonld, active } = Astro.props;
+interface Props { title: string; description?: string; og?: string; type?: 'website' | 'article'; jsonld?: object; active?: 'index' | 'projects' | 'notes' | 'contact' | 'hire'; noindex?: boolean }
+const { title, description = SITE.description, og = 'home', type = 'website', jsonld, active, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
 const ogImage = new URL(`/og/${og}.png`, SITE.url).href;
 const nav = [
@@ -10,7 +10,6 @@ const nav = [
   { k: 'work', href: '/#work', label: 'work' },
   { k: 'projects', href: '/#building', label: 'projects' },
   { k: 'notes', href: '/writing', label: 'notes' },
-  { k: 'hire', href: '/prosofts', label: 'hire me' },
   { k: 'contact', href: '/contact', label: 'contact' },
 ] as const;
 import Icon from '../components/Icon.astro';
@@ -23,6 +22,7 @@ import Icon from '../components/Icon.astro';
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <meta name="theme-color" content="#141310" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="Proshanto Gupta · notes" href="/rss.xml" />
@@ -59,7 +59,7 @@ import Icon from '../components/Icon.astro';
   <footer class="foot">
     <div class="w">
       <span>Proshanto Gupta · Bengaluru, India · © 2026</span>
-      <nav aria-label="Footer"><a class="soc" href={SITE.github} rel="me noopener" aria-label="GitHub"><Icon name="github" size={15} /></a><a class="soc" href={SITE.x} rel="me noopener" aria-label="X (Twitter)"><Icon name="x" size={15} /></a><a class="soc" href={SITE.linkedin} rel="me noopener" aria-label="LinkedIn"><Icon name="linkedin" size={15} /></a><a href="/contact">contact</a><a href="/prosofts">client work</a><a href="/privacy">privacy</a><a href="/rss.xml">rss</a><a href="#top">top ↑</a></nav>
+      <nav aria-label="Footer"><a class="soc" href={SITE.github} rel="me noopener" aria-label="GitHub"><Icon name="github" size={15} /></a><a class="soc" href={SITE.x} rel="me noopener" aria-label="X (Twitter)"><Icon name="x" size={15} /></a><a class="soc" href={SITE.linkedin} rel="me noopener" aria-label="LinkedIn"><Icon name="linkedin" size={15} /></a><a href="/contact">contact</a><a href="/privacy">privacy</a><a href="/rss.xml">rss</a><a href="#top">top ↑</a></nav>
     </div>
   </footer>
   <script>import '../scripts/main.ts';</script>

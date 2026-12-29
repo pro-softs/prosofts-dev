@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter';
 import { SITE, SHOW_DRAFTS, STORY, AGENT_WORK, OUTCOMES } from '../data/site';
 import { EXPERIENCE, SIDE, PROJECTS } from '../data/work';
-import { GUARD, SELECTED, SHOWN, HIRE } from '../data/gallery';
+import { GUARD, SELECTED, SHOWN } from '../data/gallery';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('writing', (p) => SHOW_DRAFTS || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
@@ -27,7 +27,7 @@ const jsonld = {
       <p class="eyebrow">Proshanto Gupta · senior engineer · Bengaluru, working with teams in the US, UK and Europe</p>
       <h1 id="s-hero">From idea to a product people pay for.</h1>
       <p class="sub">For 10+ years I've been the first engineer or CTO at startups, taking products from idea to launch and keeping them working. Co-founder and CTO of Pipr, whose AI agents sell for online stores. Lead engineer for tash (YC). Today I build the Updraft app.</p>
-      <div class="row"><a class="btn solid" href="#pipr">see the agents I built</a><a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a><a class="btn ghost" href="#work">see client work</a></div>
+      <div class="row"><a class="btn solid" href="#pipr">see the agents I built</a><a class="btn ghost" href="#work">see my work</a></div>
     </section>
 
     <section class="sec" aria-labelledby="s-pipr" id="pipr">
@@ -46,7 +46,7 @@ const jsonld = {
     </section>
 
     <section class="sec" aria-labelledby="s-outcomes" id="outcomes">
-      <Label n="2" text="What I can build for you:" id="s-outcomes" />
+      <Label n="2" text="What I build:" id="s-outcomes" />
       <div class="cards3">
         {OUTCOMES.map((o) => (
           <article class="card">
@@ -104,7 +104,6 @@ const jsonld = {
         <li><a class="soc" href={SITE.github} rel="me noopener"><Icon name="github" />github</a></li>
         <li><a class="soc" href={SITE.x} rel="me noopener"><Icon name="x" />@proguptaX</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-        <li><a href={SITE.cal} rel="noopener">book a call →</a></li>
       </ul>
       <p class="d note">I write about AI-built software and what breaks in it. <a href="/writing">Read the notes →</a></p>
     </section>
@@ -172,21 +171,8 @@ const jsonld = {
       </details>
     </section>
 
-    <section class="sec" aria-labelledby="s-hire" id="hire">
-      <Label n="9" text="Work with me:" id="s-hire" />
-      <div class="cards3">
-        {HIRE.map((s) => (
-          <article class="card">
-            <h3>{s.name}</h3>
-            <p class="what" style="margin:0">{s.what}</p>
-          </article>
-        ))}
-      </div>
-      <p class="d note"><a href="/prosofts">How I work with founders, and what it costs →</a></p>
-    </section>
-
     <section class="sec" aria-labelledby="s-notes" id="notes">
-      <Label n="10" text="Notes:" id="s-notes" />
+      <Label n="9" text="Notes:" id="s-notes" />
       <ul class="notes">
         {posts.slice(0, NOTES_SHOWN).map((p) => (
           <li><a href={`/writing/${p.id}`}><span class="dt">{fmt(p.data.date)}</span><span class="t">{p.data.title}{p.data.draft && <span class="draft">draft</span>}</span><span class="m">{p.data.readingTime}</span></a></li>
@@ -196,19 +182,17 @@ const jsonld = {
     </section>
 
     <section class="sec contact" aria-labelledby="s-contact" id="contact">
-      <Label n="11" text="Contact:" id="s-contact" />
-      <p>Have an app that AI built and you are not sure it is safe to ship? Or need one built properly? Book a call or write to me.</p>
+      <Label n="10" text="Contact:" id="s-contact" />
+      <p>Want to talk about something here, or about what you are building? Write to me.</p>
       <a class="big" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <div class="row">
         <button class="btn js-only" type="button" data-copy={SITE.email}>copy</button>
-        <a class="btn ghost" href={SITE.cal} rel="noopener">book a free 15-min call →</a>
         <span class="sr-only" aria-live="polite" data-copy-status></span>
       </div>
       <ul>
         <li><a class="soc" href={SITE.github} rel="me noopener"><Icon name="github" />github</a></li>
         <li><a class="soc" href={SITE.x} rel="me noopener"><Icon name="x" />@proguptaX</a></li>
         <li><a class="soc" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />linkedin</a></li>
-        <li><a href="/prosofts">client work and prices</a></li>
       </ul>
       <noscript><p style="margin-top:36px"><span class="g">$</span> <span class="cursor" aria-hidden="true"></span></p></noscript>
       <div class="shell js-only" id="shell">
