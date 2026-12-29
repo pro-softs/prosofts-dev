@@ -7,6 +7,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'always' },
-  integrations: [mdx(), sitemap({ filter: (p) => !p.includes('/og/') && !/\/(founders|cto|fix|studios|ai|apps)\/?$/.test(p) })],
+  integrations: [mdx(), sitemap({ filter: (p) => !p.includes('/og/') })],
   markdown: { shikiConfig: { theme: 'github-dark-dimmed' } },
 });

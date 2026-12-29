@@ -25,5 +25,5 @@ The "Screens I have designed" section appears by itself once the list has one en
 ## No "hire me" on the public site (29 Dec 2026, Proshanto: "Remove whole hire me from prosofts.dev")
 The nav item, the /prosofts page (now redirects to /), the homepage "Work with me" section, every book-a-call button,
 the prices, and the closing sales line on each note are gone. Do not add them back without his ask.
-The offer pages (/founders, /cto, /fix, /studios, /ai, /apps) still exist for people who are sent the link, but they are
-`noindex` and left out of the sitemap, and nothing on the site links to them.
+The offer pages (/founders, /cto, /fix, /studios, /ai, /apps) were taken down the same day at his ask; their addresses
+redirect to the homepage. Their text is kept in src/data/offers.ts and src/data/apps.ts in case he wants them back.

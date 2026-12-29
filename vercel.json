@@ -31,6 +31,36 @@
       "source": "/prosofts",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/founders",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/cto",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/fix",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/studios",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ai",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/apps",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
